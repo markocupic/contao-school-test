@@ -60,6 +60,7 @@ final class PreviewSession
             'startedAt' => time(),
             'finished' => false,
             'lang' => $lang,
+            'config' => $this->fingerprint($test),
         ];
         $this->set($session, $test, $state);
 
@@ -242,7 +243,34 @@ final class PreviewSession
     {
         $state = $session->get($this->key($test));
 
-        return \is_array($state) && isset($state['tasks']) ? $state : null;
+        if (!\is_array($state) || !isset($state['tasks'])) {
+            return null;
+        }
+
+        // The test was changed in the meantime (tasks per section, difficulty, time …): the old
+        // attempt no longer fits, the next start begins with the new settings
+        if (($state['config'] ?? null) !== $this->fingerprint($test)) {
+            $session->remove($this->key($test));
+
+            return null;
+        }
+
+        return $state;
+    }
+
+    /**
+     * The settings an attempt depends on.
+     */
+    private function fingerprint(array $test): string
+    {
+        $fields = [];
+
+        foreach (['type', 'taskCounts', 'tasks', 'sameTasks', 'timeLimit', 'pointsForSix', 'gradeStep'] as $field) {
+            $value = $test[$field] ?? '';
+            $fields[$field] = \is_scalar($value) || null === $value ? (string) $value : serialize($value);
+        }
+
+        return md5(json_encode($fields, JSON_THROW_ON_ERROR));
     }
 
     private function set(SessionInterface $session, array $test, array $state): void

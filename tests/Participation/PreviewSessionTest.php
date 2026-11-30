@@ -46,9 +46,10 @@ class PreviewSessionTest extends TestCase
         $json = json_encode($run, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
         $this->assertStringNotContainsString('"v"', $json);
 
-        // Start again or reload: the same tasks
+        // Start again or reload: the same tasks (now in German)
+        $tasks = $preview->row($session, $test)['tasks'];
         $again = $preview->start($session, $test, 'de');
-        $this->assertSame($run['sections'][0]['tasks'][0]['a']['svg'], $again['sections'][0]['tasks'][0]['a']['svg']);
+        $this->assertSame($tasks, $preview->row($session, $test)['tasks']);
         $this->assertSame('de', $again['lang']);
         $this->assertSame('running', $preview->continue($session, $test)['state']);
         $this->assertSame('saved', $preview->save($session, $test, [])['state']);
@@ -97,6 +98,27 @@ class PreviewSessionTest extends TestCase
         $this->assertSame('finished', $res['state']);
         $this->assertTrue($res['timeUp']);
         $this->assertSame(20 * 60, $preview->row($session, $test)['usedSeconds']);
+    }
+
+    public function testChangedTestStartsAnewAttempt(): void
+    {
+        $preview = $this->preview();
+        $session = new Session(new MockArraySessionStorage());
+        $test = $this->record();
+
+        $this->assertCount(2, $preview->start($session, $test)['sections']);
+        $this->assertSame('finished', $preview->submit($session, $test, [])['state']);
+
+        // Teacher changes the tasks per section: the old attempt (even a finished one) is gone
+        $changed = [...$test, 'taskCounts' => serialize([['kind' => 'kreis', 'count' => '3', 'difficulty' => 'hard']])];
+        $this->assertSame(['state' => 'none'], $preview->continue($session, $changed));
+        $run = $preview->start($session, $changed);
+        $this->assertSame('running', $run['state']);
+        $this->assertCount(1, $run['sections']);
+        $this->assertCount(3, $run['sections'][0]['tasks']);
+
+        // Another time limit is a change as well
+        $this->assertSame(['state' => 'none'], $preview->continue($session, [...$changed, 'timeLimit' => 30]));
     }
 
     public function testDifferentTestsDoNotMix(): void
