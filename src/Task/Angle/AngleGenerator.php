@@ -42,18 +42,26 @@ final class AngleGenerator
 
     public function build(string $kind): array
     {
-        $t = match ($kind) {
-            'scheitel' => $this->genScheitel(),
-            'parallel' => $this->genParallel(),
-            'transversalen' => $this->genTransversal(),
-            'dreieck' => $this->genTriangle(),
-            'viereck' => $this->genQuad(),
-            'vieleck' => $this->genPoly(),
-            'figuren' => $this->genFigure(),
-            'kreis' => $this->genCircle(),
-            'kombi' => $this->genCombined(),
-            default => $this->genProfi(),
-        };
+        // New figure until no angle label covers another label or arc (circles check this
+        // themselves, per variant)
+        for ($try = 0; $try < 40; ++$try) {
+            $t = match ($kind) {
+                'scheitel' => $this->genScheitel(),
+                'parallel' => $this->genParallel(),
+                'transversalen' => $this->genTransversal(),
+                'dreieck' => $this->genTriangle(),
+                'viereck' => $this->genQuad(),
+                'vieleck' => $this->genPoly(),
+                'figuren' => $this->genFigure(),
+                'kreis' => $this->genCircle(),
+                'kombi' => $this->genCombined(),
+                default => $this->genProfi(),
+            };
+
+            if ('kreis' === $kind || !$this->isCrowded($t['S'])) {
+                break;
+            }
+        }
 
         $unknowns = [];
 

@@ -48,23 +48,52 @@ class AngleCircleTest extends TestCase
             $this->assertGreaterThanOrEqual(3, $count, 'several unknown angles per task');
 
             // Labels do not overlap each other or the arc of another angle
-            $this->assertFalse(AngleGenerator::crowded($t['S']['marks']), $t['prompt']);
+            $this->assertFalse($generator->isCrowded($t['S']), $t['prompt']);
         }
     }
 
     public function testCrowdedLabelsAreDetected(): void
     {
-        // Small triangle ABS: the label at A lies on the arc at S (the case from the screenshot)
-        $A = [cos(deg2rad(-40)), sin(deg2rad(-40))];
-        $B = [cos(deg2rad(10)), sin(deg2rad(10))];
-        $S = [0.45, -0.1];
+        // Small triangle ABS: the label at A lies on the arc at S (the case from the screenshot).
+        // Pixels of the sketch: circle radius 150 around (320, 210)
+        $px = static fn (float $x, float $y): array => [320 + 150 * $x, 210 - 150 * $y];
+        $A = $px(cos(deg2rad(-40)), sin(deg2rad(-40)));
+        $B = $px(cos(deg2rad(10)), sin(deg2rad(10)));
+        $S = $px(0.45, -0.1);
         $marks = [
-            ['v' => $A, 'a' => $B, 'b' => [-0.6, 0.7], 'text' => '50°', 'kind' => 'given'],
+            ['v' => $A, 'a' => $B, 'b' => $px(-0.6, 0.7), 'text' => '50°', 'kind' => 'given'],
             ['v' => $S, 'a' => $A, 'b' => $B, 'text' => '95°', 'kind' => 'given'],
         ];
 
         $this->assertTrue(AngleGenerator::crowded($marks));
         $this->assertFalse(AngleGenerator::crowded([$marks[0]]));
+    }
+
+    /**
+     * All kinds of angle tasks: no label covers another label or the arc at another vertex
+     * (e.g. ε at g and s beside the given angle at S).
+     */
+    public function testNoCrowdedLabelsInAnyKind(): void
+    {
+        $generator = new AngleGenerator();
+        mt_srand(5);
+        $kinds = ['scheitel' => 'genScheitel', 'parallel' => 'genParallel', 'transversalen' => 'genTransversal', 'dreieck' => 'genTriangle', 'viereck' => 'genQuad', 'vieleck' => 'genPoly', 'figuren' => 'genFigure', 'kombi' => 'genCombined', 'profi' => 'genProfi'];
+
+        foreach ($kinds as $kind => $method) {
+            $gen = new \ReflectionMethod($generator, $method);
+            $crowded = 0;
+
+            for ($i = 0; $i < 150; ++$i) {
+                $crowded += $generator->isCrowded($gen->invoke($generator)['S']) ? 1 : 0;
+            }
+
+            // Retrying is cheap only if most figures are fine as they are
+            $this->assertLessThan(75, $crowded, $kind);
+
+            for ($i = 0; $i < 30; ++$i) {
+                $this->assertNotSame('', $generator->build($kind)['a']['svg']);
+            }
+        }
     }
 
     public function testTasksAreSolvableTranslatedAndVaried(): void

@@ -43,7 +43,7 @@ trait AngleCircleTasks
                 default => $this->cCentre(),
             };
 
-            if (!self::crowded($t['S']['marks'])) {
+            if (!$this->isCrowded($t['S'])) {
                 break;
             }
         }
@@ -52,12 +52,19 @@ trait AngleCircleTasks
     }
 
     /**
-     * Whether two angle labels overlap, or a label lies on the arc of another angle. Same radii
-     * as AngleGenerator::markSvg(), in pixels of the circle sketch (unit radius = $k pixels).
+     * Whether the labels of the scene would overlap in the sketch (see crowded()).
+     */
+    public function isCrowded(array $S): bool
+    {
+        return self::crowded($this->finalize($S)['marks']);
+    }
+
+    /**
+     * Whether two angle labels overlap, or a label lies on the arc of an angle at another
+     * vertex. Marks in pixels of the sketch (after finalize()), same radii as markSvg().
      */
     public static function crowded(array $marks): bool
     {
-        $k = (self::H - 2 * 34) / 2.32;
         $info = [];
 
         foreach ($marks as $m) {
@@ -71,10 +78,11 @@ trait AngleCircleTasks
             $r = 'neutral' === $m['kind'] ? 20 : ($sp < 28 ? 50 : ($sp < 55 ? 38 : 30));
             $text = (string) ($m['text'] ?? '');
             $lr = $r + ($sp < 28 ? 20 : 15) + (mb_strlen($text) > 3 ? 4 : 0);
-            $v = self::mul($m['v'], $k);
+            $v = $m['v'];
             $info[] = [
                 'v' => $v,
                 'r' => $r,
+                'big' => 'unknown' === $m['kind'],
                 'label' => '' === $text ? null : self::add($v, self::mul(self::unit(self::add($ua, $ub)), $lr)),
             ];
         }
@@ -89,8 +97,8 @@ trait AngleCircleTasks
                     continue;
                 }
 
-                // Two labels: at least about the width of «45°»
-                if (null !== $b['label'] && $j > $i && self::len(self::sub($a['label'], $b['label'])) < 34) {
+                // Two labels: at least about the width of «45°» (unknown angles are written bigger)
+                if (null !== $b['label'] && $j > $i && self::len(self::sub($a['label'], $b['label'])) < ($a['big'] || $b['big'] ? 38 : 34)) {
                     return true;
                 }
 
