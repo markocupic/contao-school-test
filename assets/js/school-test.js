@@ -72,7 +72,7 @@
             practiceResult: '<strong>{0} von {1} Punkten ({2} %).</strong> Schau dir die Lösungswege der falschen Aufgaben an und starte dann eine neue Übung.',
             tryBtn: 'Prüfen', checkAll: 'Übung auswerten', tryWrong: 'Noch nicht richtig.', tryAgain: 'Korrigiere und prüfe nochmals.',
             symCenter: 'Symmetriezentrum', symNone: 'Keine Symmetrie', symClear: 'Alles löschen', symAxis: 'Achse', symUndo: 'Rückgängig', symAxesOk: 'Symmetrieachsen richtig.', symAxesBad: 'Symmetrieachsen nicht richtig (Achse fehlt, zu viele oder schief).', symCenterOk: 'Symmetriezentrum richtig.', symCenterBad: 'Symmetriezentrum nicht richtig.', symSolution: 'Die Lösung ist grün eingezeichnet.',
-            symHint: 'Achse: Klicke auf zwei Punkte der Symmetrieachse, sie geht dann durch die ganze Karte. Z: Klicke auf das Symmetriezentrum. Hat das Bild keine Symmetrie, klicke auf «Keine Symmetrie». Ungefähr genügt.',
+            symHint: 'Achse: Klicke auf zwei Punkte der Symmetrieachse, sie geht dann durch die ganze Karte. Eine gezeichnete Achse kannst du an der Linie verschieben und an einem ihrer zwei Punkte drehen. Z: Klicke auf das Symmetriezentrum. Hat das Bild keine Symmetrie, klicke auf «Keine Symmetrie». Ungefähr genügt.',
             tryHint: 'Mit «Prüfen» bei einer Aufgabe siehst du, ob deine Eingabe stimmt. Die Lösung bleibt verborgen: Du kannst korrigieren und nochmals prüfen. Erst «Übung auswerten» ganz unten zeigt alle Lösungen. Danach lassen sich die Eingaben nicht mehr ändern.',
             err_invalid_code: 'Diesen Code gibt es nicht. Prüfe deine Eingabe.', err_invalid_resume_code: 'Der Wiederaufnahme-Code stimmt nicht.',
             err_too_many_attempts: 'Zu viele falsche Versuche. Warte 15 Minuten oder melde dich bei deiner Lehrperson.',
@@ -112,7 +112,7 @@
             practiceResult: '<strong>{0} points sur {1} ({2}&nbsp;%).</strong> Regarde la démarche des tâches fausses, puis commence un nouvel entraînement.',
             tryBtn: 'Vérifier', checkAll: 'Corriger l’entraînement', tryWrong: 'Pas encore juste.', tryAgain: 'Corrige et vérifie encore.',
             symCenter: 'Centre de symétrie', symNone: 'Aucune symétrie', symClear: 'Tout effacer', symAxis: 'Axe', symUndo: 'Annuler', symAxesOk: 'Axes de symétrie justes.', symAxesBad: 'Axes de symétrie faux (axe manquant, en trop ou incliné).', symCenterOk: 'Centre de symétrie juste.', symCenterBad: 'Centre de symétrie faux.', symSolution: 'La solution est dessinée en vert.',
-            symHint: 'Axe&nbsp;: clique sur deux points de l’axe de symétrie, il traverse alors toute la carte. Z&nbsp;: clique sur le centre de symétrie. Si l’image n’a aucune symétrie, clique sur «&nbsp;Aucune symétrie&nbsp;». À peu près suffit.',
+            symHint: 'Axe&nbsp;: clique sur deux points de l’axe de symétrie, il traverse alors toute la carte. Tu peux déplacer un axe dessiné en tirant sur la ligne et le tourner en tirant sur l’un de ses deux points. Z&nbsp;: clique sur le centre de symétrie. Si l’image n’a aucune symétrie, clique sur «&nbsp;Aucune symétrie&nbsp;». À peu près suffit.',
             tryHint: 'Avec «&nbsp;Vérifier&nbsp;» à côté d’une tâche, tu vois si ta réponse est juste. La solution reste cachée&nbsp;: tu peux corriger et vérifier encore. Seul «&nbsp;Corriger l’entraînement&nbsp;» tout en bas montre toutes les solutions. Ensuite, les réponses ne peuvent plus être modifiées.',
             err_invalid_code: 'Ce code n’existe pas. Vérifie ta saisie.', err_invalid_resume_code: 'Le code de reprise est incorrect.',
             err_too_many_attempts: 'Trop d’essais erronés. Attends 15 minutes ou adresse-toi à ton enseignant·e.',
@@ -152,7 +152,7 @@
             practiceResult: '<strong>{0} punti su {1} ({2} %).</strong> Guarda il procedimento degli esercizi sbagliati e poi inizia un nuovo esercizio.',
             tryBtn: 'Verifica', checkAll: 'Correggi l’esercizio', tryWrong: 'Non ancora giusto.', tryAgain: 'Correggi e verifica di nuovo.',
             symCenter: 'Centro di simmetria', symNone: 'Nessuna simmetria', symClear: 'Cancella tutto', symAxis: 'Asse', symUndo: 'Annulla', symAxesOk: 'Assi di simmetria giusti.', symAxesBad: 'Assi di simmetria sbagliati (asse mancante, in più o inclinato).', symCenterOk: 'Centro di simmetria giusto.', symCenterBad: 'Centro di simmetria sbagliato.', symSolution: 'La soluzione è disegnata in verde.',
-            symHint: 'Asse: clicca su due punti dell’asse di simmetria, che attraversa poi tutta la carta. Z: clicca sul centro di simmetria. Se l’immagine non ha simmetria, clicca su «Nessuna simmetria». Basta all’incirca.',
+            symHint: 'Asse: clicca su due punti dell’asse di simmetria, che attraversa poi tutta la carta. Puoi spostare un asse disegnato trascinando la linea e ruotarlo trascinando uno dei suoi due punti. Z: clicca sul centro di simmetria. Se l’immagine non ha simmetria, clicca su «Nessuna simmetria». Basta all’incirca.',
             tryHint: 'Con «Verifica» accanto a un esercizio vedi se la tua risposta è giusta. La soluzione resta nascosta: puoi correggere e verificare di nuovo. Solo «Correggi l’esercizio» in fondo mostra tutte le soluzioni. Dopo, le risposte non si possono più modificare.',
             err_invalid_code: 'Questo codice non esiste. Controlla l’inserimento.', err_invalid_resume_code: 'Il codice di ripresa non è corretto.',
             err_too_many_attempts: 'Troppi tentativi errati. Aspetta 15 minuti o rivolgiti al tuo docente.',
@@ -192,7 +192,7 @@
             practiceResult: '<strong>{0} of {1} points ({2} %).</strong> Look at the steps of the wrong tasks, then start a new practice.',
             tryBtn: 'Check', checkAll: 'Finish and show solutions', tryWrong: 'Not right yet.', tryAgain: 'Correct it and check again.',
             symCenter: 'Centre of symmetry', symNone: 'No symmetry', symClear: 'Delete all', symAxis: 'Axis', symUndo: 'Undo', symAxesOk: 'Axes of symmetry right.', symAxesBad: 'Axes of symmetry wrong (an axis missing, too many or tilted).', symCenterOk: 'Centre of symmetry right.', symCenterBad: 'Centre of symmetry wrong.', symSolution: 'The solution is drawn in green.',
-            symHint: 'Axis: click two points of the axis of symmetry; it then crosses the whole card. Z: click the centre of symmetry. If the picture has no symmetry, click “No symmetry”. Roughly is enough.',
+            symHint: 'Axis: click two points of the axis of symmetry; it then crosses the whole card. You can move a drawn axis by dragging the line and turn it by dragging one of its two points. Z: click the centre of symmetry. If the picture has no symmetry, click “No symmetry”. Roughly is enough.',
             tryHint: 'Use «Check» next to a task to see whether your answer is right. The solution stays hidden, so you can correct it and check again. Only «Finish and show solutions» at the bottom shows all solutions. After that, the answers can no longer be changed.',
             err_invalid_code: 'This code does not exist. Check your entry.', err_invalid_resume_code: 'The resume code is wrong.',
             err_too_many_attempts: 'Too many wrong attempts. Wait 15 minutes or ask your teacher.',
@@ -619,7 +619,7 @@
         });
     }
 
-    /* ---------- Symmetry card: draw axes (two clicks) and the centre Z ---------- */
+    /* ---------- Symmetry card: draw axes (two clicks, then drag to move or turn) and the centre Z ---------- */
 
     function createSymBoard(el) {
         const d = JSON.parse(el.dataset.draw);
@@ -636,12 +636,16 @@
         const clearBtn = el.querySelector('[data-clear]');
         const saved = parseSym(input.value);
         let z = parsePoints(input.value, 1)[0];
-        let axes = saved.axes;
+        // Every axis as its two grips [ax, ay, bx, by]; saved as point and direction
+        let axes = [];
         let none = saved.none;
         let mode = 'axis';
         let start = null;
         let hover = null;
         let result = null;
+        // Axis being dragged: {id, i, part: 'a' | 'b' | 'line', from, cx, cy, base, moved}
+        let drag = null;
+        let skipClick = false;
         const history = [];
         const r3 = (v) => +v.toFixed(3);
 
@@ -682,8 +686,66 @@
             return seg ? `<line x1="${X(seg[0][0])}" y1="${Y(seg[0][1])}" x2="${X(seg[1][0])}" y2="${Y(seg[1][1])}" ${attr}/>` : '';
         };
 
+        // The grips of an axis: kept where they are, or set anew if they left the card or are too close
+        const fit = (l) => {
+            const m = 0.4;
+            const inside = [l[0], l[1], l[2], l[3]].every((v) => v >= m && v <= N - m);
+
+            if (inside && Math.hypot(l[2] - l[0], l[3] - l[1]) >= 1.5) {
+                return l;
+            }
+
+            const seg = across([l[0], l[1]], [l[2] - l[0], l[3] - l[1]]);
+
+            if (!seg) {
+                return l;
+            }
+
+            const [a, b] = seg;
+
+            return [a[0] + (b[0] - a[0]) / 4, a[1] + (b[1] - a[1]) / 4, a[0] + (b[0] - a[0]) * 3 / 4, a[1] + (b[1] - a[1]) * 3 / 4];
+        };
+
+        // Saved form of an axis: a point and the unit direction [x, y, dx, dy]
+        const toLine = (l) => {
+            const len = Math.hypot(l[2] - l[0], l[3] - l[1]) || 1;
+
+            return [+l[0].toFixed(4), +l[1].toFixed(4), +((l[2] - l[0]) / len).toFixed(6), +((l[3] - l[1]) / len).toFixed(6)];
+        };
+
+        axes = saved.axes.filter((l) => across([l[0], l[1]], [l[2], l[3]])).map((l) => fit([l[0], l[1], l[0] + l[2], l[1] + l[3]]));
+
+        // The axis under the pointer: a grip (turn) before the line (move), the newest axis first
+        const hit = (p, tol) => {
+            for (let i = axes.length - 1; i >= 0; i--) {
+                const l = axes[i];
+
+                if (Math.hypot(p[0] - l[0], p[1] - l[1]) <= tol * 1.5) {
+                    return {i, part: 'a'};
+                }
+
+                if (Math.hypot(p[0] - l[2], p[1] - l[3]) <= tol * 1.5) {
+                    return {i, part: 'b'};
+                }
+            }
+
+            for (let i = axes.length - 1; i >= 0; i--) {
+                const l = axes[i];
+                const len = Math.hypot(l[2] - l[0], l[3] - l[1]) || 1;
+
+                if (Math.abs((p[0] - l[0]) * (l[3] - l[1]) - (p[1] - l[1]) * (l[2] - l[0])) / len <= tol) {
+                    return {i, part: 'line'};
+                }
+            }
+
+            return null;
+        };
+
+        const tolerance = (e) => 'mouse' === e.pointerType ? 0.22 : 0.4;
+        const canDrag = () => !result && 'axis' === mode && !start;
+
         const save = () => {
-            input.value = JSON.stringify([z, [], axes, none]);
+            input.value = JSON.stringify([z, [], axes.map(toLine), none]);
             input.dispatchEvent(new Event('input', {bubbles: true}));
         };
 
@@ -716,9 +778,22 @@
             }
 
             const col = result ? (result.correct[0] ? ok : bad) : '#1d3f8f';
-            axes.forEach((l) => {
-                s += line([l[0], l[1]], [l[2], l[3]], `stroke="${col}" stroke-width="2.5" stroke-linecap="round"`);
+            axes.forEach((l, i) => {
+                s += line([l[0], l[1]], [l[2] - l[0], l[3] - l[1]], `stroke="${col}" stroke-width="${drag && drag.moved && drag.i === i ? 3.5 : 2.5}" stroke-linecap="round"`);
             });
+
+            // Grips: drag one to turn the axis around the other, drag the line to move it
+            if (canDrag()) {
+                axes.forEach((l) => {
+                    [[l[0], l[1]], [l[2], l[3]]].forEach((g) => {
+                        if (g[0] >= 0 && g[0] <= N && g[1] >= 0 && g[1] <= N) {
+                            s += `<circle class="st-symgrip" cx="${X(g[0])}" cy="${Y(g[1])}" r="5.5" fill="#fff" stroke="${col}" stroke-width="2"/>`;
+                        }
+                    });
+                });
+            } else {
+                svg.style.cursor = '';
+            }
 
             if (start && !result) {
                 if (hover && Math.hypot(hover[0] - start[0], hover[1] - start[1]) > 0.05) {
@@ -748,19 +823,140 @@
             undoBtn.hidden = !history.length || !!result;
         };
 
-        svg.addEventListener('pointermove', (e) => {
-            if (start && !result) {
-                hover = at(e);
-                render();
-            }
-        });
+        svg.addEventListener('pointerdown', (e) => {
+            skipClick = false;
 
-        svg.addEventListener('click', (e) => {
-            if (result) {
+            if (!canDrag() || drag || ('mouse' === e.pointerType && 0 !== e.button)) {
                 return;
             }
 
             const p = at(e);
+            const h = hit(p, tolerance(e));
+
+            if (!h) {
+                return;
+            }
+
+            drag = {id: e.pointerId, i: h.i, part: h.part, from: p, cx: e.clientX, cy: e.clientY, base: axes[h.i].slice(), moved: false};
+
+            try {
+                svg.setPointerCapture(e.pointerId);
+            } catch (err) {
+                // Without capture the drag ends at the edge of the card
+            }
+        });
+
+        // A finger on an axis drags it and does not scroll the page
+        svg.addEventListener('touchstart', (e) => {
+            if (drag) {
+                e.preventDefault();
+            }
+        }, {passive: false});
+
+        svg.addEventListener('pointermove', (e) => {
+            if (drag && e.pointerId === drag.id) {
+                // A small movement is still a click: it sets a point of a new axis
+                if (!drag.moved) {
+                    if (Math.hypot(e.clientX - drag.cx, e.clientY - drag.cy) < 5) {
+                        return;
+                    }
+
+                    drag.moved = true;
+                    history.push(JSON.stringify([z, axes, none]));
+                    svg.style.cursor = 'grabbing';
+                }
+
+                const p = at(e);
+                const b = drag.base;
+                let next = null;
+
+                if ('line' === drag.part) {
+                    // Move: both grips by the same vector, the axis stays on the card
+                    const dx = p[0] - drag.from[0];
+                    const dy = p[1] - drag.from[1];
+                    const seg = across([b[0] + dx, b[1] + dy], [b[2] - b[0], b[3] - b[1]]);
+
+                    if (seg && Math.hypot(seg[1][0] - seg[0][0], seg[1][1] - seg[0][1]) >= 1.5) {
+                        next = [b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy];
+                    }
+                } else {
+                    // Turn: the grip follows the pointer, the other grip stays
+                    const g = [Math.min(N, Math.max(0, p[0])), Math.min(N, Math.max(0, p[1]))];
+                    const o = 'a' === drag.part ? [b[2], b[3]] : [b[0], b[1]];
+
+                    if (Math.hypot(g[0] - o[0], g[1] - o[1]) >= 0.5) {
+                        next = 'a' === drag.part ? [g[0], g[1], o[0], o[1]] : [o[0], o[1], g[0], g[1]];
+                    }
+                }
+
+                if (next) {
+                    axes = axes.map((l, i) => i === drag.i ? next : l);
+                    render();
+                }
+
+                return;
+            }
+
+            if (start && !result) {
+                hover = at(e);
+                render();
+            } else if (canDrag() && 'mouse' === e.pointerType) {
+                const h = hit(at(e), tolerance(e));
+                svg.style.cursor = h ? ('line' === h.part ? 'move' : 'grab') : '';
+            }
+        });
+
+        svg.addEventListener('pointerup', (e) => {
+            if (!drag || e.pointerId !== drag.id) {
+                return;
+            }
+
+            const moved = drag.moved;
+            const i = drag.i;
+            drag = null;
+            // The click that follows is already handled here
+            skipClick = true;
+
+            if (!moved) {
+                tap(at(e));
+
+                return;
+            }
+
+            axes = axes.map((l, k) => k === i ? fit(l) : l);
+            svg.style.cursor = '';
+            save();
+            render();
+        });
+
+        svg.addEventListener('pointercancel', (e) => {
+            if (!drag || e.pointerId !== drag.id) {
+                return;
+            }
+
+            if (drag.moved) {
+                [z, axes, none] = JSON.parse(history.pop());
+            }
+
+            drag = null;
+            render();
+        });
+
+        svg.addEventListener('click', (e) => {
+            if (skipClick) {
+                skipClick = false;
+
+                return;
+            }
+
+            tap(at(e));
+        });
+
+        // A click or tap on the card: the centre Z or a point of a new axis
+        const tap = (p) => {
+            if (result) {
+                return;
+            }
 
             if (p[0] < -0.2 || p[0] > N + 0.2 || p[1] < -0.2 || p[1] > N + 0.2) {
                 return;
@@ -795,10 +991,10 @@
 
             const a = start;
             change(() => {
-                axes = [...axes, [+a[0].toFixed(4), +a[1].toFixed(4), +((p[0] - a[0]) / len).toFixed(6), +((p[1] - a[1]) / len).toFixed(6)]].slice(0, 8);
+                axes = [...axes, fit([a[0], a[1], p[0], p[1]])].slice(0, 8);
                 none = false;
             });
-        });
+        };
 
         modeBtns.forEach((b) => b.addEventListener('click', () => {
             mode = b.dataset.symMode;
