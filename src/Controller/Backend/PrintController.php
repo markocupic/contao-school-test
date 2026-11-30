@@ -253,7 +253,7 @@ class PrintController
 
     private function getParticipations(int $testId): array
     {
-        $rows = $this->connection->fetchAllAssociative('SELECT * FROM tl_st_participation WHERE pid = ? ORDER BY studentName', [$testId]);
+        $rows = $this->connection->fetchAllAssociative("SELECT p.*, COALESCE(s.username, '') AS username FROM tl_st_participation p LEFT JOIN tl_st_student s ON s.id = p.student WHERE p.pid = ? ORDER BY p.studentName", [$testId]);
 
         foreach ($rows as &$row) {
             $row['studentName'] = StringUtil::decodeEntities((string) $row['studentName']);

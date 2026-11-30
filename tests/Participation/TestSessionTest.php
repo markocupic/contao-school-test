@@ -19,6 +19,7 @@ use Doctrine\DBAL\DriverManager;
 use Markocupic\ContaoSchoolTest\Grading\GradeCalculator;
 use Markocupic\ContaoSchoolTest\Participation\CodeGenerator;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationSynchronizer;
+use Markocupic\ContaoSchoolTest\Participation\UsernameGenerator;
 use Markocupic\ContaoSchoolTest\Participation\TestSession;
 use Markocupic\ContaoSchoolTest\Task\AnswerChecker;
 use Markocupic\ContaoSchoolTest\Task\Evaluator;
@@ -36,7 +37,7 @@ class TestSessionTest extends TestCase
     public function testStudentFlow(): void
     {
         $c = $this->createDatabase();
-        $sync = new ParticipationSynchronizer($c, new CodeGenerator($c));
+        $sync = new ParticipationSynchronizer($c, new CodeGenerator($c), new UsernameGenerator($c));
         $session = new TestSession($c, new TestTypeRegistry([new MentalArithmeticTestType()]), new TaskPresenter(), new Evaluator(new AnswerChecker()), new GradeCalculator());
 
         $this->assertSame(4, $sync->sync(1));
@@ -45,18 +46,30 @@ class TestSessionTest extends TestCase
         $codes = $c->fetchFirstColumn('SELECT code FROM tl_st_participation ORDER BY studentName');
         $code = $codes[0];
 
-        $this->assertSame('error', $session->start('99999')['state']);
+        // Usernames from the names, unique in the class, HTML entities decoded
+        $users = $c->fetchAllKeyValue('SELECT p.code, s.username FROM tl_st_participation p JOIN tl_st_student s ON s.id = p.student');
+        $this->assertSame(['lea.muster', 'x.y2', 'noah.beispiel', 'mia.test'], $c->fetchFirstColumn('SELECT username FROM tl_st_student ORDER BY id'));
+        $user = $users[$code];
+
+        // Login needs both: right username and right code
+        $this->assertSame('invalid_login', $session->start('99999', $user)['error']);
+        $this->assertSame('invalid_login', $session->start($code, '')['error']);
+        $this->assertSame('invalid_login', $session->start($code, $users[$codes[1]])['error'], 'the username of another student does not open this code');
+        $this->assertFalse($session->isValidLogin($code, 'mia.tester'));
+        $this->assertTrue($session->isValidLogin($code, '  '.strtoupper($user).' '));
+        $this->assertTrue($session->isValidLogin((string) array_search('lea.muster', $users, true), 'Léa.Muster'));
+        $this->assertSame(0, (int) $c->fetchOne("SELECT COUNT(*) FROM tl_st_participation WHERE status != 'open'"), 'a wrong login starts nothing');
         $this->assertNull($session->sebSettings('99999'));
         $this->assertSame(['only' => false, 'configKey' => ''], $session->sebSettings($code));
         $c->update('tl_st_test', ['acceptSebBrowserOnly' => 1, 'sebConfigKey' => str_repeat('a', 64)], ['id' => 1]);
         $this->assertSame(['only' => true, 'configKey' => str_repeat('a', 64)], $session->sebSettings($code));
         $c->update('tl_st_test', ['acceptSebBrowserOnly' => 0, 'sebConfigKey' => ''], ['id' => 1]);
 
-        $r = $session->start($code);
+        $r = $session->start($code, $user);
         $this->assertSame('running', $r['state']);
         $this->assertEqualsWithDelta(1800, $r['remaining'], 1);
         $this->assertSame('Kopfrechnen (Brüche)', $r['test'], 'Contao input encoding is decoded for the browser');
-        $fr = $session->start($codes[1], 'fr');
+        $fr = $session->start($codes[1], $users[$codes[1]], 'fr');
         $this->assertSame('Muster Léa', $fr['student']);
         $this->assertSame('Calcul mental jusqu’à 1000', $fr['sections'][0]['title'], 'the student sees the chosen language');
         $this->assertSame('fr', $c->fetchOne('SELECT lang FROM tl_st_participation WHERE code = ?', [$codes[1]]));
@@ -68,11 +81,11 @@ class TestSessionTest extends TestCase
         $this->assertSame('saved', $session->save($code, $r['token'], $answers)['state']);
         $this->assertSame('locked', $session->save($code, 'wrong', $answers)['state']);
         $this->assertSame('locked', $session->lock($code, $r['token'], 'hidden', $answers)['state']);
-        $this->assertSame('resume_required', $session->start($code)['state']);
+        $this->assertSame('resume_required', $session->start($code, $user)['state']);
         $this->assertSame('locked', $session->save($code, $r['token'], $answers)['state'], 'old token is invalid after a lock');
-        $this->assertSame('error', $session->resume($code, 'XXXXXX')['state']);
+        $this->assertSame('error', $session->resume($code, $user, 'XXXXXX')['state']);
 
-        $r = $session->resume($code, 'abc234');
+        $r = $session->resume($code, $user, 'abc234');
         $this->assertSame('running', $r['state']);
         $this->assertSame('99999', $r['answers']['s0t0']);
 
@@ -80,7 +93,8 @@ class TestSessionTest extends TestCase
         $this->assertSame('running', $session->continue($code, $r['token'], 'it')['state']);
         $this->assertSame('it', $c->fetchOne('SELECT lang FROM tl_st_participation WHERE code = ?', [$code]));
         $this->assertSame('99999', $session->continue($code, $r['token'])['answers']['s0t0']);
-        $this->assertSame('resume_required', $session->continue($code, 'wrong')['state']);
+        $this->assertSame('invalid_login', $session->continue($code, 'wrong')['error'], 'without the token only a new login helps');
+        $this->assertSame('resume_required', $session->continue($code, 'wrong', 'de', $user)['state']);
         $this->assertSame('error', $session->continue('99999', $r['token'])['state']);
 
         // Without lock on leave a reload (pagehide) keeps the test running
@@ -90,16 +104,19 @@ class TestSessionTest extends TestCase
         $c->update('tl_st_test', ['lockOnLeave' => 1], ['id' => 1]);
         // With lock on leave the reload locks it
         $this->assertSame('locked', $session->lock($code, $r['token'], 'pagehide', $answers)['state']);
-        $this->assertSame('resume_required', $session->continue($code, $r['token'])['state']);
-        $r = $session->resume($code, 'abc234');
+        $this->assertSame('invalid_login', $session->continue($code, $r['token'])['error']);
+        $this->assertSame('resume_required', $session->continue($code, $r['token'], 'de', $user)['state']);
+        $r = $session->resume($code, $user, 'abc234');
 
         $f = $session->submit($code, $r['token'], $answers);
         $this->assertSame('finished', $f['state']);
         $this->assertSame($f['max'] - 1, $f['points']);
-        $this->assertSame('finished', $session->start($code)['state'], 'a finished test cannot be repeated');
+        $this->assertSame('finished', $session->start($code, $user)['state'], 'a finished test cannot be repeated');
+        $this->assertSame(['state' => 'locked'], $session->save($code, 'guess', []), 'a guessed code shows neither name nor points');
+        $this->assertSame(['state' => 'locked'], $session->submit($code, 'guess', []));
 
         // Time is up: the next request hands the test in
-        $r2 = $session->start($codes[2]);
+        $r2 = $session->start($codes[2], $users[$codes[2]]);
         $tasksOf = static fn (string $c2) => $c->fetchOne('SELECT tasks FROM tl_st_participation WHERE code = ?', [$c2]);
         $this->assertSame($tasksOf($code), $tasksOf($codes[2]), 'all students get the same tasks');
         $c->executeStatement('UPDATE tl_st_participation SET runningSince = runningSince - 1900 WHERE code = ?', [$codes[2]]);
@@ -110,7 +127,7 @@ class TestSessionTest extends TestCase
 
         // Unpublished tests cannot be started
         $c->update('tl_st_test', ['published' => 0], ['id' => 1]);
-        $this->assertSame('error', $session->start($codes[3])['state']);
+        $this->assertSame('error', $session->start($codes[3], $users[$codes[3]])['state']);
     }
 
     private function correctAnswers(Connection $c, string $code): array
@@ -143,7 +160,7 @@ class TestSessionTest extends TestCase
     private function createDatabase(): Connection
     {
         $c = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
-        $c->executeStatement('CREATE TABLE tl_st_student (id INTEGER PRIMARY KEY, pid INT, tstamp INT DEFAULT 0, firstname TEXT, lastname TEXT)');
+        $c->executeStatement("CREATE TABLE tl_st_student (id INTEGER PRIMARY KEY, pid INT, tstamp INT DEFAULT 0, firstname TEXT, lastname TEXT, username TEXT DEFAULT '')");
         $c->executeStatement("CREATE TABLE tl_st_test (id INTEGER PRIMARY KEY, tstamp INT DEFAULT 0, title TEXT, type TEXT, class INT, difficulty TEXT, tasksPerArea INT, gradeStep TEXT, pointsForSix INT DEFAULT 0, timeLimit INT DEFAULT 0, lockOnLeave INT DEFAULT 1, acceptSebBrowserOnly INT DEFAULT 0, sebConfigKey TEXT DEFAULT '', resumeCode TEXT, codeSheetNote TEXT DEFAULT '', published INT DEFAULT 0, sameTasks INT DEFAULT 1, tasks TEXT)");
         $c->executeStatement("CREATE TABLE tl_st_participation (id INTEGER PRIMARY KEY, pid INT, tstamp INT DEFAULT 0, student INT, studentName TEXT DEFAULT '', code TEXT UNIQUE, status TEXT DEFAULT 'open', token TEXT DEFAULT '', tasks TEXT, answers TEXT, points INT DEFAULT 0, maxPoints INT DEFAULT 0, grade TEXT DEFAULT '', lockCount INT DEFAULT 0, runningSince INT DEFAULT 0, usedSeconds INT DEFAULT 0, lang TEXT DEFAULT 'de', startedAt INT DEFAULT 0, finishedAt INT DEFAULT 0, log TEXT)");
 

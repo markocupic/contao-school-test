@@ -25,6 +25,7 @@ final class ParticipationSynchronizer
     public function __construct(
         private readonly Connection $connection,
         private readonly CodeGenerator $codeGenerator,
+        private readonly UsernameGenerator $usernames,
     ) {
     }
 
@@ -38,6 +39,9 @@ final class ParticipationSynchronizer
         if (!$classId) {
             return 0;
         }
+
+        // Login = username + code: every student needs a username
+        $this->usernames->ensureClass($classId);
 
         $students = $this->connection->fetchAllAssociative('SELECT id, firstname, lastname FROM tl_st_student WHERE pid = ?', [$classId]);
         $existing = $this->connection->fetchAllKeyValue('SELECT student, id FROM tl_st_participation WHERE pid = ?', [$testId]);

@@ -51,7 +51,7 @@
             chooseArea: 'Bereich', chooseLevel: 'Schwierigkeit', easy: 'Leicht', medium: 'Mittel', hard: 'Anspruchsvoller',
             missionTitle: 'Wohin fliegst du heute?', missionStart: 'Mission starten', sub_arithmetik: 'Planet der Zahlen', sub_algebra: 'Mond der Gleichungen', sub_geometrie: 'Formen-Galaxie', stars: '{0} Sterne', starsOne: '1 Stern', starsRound: 'Sterne in dieser Übung', progress: 'Fortschritt', landing: 'Noch {0} Aufgaben bis zur Landung', landingOne: 'Noch 1 Aufgabe bis zur Landung', landed: 'Alles ausgefüllt: bereit zur Landung!', landedDone: 'Gelandet!',
             practiceHead: 'Üben', practiceIntro2: 'Wähle aus, was du üben möchtest, und die Schwierigkeit. Bei jedem Start gibt es neue Aufgaben. Nichts wird gespeichert und es gibt keine Note. Nach dem Auswerten siehst du zu jeder Aufgabe die Lösung und den Lösungsweg.', otherChoice: 'Andere Auswahl',
-            language: 'Sprache', startTitle: 'Test starten', enterCode: 'Gib deinen fünfstelligen Code ein.', code: 'Code', start: 'Starten',
+            language: 'Sprache', startTitle: 'Test starten', enterCode: 'Gib deinen Benutzernamen und deinen fünfstelligen Code vom Codeblatt ein.', code: 'Code', username: 'Benutzername', usernamePh: 'vorname.nachname', enterUsername: 'Gib deinen Benutzernamen ein.', start: 'Starten',
             codeFive: 'Der Code hat fünf Ziffern.', wait: 'Einen Moment …', noConnection: 'Keine Verbindung zum Server. Versuche es nochmals.',
             interrupted: 'Dein Test wurde unterbrochen.', left: 'Du hast den Test verlassen. Er ist jetzt gesperrt.', lockedTitle: 'Test gesperrt',
             lockedText: 'Deine Antworten sind gespeichert. Melde dich bei deiner Lehrperson. Sie gibt den Wiederaufnahme-Code ein.',
@@ -74,7 +74,7 @@
             symCenter: 'Symmetriezentrum', symNone: 'Keine Symmetrie', symClear: 'Alles löschen', symAxis: 'Achse', symUndo: 'Rückgängig', symAxesOk: 'Symmetrieachsen richtig.', symAxesBad: 'Symmetrieachsen nicht richtig (Achse fehlt, zu viele oder schief).', symCenterOk: 'Symmetriezentrum richtig.', symCenterBad: 'Symmetriezentrum nicht richtig.', symSolution: 'Die Lösung ist grün eingezeichnet.',
             symHint: 'Achse: Klicke auf zwei Punkte der Symmetrieachse, sie geht dann durch die ganze Karte. Eine gezeichnete Achse kannst du an der Linie verschieben und an einem ihrer zwei Punkte drehen. Z: Klicke auf das Symmetriezentrum. Hat das Bild keine Symmetrie, klicke auf «Keine Symmetrie». Ungefähr genügt.',
             tryHint: 'Mit «Prüfen» bei einer Aufgabe siehst du, ob deine Eingabe stimmt. Die Lösung bleibt verborgen: Du kannst korrigieren und nochmals prüfen. Erst «Übung auswerten» ganz unten zeigt alle Lösungen. Danach lassen sich die Eingaben nicht mehr ändern.',
-            err_invalid_code: 'Diesen Code gibt es nicht. Prüfe deine Eingabe.', err_invalid_resume_code: 'Der Wiederaufnahme-Code stimmt nicht.',
+            err_invalid_code: 'Diesen Code gibt es nicht. Prüfe deine Eingabe.', err_invalid_login: 'Benutzername oder Code stimmt nicht. Prüfe deine Eingabe.', err_invalid_resume_code: 'Der Wiederaufnahme-Code stimmt nicht.',
             err_too_many_attempts: 'Zu viele falsche Versuche. Warte 15 Minuten oder melde dich bei deiner Lehrperson.',
             err_seb_required: 'Dieser Test kann nur mit dem Safe Exam Browser gelöst werden.',
             err_unknown_type: 'Dieser Test kann nicht gestartet werden. Melde dich bei deiner Lehrperson.',
@@ -91,7 +91,7 @@
             chooseArea: 'Domaine', chooseLevel: 'Difficulté', easy: 'Facile', medium: 'Moyen', hard: 'Exigeant',
             missionTitle: 'Où voles-tu aujourd’hui&nbsp;?', missionStart: 'Lancer la mission', sub_arithmetik: 'Planète des nombres', sub_algebra: 'Lune des équations', sub_geometrie: 'Galaxie des formes', stars: '{0} étoiles', starsOne: '1 étoile', starsRound: 'Étoiles de cet entraînement', progress: 'Progression', landing: 'Encore {0} tâches avant l’atterrissage', landingOne: 'Encore 1 tâche avant l’atterrissage', landed: 'Tout est rempli&nbsp;: prêt pour l’atterrissage&nbsp;!', landedDone: 'Atterri&nbsp;!',
             practiceHead: 'S’entraîner', practiceIntro2: 'Choisis ce que tu veux travailler et la difficulté. À chaque départ, tu reçois de nouvelles tâches. Rien n’est enregistré et il n’y a pas de note. Après la correction, tu vois la solution et la démarche de chaque tâche.', otherChoice: 'Autre choix',
-            language: 'Langue', startTitle: 'Commencer le test', enterCode: 'Saisis ton code à cinq chiffres.', code: 'Code', start: 'Commencer',
+            language: 'Langue', startTitle: 'Commencer le test', enterCode: 'Saisis ton nom d’utilisateur et ton code à cinq chiffres de la feuille de codes.', code: 'Code', username: 'Nom d’utilisateur', usernamePh: 'prenom.nom', enterUsername: 'Saisis ton nom d’utilisateur.', start: 'Commencer',
             codeFive: 'Le code comporte cinq chiffres.', wait: 'Un instant …', noConnection: 'Pas de connexion au serveur. Réessaie.',
             interrupted: 'Ton test a été interrompu.', left: 'Tu as quitté le test. Il est maintenant bloqué.', lockedTitle: 'Test bloqué',
             lockedText: 'Tes réponses sont enregistrées. Adresse-toi à ton enseignant·e, qui saisira le code de reprise.',
@@ -114,7 +114,7 @@
             symCenter: 'Centre de symétrie', symNone: 'Aucune symétrie', symClear: 'Tout effacer', symAxis: 'Axe', symUndo: 'Annuler', symAxesOk: 'Axes de symétrie justes.', symAxesBad: 'Axes de symétrie faux (axe manquant, en trop ou incliné).', symCenterOk: 'Centre de symétrie juste.', symCenterBad: 'Centre de symétrie faux.', symSolution: 'La solution est dessinée en vert.',
             symHint: 'Axe&nbsp;: clique sur deux points de l’axe de symétrie, il traverse alors toute la carte. Tu peux déplacer un axe dessiné en tirant sur la ligne et le tourner en tirant sur l’un de ses deux points. Z&nbsp;: clique sur le centre de symétrie. Si l’image n’a aucune symétrie, clique sur «&nbsp;Aucune symétrie&nbsp;». À peu près suffit.',
             tryHint: 'Avec «&nbsp;Vérifier&nbsp;» à côté d’une tâche, tu vois si ta réponse est juste. La solution reste cachée&nbsp;: tu peux corriger et vérifier encore. Seul «&nbsp;Corriger l’entraînement&nbsp;» tout en bas montre toutes les solutions. Ensuite, les réponses ne peuvent plus être modifiées.',
-            err_invalid_code: 'Ce code n’existe pas. Vérifie ta saisie.', err_invalid_resume_code: 'Le code de reprise est incorrect.',
+            err_invalid_code: 'Ce code n’existe pas. Vérifie ta saisie.', err_invalid_login: 'Le nom d’utilisateur ou le code est incorrect. Vérifie ta saisie.', err_invalid_resume_code: 'Le code de reprise est incorrect.',
             err_too_many_attempts: 'Trop d’essais erronés. Attends 15 minutes ou adresse-toi à ton enseignant·e.',
             err_seb_required: 'Ce test ne peut être fait qu’avec le Safe Exam Browser.',
             err_unknown_type: 'Ce test ne peut pas commencer. Adresse-toi à ton enseignant·e.',
@@ -131,7 +131,7 @@
             chooseArea: 'Campo', chooseLevel: 'Difficoltà', easy: 'Facile', medium: 'Medio', hard: 'Impegnativo',
             missionTitle: 'Dove voli oggi?', missionStart: 'Avvia la missione', sub_arithmetik: 'Pianeta dei numeri', sub_algebra: 'Luna delle equazioni', sub_geometrie: 'Galassia delle forme', stars: '{0} stelle', starsOne: '1 stella', starsRound: 'Stelle di questo esercizio', progress: 'Avanzamento', landing: 'Ancora {0} esercizi prima dell’atterraggio', landingOne: 'Ancora 1 esercizio prima dell’atterraggio', landed: 'Tutto compilato: pronti all’atterraggio!', landedDone: 'Atterrati!',
             practiceHead: 'Esercitarsi', practiceIntro2: 'Scegli cosa vuoi esercitare e la difficoltà. A ogni avvio ricevi nuovi esercizi. Non viene salvato nulla e non c’è nessun voto. Dopo la correzione vedi la soluzione e il procedimento di ogni esercizio.', otherChoice: 'Altra scelta',
-            language: 'Lingua', startTitle: 'Iniziare il test', enterCode: 'Inserisci il tuo codice di cinque cifre.', code: 'Codice', start: 'Iniziare',
+            language: 'Lingua', startTitle: 'Iniziare il test', enterCode: 'Inserisci il tuo nome utente e il tuo codice di cinque cifre del foglio dei codici.', code: 'Codice', username: 'Nome utente', usernamePh: 'nome.cognome', enterUsername: 'Inserisci il tuo nome utente.', start: 'Iniziare',
             codeFive: 'Il codice ha cinque cifre.', wait: 'Un momento …', noConnection: 'Nessuna connessione al server. Riprova.',
             interrupted: 'Il tuo test è stato interrotto.', left: 'Hai lasciato il test. Ora è bloccato.', lockedTitle: 'Test bloccato',
             lockedText: 'Le tue risposte sono salvate. Rivolgiti al tuo docente: inserirà il codice di ripresa.',
@@ -154,7 +154,7 @@
             symCenter: 'Centro di simmetria', symNone: 'Nessuna simmetria', symClear: 'Cancella tutto', symAxis: 'Asse', symUndo: 'Annulla', symAxesOk: 'Assi di simmetria giusti.', symAxesBad: 'Assi di simmetria sbagliati (asse mancante, in più o inclinato).', symCenterOk: 'Centro di simmetria giusto.', symCenterBad: 'Centro di simmetria sbagliato.', symSolution: 'La soluzione è disegnata in verde.',
             symHint: 'Asse: clicca su due punti dell’asse di simmetria, che attraversa poi tutta la carta. Puoi spostare un asse disegnato trascinando la linea e ruotarlo trascinando uno dei suoi due punti. Z: clicca sul centro di simmetria. Se l’immagine non ha simmetria, clicca su «Nessuna simmetria». Basta all’incirca.',
             tryHint: 'Con «Verifica» accanto a un esercizio vedi se la tua risposta è giusta. La soluzione resta nascosta: puoi correggere e verificare di nuovo. Solo «Correggi l’esercizio» in fondo mostra tutte le soluzioni. Dopo, le risposte non si possono più modificare.',
-            err_invalid_code: 'Questo codice non esiste. Controlla l’inserimento.', err_invalid_resume_code: 'Il codice di ripresa non è corretto.',
+            err_invalid_code: 'Questo codice non esiste. Controlla l’inserimento.', err_invalid_login: 'Nome utente o codice errato. Controlla l’inserimento.', err_invalid_resume_code: 'Il codice di ripresa non è corretto.',
             err_too_many_attempts: 'Troppi tentativi errati. Aspetta 15 minuti o rivolgiti al tuo docente.',
             err_seb_required: 'Questo test si può svolgere solo con il Safe Exam Browser.',
             err_unknown_type: 'Questo test non può essere avviato. Rivolgiti al tuo docente.',
@@ -171,7 +171,7 @@
             chooseArea: 'Area', chooseLevel: 'Difficulty', easy: 'Easy', medium: 'Medium', hard: 'Challenging',
             missionTitle: 'Where are you flying today?', missionStart: 'Start the mission', sub_arithmetik: 'Planet of numbers', sub_algebra: 'Moon of equations', sub_geometrie: 'Shape galaxy', stars: '{0} stars', starsOne: '1 star', starsRound: 'Stars in this practice', progress: 'Progress', landing: '{0} tasks left until landing', landingOne: '1 task left until landing', landed: 'All filled in: ready to land!', landedDone: 'Landed!',
             practiceHead: 'Practice', practiceIntro2: 'Choose what you want to practise and the difficulty. Every start gives you new tasks. Nothing is saved and there is no grade. After checking you see the solution and the steps for every task.', otherChoice: 'Change selection',
-            language: 'Language', startTitle: 'Start the test', enterCode: 'Enter your five-digit code.', code: 'Code', start: 'Start',
+            language: 'Language', startTitle: 'Start the test', enterCode: 'Enter your username and your five-digit code from the code sheet.', code: 'Code', username: 'Username', usernamePh: 'firstname.lastname', enterUsername: 'Enter your username.', start: 'Start',
             codeFive: 'The code has five digits.', wait: 'One moment …', noConnection: 'No connection to the server. Please try again.',
             interrupted: 'Your test was interrupted.', left: 'You left the test. It is now locked.', lockedTitle: 'Test locked',
             lockedText: 'Your answers are saved. Go to your teacher, who will enter the resume code.',
@@ -194,7 +194,7 @@
             symCenter: 'Centre of symmetry', symNone: 'No symmetry', symClear: 'Delete all', symAxis: 'Axis', symUndo: 'Undo', symAxesOk: 'Axes of symmetry right.', symAxesBad: 'Axes of symmetry wrong (an axis missing, too many or tilted).', symCenterOk: 'Centre of symmetry right.', symCenterBad: 'Centre of symmetry wrong.', symSolution: 'The solution is drawn in green.',
             symHint: 'Axis: click two points of the axis of symmetry; it then crosses the whole card. You can move a drawn axis by dragging the line and turn it by dragging one of its two points. Z: click the centre of symmetry. If the picture has no symmetry, click “No symmetry”. Roughly is enough.',
             tryHint: 'Use «Check» next to a task to see whether your answer is right. The solution stays hidden, so you can correct it and check again. Only «Finish and show solutions» at the bottom shows all solutions. After that, the answers can no longer be changed.',
-            err_invalid_code: 'This code does not exist. Check your entry.', err_invalid_resume_code: 'The resume code is wrong.',
+            err_invalid_code: 'This code does not exist. Check your entry.', err_invalid_login: 'Username or code is wrong. Check your entry.', err_invalid_resume_code: 'The resume code is wrong.',
             err_too_many_attempts: 'Too many wrong attempts. Wait 15 minutes or ask your teacher.',
             err_seb_required: 'This test can only be taken with the Safe Exam Browser.',
             err_unknown_type: 'This test cannot be started. Ask your teacher.',
@@ -2144,6 +2144,7 @@
 
         const st = {
             code: '',
+            username: '',
             token: '',
             student: '',
             test: '',
@@ -2168,7 +2169,7 @@
             }
 
             const prev = store.get(KEY);
-            store.set(KEY, {code: st.code, token: st.token, lang, ggb: ggbSnapshots(root, prev && prev.code === st.code ? prev.ggb : {})});
+            store.set(KEY, {code: st.code, username: st.username, token: st.token, lang, ggb: ggbSnapshots(root, prev && prev.code === st.code ? prev.ggb : {})});
         }
 
         async function post(action, data) {
@@ -2297,9 +2298,13 @@
                     ${langPicker()}
                     <h2>${tx('startTitle')}</h2>
                     <p>${tx('enterCode')}</p>
-                    <form class="st-row" novalidate>
-                        <label class="st-sr" for="st-code">${tx('code')}</label>
-                        <input id="st-code" class="st-code" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" placeholder="12345">
+                    <form class="st-loginform" novalidate>
+                        <label class="st-field"><span>${tx('username')}</span>
+                            <input id="st-user" class="st-user" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" placeholder="${esc(tx('usernamePh'))}" value="${esc(st.username)}">
+                        </label>
+                        <label class="st-field"><span>${tx('code')}</span>
+                            <input id="st-code" class="st-code" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" placeholder="12345">
+                        </label>
                         <button type="submit" class="st-btn">${tx('start')}</button>
                     </form>
                     <div class="st-msg" aria-live="polite"></div>
@@ -2307,26 +2312,37 @@
             root.lang = lang;
             bindPicker(root, showLogin);
             const input = root.querySelector('#st-code');
+            const userInput = root.querySelector('#st-user');
             // Digits only, at most five
             input.addEventListener('input', () => {
                 input.value = input.value.replace(/\D/g, '').slice(0, 5);
             });
-            input.focus();
+            (st.username ? input : userInput).focus();
             root.querySelector('form').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const code = input.value.replace(/\D/g, '');
+                const username = userInput.value.trim();
+
+                if ('' === username) {
+                    message('warn', tx('enterUsername'));
+                    userInput.focus();
+
+                    return;
+                }
 
                 if (5 !== code.length) {
                     message('warn', tx('codeFive'));
+                    input.focus();
 
                     return;
                 }
 
                 st.code = code;
+                st.username = username;
                 message('', tx('wait'));
 
                 try {
-                    const res = await post('start', {code, lang});
+                    const res = await post('start', {code, username, lang});
 
                     if ('error' === res.state) {
                         message('bad', esc(errorText(res, 'noConnection')));
@@ -2377,7 +2393,7 @@
                 }
 
                 try {
-                    const res = await post('resume', {code: st.code, resumeCode, lang});
+                    const res = await post('resume', {code: st.code, username: st.username, resumeCode, lang});
 
                     if ('error' === res.state) {
                         message('bad', esc(errorText(res, 'noConnection')));
@@ -2666,10 +2682,11 @@
 
         if (saved && /^\d{5}$/.test(String(saved.code || ''))) {
             st.code = saved.code;
+            st.username = String(saved.username || '');
             lang = LANGS[saved.lang] ? saved.lang : lang;
             showLogin();
             message('', tx('wait'));
-            post('continue', {code: st.code, token: String(saved.token || ''), lang}).then((res) => {
+            post('continue', {code: st.code, username: st.username, token: String(saved.token || ''), lang}).then((res) => {
                 // Preview without a running attempt: back to the start screen
                 if ('none' === res.state) {
                     store.remove(KEY);

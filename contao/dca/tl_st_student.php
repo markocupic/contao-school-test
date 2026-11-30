@@ -60,7 +60,7 @@ $GLOBALS['TL_DCA']['tl_st_student'] = [
         ],
     ],
     'palettes' => [
-        'default' => '{name_legend},firstname,lastname',
+        'default' => '{name_legend},firstname,lastname;{login_legend},username',
     ],
     'fields' => [
         'id' => [
@@ -86,6 +86,14 @@ $GLOBALS['TL_DCA']['tl_st_student'] = [
             'exclude' => true,
             'search' => true,
             'eval' => ['mandatory' => true, 'maxlength' => 64, 'tl_class' => 'w50'],
+            'sql' => "varchar(64) NOT NULL default ''",
+        ],
+        // Test login together with the code; generated from the name if empty (StudentDcaListener)
+        'username' => [
+            'inputType' => 'text',
+            'exclude' => true,
+            'search' => true,
+            'eval' => ['maxlength' => 64, 'tl_class' => 'w50'],
             'sql' => "varchar(64) NOT NULL default ''",
         ],
     ],

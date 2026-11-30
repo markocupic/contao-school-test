@@ -62,12 +62,16 @@ final class TestSession
         return $p ? ['only' => (bool) $p['acceptSebBrowserOnly'], 'configKey' => (string) $p['sebConfigKey']] : null;
     }
 
-    public function start(string $code, string $lang = TaskTranslator::DEFAULT): array
+    /**
+     * Login with username and code. Wrong username and unknown code give the same answer, so
+     * nobody learns whether a code exists (or whose it is).
+     */
+    public function start(string $code, string $username, string $lang = TaskTranslator::DEFAULT): array
     {
-        $p = $this->findByCode($code);
+        $p = $this->findByLogin($code, $username);
 
         if (!$p) {
-            return $this->error('invalid_code', 'Diesen Code gibt es nicht. Prüfe deine Eingabe.');
+            return $this->invalidLogin();
         }
 
         return match ($p['status']) {
@@ -81,12 +85,12 @@ final class TestSession
         };
     }
 
-    public function resume(string $code, string $resumeCode, string $lang = TaskTranslator::DEFAULT): array
+    public function resume(string $code, string $username, string $resumeCode, string $lang = TaskTranslator::DEFAULT): array
     {
-        $p = $this->findByCode($code);
+        $p = $this->findByLogin($code, $username);
 
         if (!$p) {
-            return $this->error('invalid_code', 'Diesen Code gibt es nicht. Prüfe deine Eingabe.');
+            return $this->invalidLogin();
         }
 
         if (ParticipationStatus::FINISHED === $p['status']) {
@@ -94,7 +98,7 @@ final class TestSession
         }
 
         if (!\in_array($p['status'], [ParticipationStatus::RUNNING, ParticipationStatus::LOCKED], true)) {
-            return $this->start($code, $lang);
+            return $this->start($code, $username, $lang);
         }
 
         $expected = strtoupper(trim((string) $p['resumeCode']));
@@ -131,12 +135,13 @@ final class TestSession
      * The page was reloaded: a running test with a valid token goes on without the resume code.
      * A locked test (lock on leave) or another device needs the resume code as before.
      */
-    public function continue(string $code, string $token, string $lang = TaskTranslator::DEFAULT): array
+    public function continue(string $code, string $token, string $lang = TaskTranslator::DEFAULT, string $username = ''): array
     {
         $p = $this->findRunning($code, $token);
 
+        // Without the token of this tab: like a new login, which needs the username
         if (!$p) {
-            return $this->start($code, $lang);
+            return $this->start($code, $username, $lang);
         }
 
         if ($this->isTimeUp($p)) {
@@ -157,7 +162,7 @@ final class TestSession
         $p = $this->findRunning($code, $token);
 
         if (!$p) {
-            return $this->notRunning($code);
+            return $this->notRunning();
         }
 
         $sections = $this->decode($p['tasks']);
@@ -183,7 +188,7 @@ final class TestSession
         $p = $this->findRunning($code, $token);
 
         if (!$p) {
-            return $this->notRunning($code);
+            return $this->notRunning();
         }
 
         $reason = preg_replace('/[^a-z_]/', '', strtolower($reason)) ?: 'left';
@@ -222,7 +227,7 @@ final class TestSession
         $p = $this->findRunning($code, $token);
 
         if (!$p) {
-            return $this->notRunning($code);
+            return $this->notRunning();
         }
 
         return $this->finalize($p, $this->evaluator->sanitizeAnswers($this->decode($p['tasks']), $answers), $this->isTimeUp($p) ? 'time_up' : 'submitted');
@@ -385,20 +390,43 @@ final class TestSession
         ];
     }
 
-    private function notRunning(string $code): array
+    /**
+     * Saving or handing in without a valid token. Name and points only after a new login (start),
+     * so a guessed code with any token tells nothing about the student.
+     */
+    private function notRunning(): array
     {
-        $p = $this->findByCode($code);
-
-        if ($p && ParticipationStatus::FINISHED === $p['status']) {
-            return $this->finishedPayload($p);
-        }
-
         return ['state' => 'locked'];
     }
 
     private function error(string $code, string $message): array
     {
         return ['state' => 'error', 'error' => $code, 'message' => $message];
+    }
+
+    public function isValidLogin(string $code, string $username): bool
+    {
+        return null !== $this->findByLogin($code, $username);
+    }
+
+    /**
+     * The participation behind code and username, null if one of them is wrong.
+     */
+    private function findByLogin(string $code, string $username): array|null
+    {
+        $p = $this->findByCode($code);
+        $given = Username::normalize($username);
+
+        if (!$p || '' === $given || '' === (string) $p['username'] || !hash_equals((string) $p['username'], $given)) {
+            return null;
+        }
+
+        return $p;
+    }
+
+    private function invalidLogin(): array
+    {
+        return $this->error('invalid_login', 'Benutzername oder Code stimmt nicht. Prüfe deine Eingabe.');
     }
 
     private function findByCode(string $code): array|null
@@ -408,9 +436,10 @@ final class TestSession
         }
 
         $row = $this->connection->fetchAssociative(
-            'SELECT p.*, t.title AS testTitle, t.resumeCode, t.lockOnLeave, t.gradeStep, t.pointsForSix, t.timeLimit, t.acceptSebBrowserOnly, t.sebConfigKey
+            'SELECT p.*, t.title AS testTitle, t.resumeCode, t.lockOnLeave, t.gradeStep, t.pointsForSix, t.timeLimit, t.acceptSebBrowserOnly, t.sebConfigKey, COALESCE(s.username, \'\') AS username
                FROM tl_st_participation p
                JOIN tl_st_test t ON t.id = p.pid
+               LEFT JOIN tl_st_student s ON s.id = p.student
               WHERE p.code = ? AND t.published = 1',
             [$code],
         );

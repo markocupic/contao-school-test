@@ -33,6 +33,11 @@
 .school-test, .school-test * { box-sizing: border-box; }
 /* Width: characters + letter spacing + padding + border, independent of the site's font */
 .school-test .st-code { font-size: 1.6rem; font-variant-numeric: tabular-nums; letter-spacing: .2em; width: calc(5ch + 1.2em + 28px); text-align: center; padding: 8px 12px; border: 2px solid var(--st-line); border-radius: 10px; }
+.school-test .st-loginform { display: flex; flex-wrap: wrap; gap: 12px 14px; align-items: flex-end; }
+.school-test .st-field { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .95rem; }
+.school-test .st-user { font-size: 1.25rem; width: min(17em, 80vw); padding: 10px 12px; border: 2px solid var(--st-line); border-radius: 10px; }
+.school-test .st-loginform .st-user,
+.school-test .st-loginform .st-code { height: 3.4rem; }
 .school-test .st-resume { width: calc(6 * .8em + 1.4em + 28px); letter-spacing: .15em; text-transform: uppercase; }
 .school-test .st-btn { font: inherit; font-weight: 600; padding: 10px 20px; border: 0; border-radius: 10px; background: var(--st-accent); color: #fff; cursor: pointer; }
 .school-test .st-btn2 { background: #fff; color: var(--st-accent); border: 2px solid var(--st-accent); padding: 8px 18px; }
@@ -349,6 +354,7 @@
 .school-test.st-space .st-card p { color: #c9d1f5; }
 .school-test.st-space .st-card strong { color: #fff; }
 .school-test.st-space .st-card .st-code { border: 2px solid #3d4f9a; border-radius: 14px; background: #fff; color: var(--st-ink); font-weight: 800; }
+.school-test.st-space .st-card .st-user { border: 2px solid #3d4f9a; border-radius: 14px; background: #fff; color: var(--st-ink); font-weight: 700; }
 .school-test.st-space .st-card .st-code:focus { border-color: var(--st-sun); box-shadow: 0 0 0 3px rgba(255, 209, 102, .35); }
 .school-test.st-space .st-card .st-btn { background: var(--st-sun); color: var(--st-sky); font-family: var(--st-round); font-weight: 800; font-size: 1.05rem; border-radius: 14px; box-shadow: 0 4px 0 var(--st-sun-dark); }
 .school-test.st-space .st-card .st-link { color: var(--st-sun); }

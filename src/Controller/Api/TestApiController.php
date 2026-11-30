@@ -24,7 +24,7 @@ use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * JSON endpoints for the frontend test. Authentication is the student code plus
+ * JSON endpoints for the frontend test. Authentication is username and student code plus
  * a random token that only the device which started (or resumed) the test knows.
  */
 #[AsController]
@@ -61,6 +61,15 @@ final class TestApiController
             return $this->json(['state' => 'error', 'error' => 'too_many_attempts', 'message' => 'Zu viele falsche Versuche. Warte 15 Minuten oder melde dich bei deiner Lehrperson.'], 429);
         }
 
+        $username = (string) ($data['username'] ?? '');
+
+        // Login first: the SEB answer must not tell whether a code exists
+        if (\in_array($action, ['start', 'resume'], true) && !$this->session->isValidLogin($code, $username)) {
+            $this->registerFailure($request);
+
+            return $this->json(['state' => 'error', 'error' => 'invalid_login', 'message' => 'Benutzername oder Code stimmt nicht. Prüfe deine Eingabe.']);
+        }
+
         // Tests for the Safe Exam Browser only: no other browser can start, save or submit
         $seb = $this->session->sebSettings($code);
 
@@ -69,15 +78,15 @@ final class TestApiController
         }
 
         $result = match ($action) {
-            'start' => $this->session->start($code, $lang),
-            'resume' => $this->session->resume($code, (string) ($data['resumeCode'] ?? ''), $lang),
-            'continue' => $this->session->continue($code, $token, $lang),
+            'start' => $this->session->start($code, $username, $lang),
+            'resume' => $this->session->resume($code, $username, (string) ($data['resumeCode'] ?? ''), $lang),
+            'continue' => $this->session->continue($code, $token, $lang, $username),
             'save' => $this->session->save($code, $token, $data['answers'] ?? []),
             'lock' => $this->session->lock($code, $token, (string) ($data['reason'] ?? 'left'), $data['answers'] ?? null),
             'submit' => $this->session->submit($code, $token, $data['answers'] ?? []),
         };
 
-        if ('error' === ($result['state'] ?? null) && \in_array($result['error'] ?? '', ['invalid_code', 'invalid_resume_code'], true)) {
+        if ('error' === ($result['state'] ?? null) && \in_array($result['error'] ?? '', ['invalid_code', 'invalid_login', 'invalid_resume_code'], true)) {
             $this->registerFailure($request);
         }
 

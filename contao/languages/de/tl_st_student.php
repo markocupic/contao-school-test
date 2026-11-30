@@ -15,3 +15,5 @@ declare(strict_types=1);
 $GLOBALS['TL_LANG']['tl_st_student']['name_legend'] = 'Name';
 $GLOBALS['TL_LANG']['tl_st_student']['firstname'] = ['Vorname', ''];
 $GLOBALS['TL_LANG']['tl_st_student']['lastname'] = ['Nachname', ''];
+$GLOBALS['TL_LANG']['tl_st_student']['login_legend'] = 'Test-Login';
+$GLOBALS['TL_LANG']['tl_st_student']['username'] = ['Benutzername', 'Für den Test-Login zusammen mit dem Code, steht auf dem Codeblatt. Leer lassen: wird aus Vor- und Nachname erzeugt (z. B. «anna.muster»). Nur Kleinbuchstaben, Ziffern und Punkt; muss in der Klasse eindeutig sein.'];
