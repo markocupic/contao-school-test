@@ -48,4 +48,18 @@ class UnpublishTestsCronTest extends TestCase
         $this->assertSame(1, $cron->run($now + 120 * 60));
         $this->assertSame([], $published());
     }
+
+    public function testMinutesAreConfigurable(): void
+    {
+        $c = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $c->executeStatement('CREATE TABLE tl_st_test (id INTEGER PRIMARY KEY, title TEXT, published INT DEFAULT 0, publishedAt INT DEFAULT 0)');
+
+        $now = 1_800_000_000;
+        $c->insert('tl_st_test', ['id' => 1, 'title' => 'Test', 'published' => 1, 'publishedAt' => $now - 45 * 60]);
+
+        // 0: tests are never unpublished automatically
+        $this->assertSame(0, (new UnpublishTestsCron($c, 0))->run($now + 100000 * 60));
+        $this->assertSame(0, (new UnpublishTestsCron($c, 46))->run($now));
+        $this->assertSame(1, (new UnpublishTestsCron($c, 45))->run($now));
+    }
 }

@@ -20,7 +20,6 @@ use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
 use Contao\DataContainer;
 use Contao\StringUtil;
 use Doctrine\DBAL\Connection;
-use Markocupic\ContaoSchoolTest\Cron\UnpublishTestsCron;
 use Markocupic\ContaoSchoolTest\Participation\CodeGenerator;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationStatus;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationSynchronizer;
@@ -28,6 +27,7 @@ use Markocupic\ContaoSchoolTest\TestType\TaskCounts;
 use Markocupic\ContaoSchoolTest\TestType\TaskKindsInterface;
 use Markocupic\ContaoSchoolTest\TestType\TestTypeRegistry;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class TestDcaListener
 {
@@ -37,6 +37,8 @@ class TestDcaListener
         private readonly CodeGenerator $codeGenerator,
         private readonly ParticipationSynchronizer $synchronizer,
         private readonly Security $security,
+        #[Autowire(param: 'markocupic_contao_school_test.unpublish_after')]
+        private readonly int $unpublishAfter = 120,
     ) {
     }
 
@@ -172,7 +174,7 @@ class TestDcaListener
     }
 
     /**
-     * Publishing (checkbox or toggle in the list) starts the 120 minutes after which
+     * Publishing (checkbox or toggle in the list) starts the time (unpublish_after) after which
      * Cron\UnpublishTestsCron withdraws the test. Saving a published test again does not restart them.
      */
     #[AsCallback(table: 'tl_st_test', target: 'fields.published.save')]
@@ -272,8 +274,8 @@ class TestDcaListener
         }
 
         // Published tests are withdrawn automatically (Cron\UnpublishTestsCron)
-        if ($row['published'] && (int) ($row['publishedAt'] ?? 0) > 0) {
-            $owner .= ' · freigegeben bis '.date('H:i', (int) $row['publishedAt'] + UnpublishTestsCron::MINUTES * 60);
+        if ($this->unpublishAfter > 0 && $row['published'] && (int) ($row['publishedAt'] ?? 0) > 0) {
+            $owner .= ' · freigegeben bis '.date('H:i', (int) $row['publishedAt'] + $this->unpublishAfter * 60);
         }
 
         return \sprintf(
