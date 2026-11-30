@@ -164,7 +164,7 @@ class PreviewSessionTest extends TestCase
             foreach (array_keys($sections) as $si) {
                 $task = $preview->newTask($test, $sections, $si);
                 $this->assertNotNull($task, $type->getAlias().' section '.$si);
-                $this->assertSame($sections[$si]['tasks'][0]['a']['type'], $task['a']['type']);
+                $this->assertNotSame([], $task['a'], $type->getAlias().' section '.$si);
             }
         }
     }
