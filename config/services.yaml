@@ -23,3 +23,7 @@ services:
     # Called by Contao through $GLOBALS['BE_MOD'][...]['codesheet'] / ['evaluation'], must be public
     Markocupic\ContaoSchoolTest\Controller\Backend\PrintController:
         public: true
+
+    # «Zurücksetzen» in the participation list ($GLOBALS['BE_MOD'][...]['reset']), must be public
+    Markocupic\ContaoSchoolTest\Controller\Backend\ParticipationController:
+        public: true

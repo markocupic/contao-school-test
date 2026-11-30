@@ -62,6 +62,12 @@ $GLOBALS['TL_DCA']['tl_st_participation'] = [
                 'href' => 'act=show',
                 'icon' => 'show.svg',
             ],
+            // Student starts again from the beginning (ParticipationController::reset())
+            'reset' => [
+                'href' => 'key=reset',
+                'icon' => 'bundles/markocupiccontaoschooltest/icons/reset.svg',
+                'attributes' => 'onclick="if(!confirm(\''.($GLOBALS['TL_LANG']['tl_st_participation']['resetConfirm'] ?? 'Zurücksetzen?').'\'))return false"',
+            ],
         ],
     ],
     'palettes' => [

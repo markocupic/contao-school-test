@@ -29,3 +29,5 @@ $GLOBALS['TL_LANG']['tl_st_participation']['lockCount'] = ['Anzahl Sperren', 'Wi
 $GLOBALS['TL_LANG']['tl_st_participation']['usedSeconds'] = ['Benötigte Zeit (Sekunden)', 'Ohne die Zeit, in der der Test gesperrt war.'];
 $GLOBALS['TL_LANG']['tl_st_participation']['startedAt'] = ['Gestartet', ''];
 $GLOBALS['TL_LANG']['tl_st_participation']['finishedAt'] = ['Abgegeben', ''];
+$GLOBALS['TL_LANG']['tl_st_participation']['reset'] = ['Zurücksetzen', 'Test dieser Schülerin bzw. dieses Schülers zurücksetzen: beginnt mit gleichem Benutzernamen und Code noch einmal von vorne'];
+$GLOBALS['TL_LANG']['tl_st_participation']['resetConfirm'] = 'Test zurücksetzen? Antworten, Punkte, Note und Zeit werden gelöscht. Die Schülerin bzw. der Schüler beginnt mit gleichem Benutzernamen und Code noch einmal von vorne.';

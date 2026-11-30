@@ -12,6 +12,7 @@ declare(strict_types=1);
  * @link https://github.com/markocupic/contao-school-test
  */
 
+use Markocupic\ContaoSchoolTest\Controller\Backend\ParticipationController;
 use Markocupic\ContaoSchoolTest\Controller\Backend\PrintController;
 
 /*
@@ -26,5 +27,6 @@ $GLOBALS['BE_MOD']['school_test'] = [
         'codesheet' => [PrintController::class, 'codeSheet'],
         'evaluation' => [PrintController::class, 'evaluation'],
         'worksheet' => [PrintController::class, 'worksheet'],
+        'reset' => [ParticipationController::class, 'reset'],
     ],
 ];

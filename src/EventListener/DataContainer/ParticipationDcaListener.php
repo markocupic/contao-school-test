@@ -16,15 +16,18 @@ namespace Markocupic\ContaoSchoolTest\EventListener\DataContainer;
 
 use Contao\CoreBundle\DependencyInjection\Attribute\AsCallback;
 use Contao\DataContainer;
+use Contao\CoreBundle\DataContainer\DataContainerOperation;
 use Contao\StringUtil;
 use Doctrine\DBAL\Connection;
 use Markocupic\ContaoSchoolTest\Grading\GradeCalculator;
+use Markocupic\ContaoSchoolTest\Participation\ParticipationReset;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationStatus;
 
 class ParticipationDcaListener
 {
     public function __construct(
         private readonly Connection $connection,
+        private readonly ParticipationReset $reset,
     ) {
     }
 
@@ -57,6 +60,17 @@ class ParticipationDcaListener
     }
 
     /**
+     * «Zurücksetzen» only where there is something to reset.
+     */
+    #[AsCallback(table: 'tl_st_participation', target: 'list.operations.reset.button')]
+    public function resetButton(DataContainerOperation $operation): void
+    {
+        if (ParticipationStatus::OPEN === ($operation->getRecord()['status'] ?? ParticipationStatus::OPEN)) {
+            $operation->disable();
+        }
+    }
+
+    /**
      * Setting the status back to "open" resets the test completely (new tasks on next start).
      */
     #[AsCallback(table: 'tl_st_participation', target: 'config.onsubmit')]
@@ -64,19 +78,9 @@ class ParticipationDcaListener
     {
         $status = $dc->activeRecord?->status;
 
-        if (ParticipationStatus::OPEN === $status) {
-            $this->connection->update('tl_st_participation', [
-                'token' => '',
-                'tasks' => null,
-                'answers' => null,
-                'points' => 0,
-                'maxPoints' => 0,
-                'grade' => '',
-                'startedAt' => 0,
-                'finishedAt' => 0,
-                'runningSince' => 0,
-                'usedSeconds' => 0,
-            ], ['id' => $dc->id]);
+        // Set back to «open» by hand: like «Zurücksetzen» (only if the test was started or locked)
+        if (ParticipationStatus::OPEN === $status && ((int) $dc->activeRecord?->startedAt > 0 || (int) $dc->activeRecord?->lockCount > 0 || !empty($dc->activeRecord?->answers))) {
+            $this->reset->reset((int) $dc->id);
         } elseif (ParticipationStatus::LOCKED === $status) {
             $this->connection->update('tl_st_participation', ['token' => ''], ['id' => $dc->id]);
         }
