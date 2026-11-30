@@ -20,6 +20,7 @@ use Contao\CoreBundle\DependencyInjection\Attribute\AsHook;
 use Contao\DataContainer;
 use Contao\StringUtil;
 use Doctrine\DBAL\Connection;
+use Markocupic\ContaoSchoolTest\Cron\UnpublishTestsCron;
 use Markocupic\ContaoSchoolTest\Participation\CodeGenerator;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationStatus;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationSynchronizer;
@@ -171,6 +172,28 @@ class TestDcaListener
     }
 
     /**
+     * Publishing (checkbox or toggle in the list) starts the 120 minutes after which
+     * Cron\UnpublishTestsCron withdraws the test. Saving a published test again does not restart them.
+     */
+    #[AsCallback(table: 'tl_st_test', target: 'fields.published.save')]
+    public function savePublished(mixed $value, DataContainer $dc): mixed
+    {
+        if (!$dc->id) {
+            return $value;
+        }
+
+        $was = (bool) $this->connection->fetchOne('SELECT published FROM tl_st_test WHERE id = ?', [(int) $dc->id]);
+
+        if ($value && !$was) {
+            $this->connection->update('tl_st_test', ['publishedAt' => time()], ['id' => (int) $dc->id]);
+        } elseif (!$value && $was) {
+            $this->connection->update('tl_st_test', ['publishedAt' => 0], ['id' => (int) $dc->id]);
+        }
+
+        return $value;
+    }
+
+    /**
      * Config Key of the SEB configuration: 64 hexadecimal characters (stored in lower case) or empty.
      */
     #[AsCallback(table: 'tl_st_test', target: 'fields.sebConfigKey.save')]
@@ -246,6 +269,11 @@ class TestDcaListener
         if ($user instanceof BackendUser && $user->isAdmin) {
             $name = (string) $this->connection->fetchOne('SELECT name FROM tl_user WHERE id = ?', [(int) $row['author']]);
             $owner = ' · '.($name ? StringUtil::specialchars(StringUtil::decodeEntities($name)) : 'ohne Besitzer');
+        }
+
+        // Published tests are withdrawn automatically (Cron\UnpublishTestsCron)
+        if ($row['published'] && (int) ($row['publishedAt'] ?? 0) > 0) {
+            $owner .= ' · freigegeben bis '.date('H:i', (int) $row['publishedAt'] + UnpublishTestsCron::MINUTES * 60);
         }
 
         return \sprintf(

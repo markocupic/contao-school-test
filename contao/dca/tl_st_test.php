@@ -258,5 +258,10 @@ $GLOBALS['TL_DCA']['tl_st_test'] = [
             'eval' => ['doNotCopy' => true, 'tl_class' => 'w50'],
             'sql' => ['type' => 'boolean', 'default' => false],
         ],
+        // Time of publishing, set by TestDcaListener; Cron\UnpublishTestsCron withdraws the test 120 minutes later
+        'publishedAt' => [
+            'eval' => ['doNotCopy' => true],
+            'sql' => 'int(10) unsigned NOT NULL default 0',
+        ],
     ],
 ];

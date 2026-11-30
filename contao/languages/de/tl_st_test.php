@@ -48,7 +48,7 @@ $GLOBALS['TL_LANG']['tl_st_test']['sebConfigKey'] = ['Config Key', 'Empfohlen: d
 $GLOBALS['TL_LANG']['tl_st_test']['lockOnLeave'] = ['Bei Verlassen sperren', 'Wechselt eine Schülerin oder ein Schüler im Browser die Seite (anderer Tab, Fenster minimiert, neu laden, wegnavigieren), wird der Test gesperrt. Weiter geht es nur mit dem Wiederaufnahme-Code.'];
 $GLOBALS['TL_LANG']['tl_st_test']['resumeCode'] = ['Wiederaufnahme-Code', 'Genau 6 Zeichen (Buchstaben und Ziffern), nur für die Lehrperson. Leer lassen erzeugt automatisch einen Code.'];
 $GLOBALS['TL_LANG']['tl_st_test']['codeSheetNote'] = ['Hinweis auf dem Codeblatt', 'Zum Beispiel die Adresse der Testseite: «www.schule-ettiswil.ch/test».'];
-$GLOBALS['TL_LANG']['tl_st_test']['published'] = ['Test freigeben', 'Nur freigegebene Tests können im Frontend gestartet werden.'];
+$GLOBALS['TL_LANG']['tl_st_test']['published'] = ['Test freigeben', 'Nur freigegebene Tests können im Frontend gestartet werden. Die Freigabe wird 120 Minuten nach dem Freigeben automatisch wieder aufgehoben.'];
 
 $GLOBALS['TL_LANG']['tl_st_test']['children'] = 'Teilnahmen des Tests ID %s anzeigen';
 $GLOBALS['TL_LANG']['tl_st_test']['codesheet'] = 'Codeblatt drucken';
