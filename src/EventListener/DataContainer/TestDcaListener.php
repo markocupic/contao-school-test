@@ -27,6 +27,7 @@ use Markocupic\ContaoSchoolTest\TestType\TaskCounts;
 use Markocupic\ContaoSchoolTest\TestType\TaskKindsInterface;
 use Markocupic\ContaoSchoolTest\TestType\TestTypeRegistry;
 use Symfony\Bundle\SecurityBundle\Security;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class TestDcaListener
 {
@@ -36,6 +37,8 @@ class TestDcaListener
         private readonly CodeGenerator $codeGenerator,
         private readonly ParticipationSynchronizer $synchronizer,
         private readonly Security $security,
+        #[Autowire(param: 'markocupic_contao_school_test.unpublish_after')]
+        private readonly int $unpublishAfter = 120,
     ) {
     }
 
@@ -171,6 +174,28 @@ class TestDcaListener
     }
 
     /**
+     * Publishing (checkbox or toggle in the list) starts the time (unpublish_after) after which
+     * Cron\UnpublishTestsCron withdraws the test. Saving a published test again does not restart them.
+     */
+    #[AsCallback(table: 'tl_st_test', target: 'fields.published.save')]
+    public function savePublished(mixed $value, DataContainer $dc): mixed
+    {
+        if (!$dc->id) {
+            return $value;
+        }
+
+        $was = (bool) $this->connection->fetchOne('SELECT published FROM tl_st_test WHERE id = ?', [(int) $dc->id]);
+
+        if ($value && !$was) {
+            $this->connection->update('tl_st_test', ['publishedAt' => time()], ['id' => (int) $dc->id]);
+        } elseif (!$value && $was) {
+            $this->connection->update('tl_st_test', ['publishedAt' => 0], ['id' => (int) $dc->id]);
+        }
+
+        return $value;
+    }
+
+    /**
      * Config Key of the SEB configuration: 64 hexadecimal characters (stored in lower case) or empty.
      */
     #[AsCallback(table: 'tl_st_test', target: 'fields.sebConfigKey.save')]
@@ -246,6 +271,11 @@ class TestDcaListener
         if ($user instanceof BackendUser && $user->isAdmin) {
             $name = (string) $this->connection->fetchOne('SELECT name FROM tl_user WHERE id = ?', [(int) $row['author']]);
             $owner = ' · '.($name ? StringUtil::specialchars(StringUtil::decodeEntities($name)) : 'ohne Besitzer');
+        }
+
+        // Published tests are withdrawn automatically (Cron\UnpublishTestsCron)
+        if ($this->unpublishAfter > 0 && $row['published'] && (int) ($row['publishedAt'] ?? 0) > 0) {
+            $owner .= ' · freigegeben bis '.date('H:i', (int) $row['publishedAt'] + $this->unpublishAfter * 60);
         }
 
         return \sprintf(
