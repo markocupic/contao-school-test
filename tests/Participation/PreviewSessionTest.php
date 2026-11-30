@@ -121,6 +121,54 @@ class PreviewSessionTest extends TestCase
         $this->assertSame(['state' => 'none'], $preview->continue($session, [...$changed, 'timeLimit' => 30]));
     }
 
+    public function testReplaceOneTask(): void
+    {
+        $preview = $this->preview();
+        $session = new Session(new MockArraySessionStorage());
+        $test = [...$this->record(), 'taskCounts' => serialize([['kind' => 'rechteck', 'count' => '2', 'difficulty' => 'easy'], ['kind' => 'kreis', 'count' => '3', 'difficulty' => 'hard']])];
+        $sections = (new FigureAreaTestType())->generate($test);
+        $test['tasks'] = json_encode($sections, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+
+        $preview->start($session, $test);
+        $preview->save($session, $test, ['s0t0' => ['1', '2'], 's1t1' => ['5']]);
+
+        // Same kind and difficulty, different from the other tasks of the section
+        for ($i = 0; $i < 20; ++$i) {
+            $task = $preview->newTask($test, $sections, 1);
+            $this->assertSame('kreis', $task['area']);
+            $this->assertNotContains($task['key'], array_column($sections[1]['tasks'], 'key'));
+        }
+
+        $this->assertNull($preview->newTask($test, $sections, 5), 'no such section');
+        $this->assertNull($preview->newTask([...$test, 'taskCounts' => serialize([['kind' => 'trapez', 'count' => '1']])], $sections, 0), 'tasks no longer fit the rows');
+
+        $sections[1]['tasks'][1] = $task;
+        $test['tasks'] = json_encode($sections, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE);
+        $run = $preview->adopt($session, $test, ['s0t0' => ['1', '2'], 's1t1' => ['5']], 's1t1');
+
+        $this->assertSame('running', $run['state']);
+        $this->assertSame(['s0t0' => ['1', '2']], (array) $run['answers'], 'answers of the replaced task are gone, the others stay');
+        $this->assertSame($test['tasks'], $preview->row($session, $test)['tasks']);
+        $this->assertSame('running', $preview->continue($session, $test)['state'], 'the attempt fits the changed test');
+    }
+
+    public function testEveryTypeCanReplaceEverySection(): void
+    {
+        $types = [new \Markocupic\ContaoSchoolTest\TestType\AngleTestType(), new \Markocupic\ContaoSchoolTest\TestType\BinomialTestType(), new \Markocupic\ContaoSchoolTest\TestType\EquationTestType(), new FigureAreaTestType(), new \Markocupic\ContaoSchoolTest\TestType\GeometryTransformTestType(), new \Markocupic\ContaoSchoolTest\TestType\MentalArithmeticTestType(), new \Markocupic\ContaoSchoolTest\TestType\TriangleTestType()];
+        $preview = new PreviewSession(new TestTypeRegistry($types), new TaskPresenter(), new Evaluator(new AnswerChecker()), new GradeCalculator());
+
+        foreach ($types as $type) {
+            $test = ['id' => 1, 'type' => $type->getAlias(), 'taskCounts' => ''];
+            $sections = $type->generate($test);
+
+            foreach (array_keys($sections) as $si) {
+                $task = $preview->newTask($test, $sections, $si);
+                $this->assertNotNull($task, $type->getAlias().' section '.$si);
+                $this->assertSame($sections[$si]['tasks'][0]['a']['type'], $task['a']['type']);
+            }
+        }
+    }
+
     public function testDifferentTestsDoNotMix(): void
     {
         $preview = $this->preview();

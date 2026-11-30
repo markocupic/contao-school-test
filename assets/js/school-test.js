@@ -56,7 +56,7 @@
             interrupted: 'Dein Test wurde unterbrochen.', left: 'Du hast den Test verlassen. Er ist jetzt gesperrt.', lockedTitle: 'Test gesperrt',
             lockedText: 'Deine Antworten sind gespeichert. Melde dich bei deiner Lehrperson. Sie gibt den Wiederaufnahme-Code ein.',
             resumeCode: 'Wiederaufnahme-Code', continue: 'Weiter', otherCode: 'Anderen Code eingeben', enterResume: 'Bitte den Wiederaufnahme-Code eingeben.',
-            previewTitle: 'Vorschau für Lehrpersonen', previewNote: 'Du löst den Test wie eine Schülerin oder ein Schüler. Nichts wird gespeichert; der Safe Exam Browser und die Sperre beim Verlassen sind ausgeschaltet.', previewStart: 'Test starten', previewBanner: 'Vorschau – nichts wird gespeichert', previewEval: 'Auswertung mit Lösungen ansehen', previewAgain: 'Nochmals lösen', gradeIs: 'Note {0}', alreadyDone: 'Diesen Test hast du bereits abgegeben', handedIn: 'Test abgegeben', timeUpAuto: 'Die Zeit ist abgelaufen. Dein Test wurde automatisch abgegeben.',
+            replaceTask: 'Andere Aufgabe', renewAll: 'Alle Aufgaben neu erzeugen', renewConfirm: 'Alle Aufgaben durch neue ersetzen? Deine Eingaben in der Vorschau gehen verloren.', curateOk: 'Gefällt dir eine Aufgabe nicht (zu ähnlich, zu leicht, zu schwer)? «Andere Aufgabe» tauscht sie gegen eine neue derselben Art und Schwierigkeit. Die Klasse erhält genau diese Aufgaben.', curateStarted: 'Jemand hat den Test schon gestartet: Die Aufgaben lassen sich nicht mehr austauschen.', curateIndividual: 'Ohne «Gleiche Aufgaben für alle» erhält jedes Kind eigene Zufallsaufgaben; Austauschen ist deshalb nicht möglich.', previewTitle: 'Vorschau für Lehrpersonen', previewNote: 'Du löst den Test wie eine Schülerin oder ein Schüler. Nichts wird gespeichert; der Safe Exam Browser und die Sperre beim Verlassen sind ausgeschaltet.', previewStart: 'Test starten', previewBanner: 'Vorschau – nichts wird gespeichert', previewEval: 'Auswertung mit Lösungen ansehen', previewAgain: 'Nochmals lösen', gradeIs: 'Note {0}', alreadyDone: 'Diesen Test hast du bereits abgegeben', handedIn: 'Test abgegeben', timeUpAuto: 'Die Zeit ist abgelaufen. Dein Test wurde automatisch abgegeben.',
             score: '<span>{0}</span> von {1} Punkten', gradeFromTeacher: 'Die Note erhältst du von deiner Lehrperson.', points: '{0} Punkte', minutes: '{0} Minuten', pts: '{0} P.',
             saved: 'Gespeichert', saving: 'Wird gespeichert …', retry: 'Keine Verbindung, neuer Versuch …',
             stayHere: 'Bleibe auf dieser Seite. Wechselst du den Tab oder lädst du die Seite neu, wird der Test gesperrt.',
@@ -96,7 +96,7 @@
             interrupted: 'Ton test a été interrompu.', left: 'Tu as quitté le test. Il est maintenant bloqué.', lockedTitle: 'Test bloqué',
             lockedText: 'Tes réponses sont enregistrées. Adresse-toi à ton enseignant·e, qui saisira le code de reprise.',
             resumeCode: 'Code de reprise', continue: 'Continuer', otherCode: 'Saisir un autre code', enterResume: 'Saisis le code de reprise.',
-            previewTitle: 'Aperçu pour les enseignants', previewNote: 'Tu résous le test comme une élève ou un élève. Rien n’est enregistré&nbsp;; le Safe Exam Browser et le blocage en quittant la page sont désactivés.', previewStart: 'Commencer le test', previewBanner: 'Aperçu – rien n’est enregistré', previewEval: 'Voir l’évaluation avec les solutions', previewAgain: 'Résoudre encore une fois', gradeIs: 'Note {0}', alreadyDone: 'Tu as déjà rendu ce test', handedIn: 'Test rendu', timeUpAuto: 'Le temps est écoulé. Ton test a été rendu automatiquement.',
+            replaceTask: 'Autre exercice', renewAll: 'Générer tous les exercices à nouveau', renewConfirm: 'Remplacer tous les exercices ? Tes saisies dans l’aperçu seront perdues.', curateOk: 'Un exercice ne te plaît pas (trop semblable, trop facile, trop difficile) ? «Autre exercice» le remplace par un nouveau du même type et de la même difficulté. La classe reçoit exactement ces exercices.', curateStarted: 'Quelqu’un a déjà commencé le test : les exercices ne peuvent plus être remplacés.', curateIndividual: 'Sans «Mêmes exercices pour tous», chaque élève reçoit ses propres exercices ; les remplacer n’est donc pas possible.', previewTitle: 'Aperçu pour les enseignants', previewNote: 'Tu résous le test comme une élève ou un élève. Rien n’est enregistré&nbsp;; le Safe Exam Browser et le blocage en quittant la page sont désactivés.', previewStart: 'Commencer le test', previewBanner: 'Aperçu – rien n’est enregistré', previewEval: 'Voir l’évaluation avec les solutions', previewAgain: 'Résoudre encore une fois', gradeIs: 'Note {0}', alreadyDone: 'Tu as déjà rendu ce test', handedIn: 'Test rendu', timeUpAuto: 'Le temps est écoulé. Ton test a été rendu automatiquement.',
             score: '<span>{0}</span> points sur {1}', gradeFromTeacher: 'Ton enseignant·e te donnera la note.', points: '{0} points', minutes: '{0} minutes', pts: '{0} pts',
             saved: 'Enregistré', saving: 'Enregistrement …', retry: 'Pas de connexion, nouvel essai …',
             stayHere: 'Reste sur cette page. Si tu changes d’onglet ou recharges la page, le test sera bloqué.',
@@ -136,7 +136,7 @@
             interrupted: 'Il tuo test è stato interrotto.', left: 'Hai lasciato il test. Ora è bloccato.', lockedTitle: 'Test bloccato',
             lockedText: 'Le tue risposte sono salvate. Rivolgiti al tuo docente: inserirà il codice di ripresa.',
             resumeCode: 'Codice di ripresa', continue: 'Continua', otherCode: 'Inserire un altro codice', enterResume: 'Inserisci il codice di ripresa.',
-            previewTitle: 'Anteprima per docenti', previewNote: 'Risolvi il test come un’allieva o un allievo. Non viene salvato nulla; il Safe Exam Browser e il blocco all’uscita sono disattivati.', previewStart: 'Inizia il test', previewBanner: 'Anteprima – non viene salvato nulla', previewEval: 'Vedi la valutazione con le soluzioni', previewAgain: 'Risolvi di nuovo', gradeIs: 'Voto {0}', alreadyDone: 'Hai già consegnato questo test', handedIn: 'Test consegnato', timeUpAuto: 'Il tempo è scaduto. Il tuo test è stato consegnato automaticamente.',
+            replaceTask: 'Altro esercizio', renewAll: 'Generare di nuovo tutti gli esercizi', renewConfirm: 'Sostituire tutti gli esercizi? Le tue risposte nell’anteprima andranno perse.', curateOk: 'Un esercizio non ti piace (troppo simile, troppo facile, troppo difficile)? «Altro esercizio» lo sostituisce con uno nuovo dello stesso tipo e della stessa difficoltà. La classe riceve esattamente questi esercizi.', curateStarted: 'Qualcuno ha già iniziato il test: gli esercizi non si possono più sostituire.', curateIndividual: 'Senza «Stessi esercizi per tutti» ogni allievo riceve esercizi propri; sostituirli non è quindi possibile.', previewTitle: 'Anteprima per docenti', previewNote: 'Risolvi il test come un’allieva o un allievo. Non viene salvato nulla; il Safe Exam Browser e il blocco all’uscita sono disattivati.', previewStart: 'Inizia il test', previewBanner: 'Anteprima – non viene salvato nulla', previewEval: 'Vedi la valutazione con le soluzioni', previewAgain: 'Risolvi di nuovo', gradeIs: 'Voto {0}', alreadyDone: 'Hai già consegnato questo test', handedIn: 'Test consegnato', timeUpAuto: 'Il tempo è scaduto. Il tuo test è stato consegnato automaticamente.',
             score: '<span>{0}</span> punti su {1}', gradeFromTeacher: 'Il voto te lo darà il tuo docente.', points: '{0} punti', minutes: '{0} minuti', pts: '{0} pt.',
             saved: 'Salvato', saving: 'Salvataggio …', retry: 'Nessuna connessione, nuovo tentativo …',
             stayHere: 'Resta su questa pagina. Se cambi scheda o ricarichi la pagina, il test viene bloccato.',
@@ -176,7 +176,7 @@
             interrupted: 'Your test was interrupted.', left: 'You left the test. It is now locked.', lockedTitle: 'Test locked',
             lockedText: 'Your answers are saved. Go to your teacher, who will enter the resume code.',
             resumeCode: 'Resume code', continue: 'Continue', otherCode: 'Enter a different code', enterResume: 'Please enter the resume code.',
-            previewTitle: 'Preview for teachers', previewNote: 'You solve the test like a student. Nothing is saved; the Safe Exam Browser and the lock on leaving are switched off.', previewStart: 'Start test', previewBanner: 'Preview – nothing is saved', previewEval: 'See the evaluation with solutions', previewAgain: 'Solve again', gradeIs: 'Grade {0}', alreadyDone: 'You have already handed in this test', handedIn: 'Test handed in', timeUpAuto: 'Time is up. Your test was handed in automatically.',
+            replaceTask: 'Other task', renewAll: 'Generate all tasks anew', renewConfirm: 'Replace all tasks? Your entries in the preview will be lost.', curateOk: 'Don’t like a task (too similar, too easy, too hard)? «Other task» replaces it with a new one of the same kind and difficulty. The class gets exactly these tasks.', curateStarted: 'Somebody has already started the test: the tasks can no longer be replaced.', curateIndividual: 'Without «Same tasks for everyone» every student gets their own random tasks, so replacing is not possible.', previewTitle: 'Preview for teachers', previewNote: 'You solve the test like a student. Nothing is saved; the Safe Exam Browser and the lock on leaving are switched off.', previewStart: 'Start test', previewBanner: 'Preview – nothing is saved', previewEval: 'See the evaluation with solutions', previewAgain: 'Solve again', gradeIs: 'Grade {0}', alreadyDone: 'You have already handed in this test', handedIn: 'Test handed in', timeUpAuto: 'Time is up. Your test was handed in automatically.',
             score: '<span>{0}</span> of {1} points', gradeFromTeacher: 'Your teacher will give you the grade.', points: '{0} points', minutes: '{0} minutes', pts: '{0} pts',
             saved: 'Saved', saving: 'Saving …', retry: 'No connection, retrying …',
             stayHere: 'Stay on this page. If you switch tabs or reload the page, the test will be locked.',
@@ -2465,7 +2465,7 @@
                         <div><h2>${esc(st.test)}</h2><div>${esc(st.student)} · ${tx('points', total)}${timed ? ` · ${tx('minutes', res.timeLimit)}` : ''}</div></div>
                         <div class="st-status">${timed ? '<div class="st-clock" role="timer"></div>' : ''}<div class="st-saved" aria-live="polite">${tx('saved')}</div></div>
                     </div>
-                    ${preview ? `<p class="st-warnbox st-previewbox">${tx('previewBanner')}</p>` : ''}
+                    ${preview ? `<div class="st-warnbox st-previewbox"><p>${tx('previewBanner')}</p>${curateHtml(res.curate)}</div>` : ''}
                     ${st.lockOnLeave ? `<p class="st-warnbox">${tx('stayHere')}</p>` : ''}
                     ${sections}
                     <div class="st-submit">
@@ -2495,6 +2495,12 @@
             }
 
             root.querySelector('[data-act="submit"]').addEventListener('click', askSubmit);
+
+            if (preview && 'ok' === res.curate) {
+                root.querySelector('.st-test').classList.add('st-curating');
+                bindCurate();
+            }
+
             const first = root.querySelector('.st-test input:not([type="hidden"])');
 
             if (first) {
@@ -2505,6 +2511,78 @@
             setTimeout(() => {
                 st.armed = true;
             }, 1500);
+        }
+
+        /* ---------- Preview: replace tasks the teacher does not like ---------- */
+
+        function curateHtml(curate) {
+            if ('ok' === curate) {
+                return `<p>${tx('curateOk')}</p><p><button type="button" class="st-link" data-act="renew">${tx('renewAll')}</button></p>`;
+            }
+
+            if ('started' === curate || 'individual' === curate) {
+                return `<p>${tx('started' === curate ? 'curateStarted' : 'curateIndividual')}</p>`;
+            }
+
+            return '';
+        }
+
+        function bindCurate() {
+            root.querySelectorAll('.st-test .st-task[data-task]').forEach((li) => {
+                const m = /^s(\d+)t(\d+)$/.exec(li.dataset.task || '');
+
+                if (!m) {
+                    return;
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'st-replace';
+                btn.textContent = '↻ ' + tx('replaceTask');
+                btn.addEventListener('click', () => curate('replace', {section: +m[1], task: +m[2]}, li.dataset.task));
+                li.appendChild(btn);
+            });
+
+            const renew = root.querySelector('[data-act="renew"]');
+
+            if (renew) {
+                renew.addEventListener('click', () => {
+                    if (window.confirm(tx('renewConfirm'))) {
+                        curate('renew', {}, null);
+                    }
+                });
+            }
+        }
+
+        async function curate(action, data, taskId) {
+            const y = window.scrollY;
+            root.querySelectorAll('.st-replace, [data-act="renew"]').forEach((b) => {
+                b.disabled = true;
+            });
+
+            try {
+                const res = await post(action, Object.assign({code: st.code, answers: st.answers, lang}, data));
+
+                if ('error' === res.state) {
+                    message('bad', esc(res.message || tx('noConnection')));
+                    root.querySelectorAll('.st-replace, [data-act="renew"]').forEach((b) => {
+                        b.disabled = false;
+                    });
+
+                    return;
+                }
+
+                handle(res);
+                window.scrollTo(0, y);
+                const li = taskId ? root.querySelector(`.st-task[data-task="${taskId}"]`) : null;
+
+                if (li) {
+                    li.classList.add('st-replaced');
+                    setTimeout(() => li.classList.remove('st-replaced'), 1600);
+                }
+            } catch (err) {
+                message('bad', tx('noConnection'));
+            }
         }
 
         function fillAnswers() {

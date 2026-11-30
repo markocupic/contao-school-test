@@ -434,3 +434,12 @@
 /* Teacher preview from the backend */
 .school-test .st-warnbox.st-previewbox { background: #e0e7ff; border-color: #6366f1; color: #312e81; }
 .school-test a.st-btn { display: inline-block; text-decoration: none; }
+.school-test .st-previewbox p { margin: 0 0 4px; }
+.school-test .st-previewbox p:last-child { margin-bottom: 0; }
+.school-test .st-curating .st-task { position: relative; padding-top: 34px; }
+.school-test.st-space .st-curating .st-task { padding-top: 34px; }
+.school-test .st-replace { position: absolute; top: 8px; right: 10px; font: inherit; font-size: .82rem; font-weight: 600; padding: 3px 10px; border: 1.5px solid #c7d2fe; border-radius: 999px; background: #eef2ff; color: #3730a3; cursor: pointer; }
+.school-test .st-replace:hover { background: #e0e7ff; }
+.school-test .st-replace:disabled { opacity: .5; cursor: wait; }
+.school-test .st-task.st-replaced { animation: st-replaced 1.6s ease-out; }
+@keyframes st-replaced { from { box-shadow: 0 0 0 4px #818cf8; } to { box-shadow: 0 0 0 0 rgba(129, 140, 248, 0); } }

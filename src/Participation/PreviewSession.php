@@ -15,6 +15,8 @@ use Markocupic\ContaoSchoolTest\Grading\GradeCalculator;
 use Markocupic\ContaoSchoolTest\Task\Evaluator;
 use Markocupic\ContaoSchoolTest\Task\TaskPresenter;
 use Markocupic\ContaoSchoolTest\Task\TaskTranslator;
+use Markocupic\ContaoSchoolTest\TestType\TaskCounts;
+use Markocupic\ContaoSchoolTest\TestType\TaskKindsInterface;
 use Markocupic\ContaoSchoolTest\TestType\TestTypeRegistry;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
@@ -121,6 +123,76 @@ final class PreviewSession
         $session->remove($this->key($test));
 
         return $this->start($session, $test, $lang);
+    }
+
+    /**
+     * A new task for section $si (same kind and difficulty as the row in «Aufgaben pro Bereich»),
+     * different from the tasks in the section; for area tasks also a different figure if
+     * possible. Null if the type has no kinds or the stored tasks do not fit the rows any more.
+     */
+    public function newTask(array $test, array $sections, int $si): array|null
+    {
+        $type = $this->testTypes->has((string) $test['type']) ? $this->testTypes->get((string) $test['type']) : null;
+
+        if (!$type instanceof TaskKindsInterface || !isset($sections[$si]['tasks'])) {
+            return null;
+        }
+
+        $row = TaskCounts::rows($test, $type)[$si] ?? null;
+
+        if (!$row || !\in_array((string) ($sections[$si]['area'] ?? ''), [(string) $row['kind'], 'level'.$row['kind']], true)) {
+            return null;
+        }
+
+        $sig = static fn (array $t): string => (string) ($t['key'] ?? md5(json_encode([$t['q'] ?? '', $t['a'] ?? []], JSON_THROW_ON_ERROR)));
+        $used = array_map($sig, $sections[$si]['tasks']);
+        $variants = array_values(array_filter(array_column($sections[$si]['tasks'], 'variant'), static fn ($v): bool => null !== $v && '' !== $v));
+        $one = [...$test, TaskCounts::FIELD => serialize([['kind' => (string) $row['kind'], 'count' => 1, 'difficulty' => $row['difficulty']]])];
+        $fallback = null;
+
+        for ($i = 0; $i < 30; ++$i) {
+            $task = $type->generate($one)[0]['tasks'][0] ?? null;
+
+            if (!$task || \in_array($sig($task), $used, true)) {
+                continue;
+            }
+
+            if (isset($task['variant']) && \in_array($task['variant'], $variants, true)) {
+                $fallback ??= $task;
+
+                continue;
+            }
+
+            return $task;
+        }
+
+        return $fallback;
+    }
+
+    /**
+     * The test has new tasks (one replaced): the running attempt takes them over and keeps the
+     * answers, except those of the replaced task. A finished attempt starts again.
+     */
+    public function adopt(SessionInterface $session, array $test, mixed $answers, string|null $dropTask, string $lang = TaskTranslator::DEFAULT): array
+    {
+        $state = $session->get($this->key($test));
+
+        if (!\is_array($state) || !isset($state['tasks']) || !empty($state['finished'])) {
+            return $this->restart($session, $test, $lang);
+        }
+
+        $state['tasks'] = (string) $test['tasks'];
+        $state['answers'] = $this->evaluator->sanitizeAnswers($this->decode($state['tasks']), $answers);
+
+        if (null !== $dropTask) {
+            unset($state['answers'][$dropTask]);
+        }
+
+        $state['config'] = $this->fingerprint($test);
+        $state['lang'] = $lang;
+        $this->set($session, $test, $state);
+
+        return $this->running($test, $state, $lang);
     }
 
     /**
