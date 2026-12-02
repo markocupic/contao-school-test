@@ -14,10 +14,10 @@ declare(strict_types=1);
 
 namespace Markocupic\ContaoSchoolTest\Controller\Api;
 
+use Markocupic\ContaoSchoolTest\Participation\LoginThrottle;
 use Markocupic\ContaoSchoolTest\Participation\SebVerifier;
 use Markocupic\ContaoSchoolTest\Participation\TestSession;
 use Markocupic\ContaoSchoolTest\Task\TaskTranslator;
-use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Attribute\AsController;
@@ -31,16 +31,9 @@ use Symfony\Component\Routing\Attribute\Route;
 #[Route('/_school_test/{action}', name: 'markocupic_school_test_api', requirements: ['action' => 'start|resume|continue|save|lock|submit'], defaults: ['_scope' => 'frontend', '_token_check' => false], methods: ['POST'])]
 final class TestApiController
 {
-    /**
-     * Failed code or resume code attempts per IP within the time window.
-     */
-    private const MAX_FAILURES = 15;
-
-    private const WINDOW = 900;
-
     public function __construct(
         private readonly TestSession $session,
-        private readonly CacheItemPoolInterface $cache,
+        private readonly LoginThrottle $throttle,
         private readonly SebVerifier $seb,
     ) {
     }
@@ -57,15 +50,20 @@ final class TestApiController
         $token = (string) ($data['token'] ?? '');
         $lang = TaskTranslator::normalize($data['lang'] ?? null);
 
-        if (\in_array($action, ['start', 'resume', 'continue'], true) && $this->isBlocked($request)) {
-            return $this->json(['state' => 'error', 'error' => 'too_many_attempts', 'message' => 'Zu viele falsche Versuche. Warte 15 Minuten oder melde dich bei deiner Lehrperson.'], 429);
-        }
-
         $username = (string) ($data['username'] ?? '');
+        $ip = (string) $request->getClientIp();
+
+        // After 5 failed logins: wait 2 minutes
+        if (\in_array($action, ['start', 'resume', 'continue'], true) && ($wait = $this->throttle->wait($ip, $username)) > 0) {
+            $response = $this->json(['state' => 'error', 'error' => 'too_many_attempts', 'wait' => $wait, 'message' => \sprintf('Zu viele falsche Versuche. Warte noch %d Sekunden und versuche es dann nochmals.', $wait)], 429);
+            $response->headers->set('Retry-After', (string) $wait);
+
+            return $response;
+        }
 
         // Login first: the SEB answer must not tell whether a code exists
         if (\in_array($action, ['start', 'resume'], true) && !$this->session->isValidLogin($code, $username)) {
-            $this->registerFailure($request);
+            $this->throttle->registerFailure($ip, $username);
 
             return $this->json(['state' => 'error', 'error' => 'invalid_login', 'message' => 'Benutzername oder Code stimmt nicht. Prüfe deine Eingabe.']);
         }
@@ -87,7 +85,9 @@ final class TestApiController
         };
 
         if ('error' === ($result['state'] ?? null) && \in_array($result['error'] ?? '', ['invalid_code', 'invalid_login', 'invalid_resume_code'], true)) {
-            $this->registerFailure($request);
+            $this->throttle->registerFailure($ip, $username);
+        } elseif (\in_array($action, ['start', 'resume'], true) && 'error' !== ($result['state'] ?? null)) {
+            $this->throttle->reset($ip, $username);
         }
 
         return $this->json($result);
@@ -99,25 +99,5 @@ final class TestApiController
         $response->headers->set('Cache-Control', 'no-store, private');
 
         return $response;
-    }
-
-    private function cacheKey(Request $request): string
-    {
-        return 'school_test_fail_'.hash('sha256', (string) $request->getClientIp());
-    }
-
-    private function isBlocked(Request $request): bool
-    {
-        $item = $this->cache->getItem($this->cacheKey($request));
-
-        return $item->isHit() && (int) $item->get() >= self::MAX_FAILURES;
-    }
-
-    private function registerFailure(Request $request): void
-    {
-        $item = $this->cache->getItem($this->cacheKey($request));
-        $item->set(($item->isHit() ? (int) $item->get() : 0) + 1);
-        $item->expiresAfter(self::WINDOW);
-        $this->cache->save($item);
     }
 }

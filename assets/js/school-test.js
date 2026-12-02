@@ -76,7 +76,7 @@
             symHint: 'Achse: Klicke auf zwei Punkte der Symmetrieachse, sie geht dann durch die ganze Karte. Eine gezeichnete Achse kannst du an der Linie verschieben und an einem ihrer zwei Punkte drehen. Z: Klicke auf das Symmetriezentrum. Hat das Bild keine Symmetrie, klicke auf «Keine Symmetrie». Ungefähr genügt.',
             tryHint: 'Mit «Prüfen» bei einer Aufgabe siehst du, ob deine Eingabe stimmt. Die Lösung bleibt verborgen: Du kannst korrigieren und nochmals prüfen. Erst «Übung auswerten» ganz unten zeigt alle Lösungen. Danach lassen sich die Eingaben nicht mehr ändern.',
             err_invalid_code: 'Diesen Code gibt es nicht. Prüfe deine Eingabe.', err_invalid_login: 'Benutzername oder Code stimmt nicht. Prüfe deine Eingabe.', err_invalid_resume_code: 'Der Wiederaufnahme-Code stimmt nicht.',
-            err_too_many_attempts: 'Zu viele falsche Versuche. Warte 15 Minuten oder melde dich bei deiner Lehrperson.',
+            err_too_many_attempts: 'Zu viele falsche Versuche. Warte noch {0} Sekunden und versuche es dann nochmals.',
             err_seb_required: 'Dieser Test kann nur mit dem Safe Exam Browser gelöst werden.',
             err_unknown_type: 'Dieser Test kann nicht gestartet werden. Melde dich bei deiner Lehrperson.',
             geoOff: 'Bei schweren Aufgaben ist das Geodreieck nicht erlaubt.',
@@ -117,7 +117,7 @@
             symHint: 'Axe&nbsp;: clique sur deux points de l’axe de symétrie, il traverse alors toute la carte. Tu peux déplacer un axe dessiné en tirant sur la ligne et le tourner en tirant sur l’un de ses deux points. Z&nbsp;: clique sur le centre de symétrie. Si l’image n’a aucune symétrie, clique sur «&nbsp;Aucune symétrie&nbsp;». À peu près suffit.',
             tryHint: 'Avec «&nbsp;Vérifier&nbsp;» à côté d’une tâche, tu vois si ta réponse est juste. La solution reste cachée&nbsp;: tu peux corriger et vérifier encore. Seul «&nbsp;Corriger l’entraînement&nbsp;» tout en bas montre toutes les solutions. Ensuite, les réponses ne peuvent plus être modifiées.',
             err_invalid_code: 'Ce code n’existe pas. Vérifie ta saisie.', err_invalid_login: 'Le nom d’utilisateur ou le code est incorrect. Vérifie ta saisie.', err_invalid_resume_code: 'Le code de reprise est incorrect.',
-            err_too_many_attempts: 'Trop d’essais erronés. Attends 15 minutes ou adresse-toi à ton enseignant·e.',
+            err_too_many_attempts: 'Trop d’essais erronés. Attends encore {0} secondes, puis réessaie.',
             err_seb_required: 'Ce test ne peut être fait qu’avec le Safe Exam Browser.',
             err_unknown_type: 'Ce test ne peut pas commencer. Adresse-toi à ton enseignant·e.',
             geoOff: 'L’équerre n’est pas autorisée pour les tâches difficiles.',
@@ -158,7 +158,7 @@
             symHint: 'Asse: clicca su due punti dell’asse di simmetria, che attraversa poi tutta la carta. Puoi spostare un asse disegnato trascinando la linea e ruotarlo trascinando uno dei suoi due punti. Z: clicca sul centro di simmetria. Se l’immagine non ha simmetria, clicca su «Nessuna simmetria». Basta all’incirca.',
             tryHint: 'Con «Verifica» accanto a un esercizio vedi se la tua risposta è giusta. La soluzione resta nascosta: puoi correggere e verificare di nuovo. Solo «Correggi l’esercizio» in fondo mostra tutte le soluzioni. Dopo, le risposte non si possono più modificare.',
             err_invalid_code: 'Questo codice non esiste. Controlla l’inserimento.', err_invalid_login: 'Nome utente o codice errato. Controlla l’inserimento.', err_invalid_resume_code: 'Il codice di ripresa non è corretto.',
-            err_too_many_attempts: 'Troppi tentativi errati. Aspetta 15 minuti o rivolgiti al tuo docente.',
+            err_too_many_attempts: 'Troppi tentativi errati. Aspetta ancora {0} secondi e poi riprova.',
             err_seb_required: 'Questo test si può svolgere solo con il Safe Exam Browser.',
             err_unknown_type: 'Questo test non può essere avviato. Rivolgiti al tuo docente.',
             geoOff: 'Per i compiti difficili la squadra non è permessa.',
@@ -199,7 +199,7 @@
             symHint: 'Axis: click two points of the axis of symmetry; it then crosses the whole card. You can move a drawn axis by dragging the line and turn it by dragging one of its two points. Z: click the centre of symmetry. If the picture has no symmetry, click “No symmetry”. Roughly is enough.',
             tryHint: 'Use «Check» next to a task to see whether your answer is right. The solution stays hidden, so you can correct it and check again. Only «Finish and show solutions» at the bottom shows all solutions. After that, the answers can no longer be changed.',
             err_invalid_code: 'This code does not exist. Check your entry.', err_invalid_login: 'Username or code is wrong. Check your entry.', err_invalid_resume_code: 'The resume code is wrong.',
-            err_too_many_attempts: 'Too many wrong attempts. Wait 15 minutes or ask your teacher.',
+            err_too_many_attempts: 'Too many wrong attempts. Wait {0} more seconds, then try again.',
             err_seb_required: 'This test can only be taken with the Safe Exam Browser.',
             err_unknown_type: 'This test cannot be started. Ask your teacher.',
             geoOff: 'The set square is not allowed for hard tasks.',
@@ -262,7 +262,7 @@
         }
     });
 
-    const errorText = (res, fallbackKey) => (res && res.error && I18N.de['err_' + res.error] ? tx('err_' + res.error) : tx(fallbackKey));
+    const errorText = (res, fallbackKey) => (res && res.error && I18N.de['err_' + res.error] ? tx('err_' + res.error, res.wait || 120) : tx(fallbackKey));
 
     // Icons of the practice screen (stroke SVG, decorative)
     const ICON = {

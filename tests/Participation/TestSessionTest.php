@@ -16,11 +16,14 @@ namespace Markocupic\ContaoSchoolTest\Tests\Participation;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
+use Markocupic\ContaoSchoolTest\Controller\Api\TestApiController;
 use Markocupic\ContaoSchoolTest\Grading\GradeCalculator;
 use Markocupic\ContaoSchoolTest\Participation\CodeGenerator;
+use Markocupic\ContaoSchoolTest\Participation\LoginThrottle;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationSynchronizer;
-use Markocupic\ContaoSchoolTest\Participation\UsernameGenerator;
+use Markocupic\ContaoSchoolTest\Participation\SebVerifier;
 use Markocupic\ContaoSchoolTest\Participation\TestSession;
+use Markocupic\ContaoSchoolTest\Participation\UsernameGenerator;
 use Markocupic\ContaoSchoolTest\Task\AnswerChecker;
 use Markocupic\ContaoSchoolTest\Task\Evaluator;
 use Markocupic\ContaoSchoolTest\Task\TaskPresenter;
@@ -28,6 +31,7 @@ use Markocupic\ContaoSchoolTest\Task\Util;
 use Markocupic\ContaoSchoolTest\TestType\MentalArithmeticTestType;
 use Markocupic\ContaoSchoolTest\TestType\TestTypeRegistry;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Runs the whole student flow against an in-memory SQLite database (needs pdo_sqlite).
@@ -155,6 +159,36 @@ class TestSessionTest extends TestCase
         }
 
         return $answers;
+    }
+
+    public function testFiveWrongLoginsMeanTwoMinutesWaiting(): void
+    {
+        $c = $this->createDatabase();
+        (new ParticipationSynchronizer($c, new CodeGenerator($c), new UsernameGenerator($c)))->sync(1);
+        $session = new TestSession($c, new TestTypeRegistry([new MentalArithmeticTestType()]), new TaskPresenter(), new Evaluator(new AnswerChecker()), new GradeCalculator());
+        $now = 1_000_000;
+        $pool = new InMemoryCachePool();
+        $pool->clock = static function () use (&$now): int {
+            return $now;
+        };
+        $api = new TestApiController($session, new LoginThrottle($pool, $pool->clock), new SebVerifier());
+        $users = $c->fetchAllKeyValue('SELECT p.code, s.username FROM tl_st_participation p JOIN tl_st_student s ON s.id = p.student ORDER BY s.id');
+        [$code, $code2] = array_keys($users);
+        $post = static fn (string $action, array $data): array => [$r = $api($action, Request::create('/', 'POST', [], [], [], ['REMOTE_ADDR' => '10.0.0.1'], json_encode($data))), json_decode((string) $r->getContent(), true)][1] + ['status' => $r->getStatusCode()];
+
+        for ($i = 0; $i < 5; ++$i) {
+            $this->assertSame('invalid_login', $post('start', ['code' => '00000', 'username' => $users[$code]])['error']);
+        }
+
+        // Now even the right code must wait 2 minutes
+        $r = $post('start', ['code' => $code, 'username' => $users[$code]]);
+        $this->assertSame(['too_many_attempts', 429, 120], [$r['error'], $r['status'], $r['wait']]);
+
+        // Another student in the same school network is not affected
+        $this->assertSame('running', $post('start', ['code' => $code2, 'username' => $users[$code2]])['state']);
+
+        $now += 120;
+        $this->assertSame('running', $post('start', ['code' => $code, 'username' => $users[$code]])['state']);
     }
 
     private function createDatabase(): Connection
