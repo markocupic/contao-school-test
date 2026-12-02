@@ -429,6 +429,22 @@ final class PowerGenerator
         $span = ['easy' => 4, 'medium' => 6, 'hard' => 8][$this->level];
         $base = $this->neg ? Util::ri(-$span, 1) : Util::ri(0, 2);
         $twice = false;
+        $isFraction = [];
+
+        // Simple fractions: 3/4 or 1/8 (with negative exponents), 5/2 or 7/4 (only positive ones)
+        $simple = $this->neg ? 1 : ('easy' === $this->level ? 1 : 2);
+        $pool = Util::shuffle(match (true) {
+            $this->neg && 'easy' === $this->level => [[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5]],
+            $this->neg => [[1, 4], [3, 4], [2, 5], [4, 5], [1, 8], [3, 8], [5, 8], [3, 20], [1, 25], [3, 50]],
+            'easy' === $this->level => [[3, 2], [5, 2], [7, 2], [5, 4], [7, 4]],
+            default => [[3, 2], [5, 2], [7, 2], [5, 4], [9, 4], [6, 5], [8, 5], [12, 5], [9, 8], [15, 8]],
+        });
+
+        foreach (\array_slice($pool, 0, $simple) as [$num, $den]) {
+            $values[] = (new Dec($num))->div(new Dec($den)) ?? new Dec(1);
+            $cards[] = Util::f((string) $num, (string) $den);
+            $isFraction[] = true;
+        }
 
         for ($try = 0; \count($values) < $n && $try < 400; ++$try) {
             $e = $base + Util::ri(0, $span);
@@ -459,6 +475,39 @@ final class PowerGenerator
 
             $values[] = $x;
             $cards[] = $card;
+            $isFraction[] = false;
+        }
+
+        // Numbers below 1 also as fraction with a power of ten: 27/10'000, hard also 27/10^4
+        $wanted = ['easy' => 2, 'medium' => 2, 'hard' => 3][$this->level];
+
+        foreach (Util::shuffle(array_keys($values)) as $k) {
+            if (\count(array_filter($isFraction)) >= $wanted) {
+                break;
+            }
+
+            $card = $isFraction[$k] ? null : $this->decimalFraction($values[$k]);
+
+            if (null !== $card && !\in_array($card, $cards, true)) {
+                $cards[$k] = $card;
+                $isFraction[$k] = true;
+            }
+        }
+
+        // Not enough numbers below 1: one more simple fraction instead of a number
+        if ($this->neg && 'easy' !== $this->level && \count(array_filter($isFraction)) < 2) {
+            foreach (\array_slice($pool, $simple) as [$num, $den]) {
+                $x = (new Dec($num))->div(new Dec($den)) ?? new Dec(1);
+                $k = array_search(false, $isFraction, true);
+
+                if (false !== $k && !array_filter($values, static fn (Dec $v): bool => 0 === $v->cmp($x))) {
+                    $values[$k] = $x;
+                    $cards[$k] = Util::f((string) $num, (string) $den);
+                    $isFraction[$k] = true;
+
+                    break;
+                }
+            }
         }
 
         // Always from the smallest (top) to the largest (bottom)
@@ -607,6 +656,23 @@ final class PowerGenerator
      * The number in one of its notations, different from $not if possible: digits,
      * power of ten, scientific, not normalized (medium, hard) or fraction 1/10^n.
      */
+    /**
+     * Positive number below 1 with at most three digits as fraction: 0.0027 → 27/10'000
+     * (hard sometimes 27/10^4). Null for any other number.
+     */
+    private function decimalFraction(Dec $x): string|null
+    {
+        $x = $x->reduce();
+
+        if ($x->c <= 0 || $x->q >= 0 || $x->cmp(new Dec(1)) >= 0 || $x->c > 999) {
+            return null;
+        }
+
+        $den = 'hard' === $this->level && Util::chance(0.5) ? Pow::p(-$x->q) : Dec::pow10(-$x->q)->display();
+
+        return Util::f((string) $x->c, $den);
+    }
+
     private function rep(Dec $x, string|null $not = null): string
     {
         [$m, $e] = $x->sciParts();

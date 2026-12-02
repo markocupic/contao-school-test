@@ -109,7 +109,7 @@ Achter Testtyp: **Zehnerpotenzen und wissenschaftliche Schreibweise** (Arithmeti
 | Rechnen mit Zehnerpotenzen | Produkt, Quotient, Potenz einer Potenz, fehlender Exponent |
 | Rechnen in wissenschaftlicher Schreibweise | Hälfte, Doppeltes, Produkte und Quotienten im Kopf, Ergebnis als ☐ · 10^☐ |
 | Zahlen vergleichen | «<», «>» oder «=» antippen, Zahlen in verschiedenen Schreibweisen |
-| Zahlen ordnen | 5, 6 oder 7 Karten ziehen (oder mit ▲▼ verschieben) |
+| Zahlen ordnen | 5, 6 oder 7 Karten von der kleinsten (oben) zur grössten (unten) ziehen oder mit ▲▼ verschieben, darunter Brüche: 3/4, 1/8 oder 27/10'000 (Anspruchsvoller auch 27/10⁴), mit nur positiven Exponenten unechte Brüche wie 5/2 |
 
 Leicht entspricht Niveau C (Exponenten bis 6, vor der Zehnerpotenz höchstens eine Dezimale wie 2.5 · 10⁴), Mittel und Anspruchsvoller Niveau B und A (grössere Exponenten, zwei bis drei Dezimalen, nicht normierte Schreibweisen, negative Zahlen beim Ordnen). Jedes Feld gibt einen Punkt, auch die Felder im Exponenten; gewertet wird der Zahlenwert (2.50 = 2.5, 1'000 = 1000, Komma und Minus «−» gehen auch). Beim Ordnen gibt jedes richtig geordnete Nachbarpaar einen Punkt (gleiche Zahlen in beliebiger Reihenfolge); wer die Karten nie bewegt, bekommt keinen Punkt. Auf dem Arbeitsblatt tragen die Kinder die Buchstaben der Karten in der richtigen Reihenfolge ein.
 

@@ -66,6 +66,7 @@ class PowerOfTenTest extends TestCase
                             $this->assertSame($task['points'], $r['points'], $label);
                             $this->assertSame(0, $checker->check($task, null)['points'], $label);
                             $this->assertNotSame(range(0, \count($a['cards']) - 1), PowerHtml::sorted($a), $label.' (already sorted)');
+                            $this->assertGreaterThanOrEqual(1, substr_count(implode('', $a['cards']), 'class="fr"'), $label.' (no fraction)');
                         } else {
                             $this->assertSame('cloze', $a['type'], $label);
                             $this->assertSame(\count($a['v']), $task['points'], $label);
@@ -83,7 +84,11 @@ class PowerOfTenTest extends TestCase
                             $html = json_encode([$task['q'], $a['items'] ?? $a['cards'], $task['way']], JSON_UNESCAPED_UNICODE);
                             $this->assertStringNotContainsString('<sup>−', $html, $label);
                             $this->assertStringNotContainsString('10<sup>(−', $html, $label);
-                            $this->assertStringNotContainsString('<span class=\"de\">', $html, $label);
+
+                            // Fractions only as improper fractions in the ordering (5/2), not as 1/1000
+                            if ('cloze' === $a['type']) {
+                                $this->assertStringNotContainsString('<span class=\"de\">', $html, $label);
+                            }
 
                             foreach ($a['v'] as $v) {
                                 $d = Dec::parse((string) $v);
