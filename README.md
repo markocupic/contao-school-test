@@ -99,6 +99,20 @@ Siebter Testtyp: **Flächenberechnung** (Geometrie) mit farbigen, beschrifteten 
 
 Innerhalb eines Abschnitts kommt keine Aufgabenart doppelt vor (pro Bereich und Niveau gibt es mindestens drei Arten, Leicht auch mit Figuren auf Häuschenpapier). Jede vierte Aufgabe eines Bereichs ist eine **Textaufgabe** (Segel, Parkett, Platten, Grundstück mit Preis, Pizza, Wand mit Farbe, Bildschirm, Giebel …), der Bereich «Textaufgaben» hat nur solche. Textaufgaben zeigen keine Skizze, die Lösung schon. Jeder gesuchte Wert gibt einen Punkt. Werte ohne π und Wurzeln müssen genau stimmen; Ergebnisse mit π oder Wurzeln werden auf eine Dezimale gerundet, π ≈ 3.14 gilt auch, ebenso Folgefehler aus einem gerundeten Zwischenresultat. Beim Üben zeigt die Lösung die Skizze mit den Werten (zusammengesetzte Flächen mit der Zerlegung A₁, A₂) und den Lösungsweg.
 
+Achter Testtyp: **Zehnerpotenzen und wissenschaftliche Schreibweise** (Arithmetik). Im Test wählt man unter «Exponenten», ob nur positive oder positive und negative Exponenten vorkommen; beim Üben wählen die Kinder das selbst.
+
+| Bereich | Aufgaben |
+|---|---|
+| Zehnerpotenzen und Zahlen | 1000 = 10^☐, 10⁻³ = ☐, 10⁻² = 1/☐, Mittel und Anspruchsvoller auch «1 Million», «100 Milliarden» |
+| Zerlegen in Zehnerpotenzen | 3 · 10⁴ + 5 · 10² + 7 · 10⁻¹ zusammensetzen, eine Zahl in Stellenwerte zerlegen (Exponenten ergänzen) |
+| Wissenschaftliche Schreibweise | Zahl ↔ ☐ · 10^☐; Anspruchsvoller auch nicht normierte Formen wie 235 · 10⁻⁴ |
+| Rechnen mit Zehnerpotenzen | Produkt, Quotient, Potenz einer Potenz, fehlender Exponent |
+| Rechnen in wissenschaftlicher Schreibweise | Hälfte, Doppeltes, Produkte und Quotienten im Kopf, Ergebnis als ☐ · 10^☐ |
+| Zahlen vergleichen | «<», «>» oder «=» antippen, Zahlen in verschiedenen Schreibweisen |
+| Zahlen ordnen | 5, 6 oder 7 Karten ziehen (oder mit ▲▼ verschieben) |
+
+Leicht entspricht Niveau C (Exponenten bis 6, vor der Zehnerpotenz höchstens eine Dezimale wie 2.5 · 10⁴), Mittel und Anspruchsvoller Niveau B und A (grössere Exponenten, zwei bis drei Dezimalen, nicht normierte Schreibweisen, negative Zahlen beim Ordnen). Jedes Feld gibt einen Punkt, auch die Felder im Exponenten; gewertet wird der Zahlenwert (2.50 = 2.5, 1'000 = 1000, Komma und Minus «−» gehen auch). Beim Ordnen gibt jedes richtig geordnete Nachbarpaar einen Punkt (gleiche Zahlen in beliebiger Reihenfolge); wer die Karten nie bewegt, bekommt keinen Punkt. Auf dem Arbeitsblatt tragen die Kinder die Buchstaben der Karten in der richtigen Reihenfolge ein.
+
 
 ## Ablauf
 

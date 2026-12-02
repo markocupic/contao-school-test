@@ -19,7 +19,7 @@ namespace Markocupic\ContaoSchoolTest\Task;
  */
 final class TaskPresenter
 {
-    private const PUBLIC_ANSWER_KEYS = ['type', 'suffix', 'est', 'noWhole', 'mode', 'name', 'draw', 'fields', 'svg', 'kreuz'];
+    private const PUBLIC_ANSWER_KEYS = ['type', 'suffix', 'est', 'noWhole', 'mode', 'name', 'draw', 'fields', 'svg', 'kreuz', 'items', 'cards', 'dir'];
 
     private readonly TaskTranslator $translator;
 
@@ -61,6 +61,15 @@ final class TaskPresenter
                     $a['svg'] = $t->decimals((string) ($a['svg'] ?? ''), $lang);
                 }
 
+                // Powers of ten: number words and decimal comma in the text parts and on the cards
+                if ('cloze' === $task['a']['type']) {
+                    $a['items'] = self::mapText($a['items'], static fn (string $h): string => $t->decimals($t->numberWords($h, $lang), $lang));
+                }
+
+                if ('sort' === $task['a']['type']) {
+                    $a['cards'] = array_map(static fn (string $h): string => $t->decimals($t->numberWords($h, $lang), $lang), $a['cards']);
+                }
+
                 if ('table' === $task['a']['type']) {
                     $a['cols'] = array_map(
                         static fn (array $c): array => array_intersect_key($c, array_flip(['ref', 'ask', 'top', 'bot', 'unit'])),
@@ -99,6 +108,26 @@ final class TaskPresenter
         }
 
         return $out;
+    }
+
+    /**
+     * Applies $fn to every text part ("t") of cloze rows, also inside fractions.
+     */
+    public static function mapText(array $items, \Closure $fn): array
+    {
+        foreach ($items as &$row) {
+            foreach ($row as &$part) {
+                if (isset($part['t'])) {
+                    $part['t'] = $fn((string) $part['t']);
+                } elseif (isset($part['frac'])) {
+                    $part['frac'] = [self::mapText([$part['frac'][0]], $fn)[0], self::mapText([$part['frac'][1]], $fn)[0]];
+                }
+            }
+            unset($part);
+        }
+        unset($row);
+
+        return $items;
     }
 
     public static function key(int $section, int $task): string

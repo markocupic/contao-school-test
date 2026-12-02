@@ -19,6 +19,7 @@ use Contao\CoreBundle\Controller\ContentElement\AbstractContentElementController
 use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Markocupic\ContaoSchoolTest\TestType\PracticeTestTypeInterface;
+use Markocupic\ContaoSchoolTest\TestType\PracticeVariantsInterface;
 use Markocupic\ContaoSchoolTest\TestType\TestTypeRegistry;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -44,7 +45,15 @@ class SchoolTestPracticeController extends AbstractContentElementController
 
         foreach ($this->testTypes->all() as $alias => $type) {
             if ($type instanceof PracticeTestTypeInterface) {
-                $types[] = ['alias' => $alias, 'area' => $type->getPracticeArea(), 'labels' => $type->getPracticeLabels(), 'topics' => $type->getPracticeTopics(), 'difficulty' => $type->hasPracticeDifficulty()];
+                $entry = ['alias' => $alias, 'area' => $type->getPracticeArea(), 'labels' => $type->getPracticeLabels(), 'topics' => $type->getPracticeTopics(), 'difficulty' => $type->hasPracticeDifficulty()];
+
+                // A further choice besides topic and difficulty (powers of ten: exponents)
+                if ($type instanceof PracticeVariantsInterface) {
+                    $entry['variantLabel'] = $type->getPracticeVariantLabel();
+                    $entry['variants'] = $type->getPracticeVariants();
+                }
+
+                $types[] = $entry;
             }
         }
 

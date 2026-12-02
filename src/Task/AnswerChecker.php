@@ -36,6 +36,8 @@ final class AnswerChecker
             'symmetry' => $this->checkSymmetry($a, \is_array($answer) ? $answer : []),
             'terms' => $this->checkTerms($a, \is_array($answer) ? $answer : []),
             'rat' => $this->checkRational($a, $answer, (int) ($task['points'] ?? 1)),
+            'cloze' => $this->checkCloze($a, \is_array($answer) ? $answer : []),
+            'sort' => $this->checkSort($a, $answer),
             default => throw new \InvalidArgumentException(\sprintf('Unknown answer type "%s".', $a['type'])),
         };
     }
@@ -232,6 +234,86 @@ final class AnswerChecker
         }
 
         return [...$this->result($correct), 'notes' => $notes];
+    }
+
+    /**
+     * Boxes in rows (also in the exponent): same value as the solution, however written
+     * (2.50 = 2.5, 1'000 = 1000); «<», «>», «=» exactly.
+     *
+     * @return array{points: int, max: int, correct: list<bool>}
+     */
+    private function checkCloze(array $a, array $raw): array
+    {
+        $correct = [];
+
+        foreach ($a['v'] as $i => $v) {
+            $given = $raw[$i] ?? null;
+
+            if (\in_array($v, ['<', '>', '='], true)) {
+                $correct[$i] = $given === $v;
+                continue;
+            }
+
+            $x = Power\Dec::input($given);
+            $correct[$i] = null !== $x && 0 === $x->cmp(Power\Dec::parse((string) $v) ?? new Power\Dec(0));
+        }
+
+        return $this->result($correct);
+    }
+
+    /**
+     * Cards in order: the answer is the order of the card indices. One point per pair of
+     * neighbouring cards in the right order (equal numbers in either order). Without an answer
+     * (cards never moved) no points.
+     *
+     * @return array{points: int, max: int, correct: list<bool>}
+     */
+    public function checkSort(array $a, mixed $raw): array
+    {
+        $n = \count($a['v']);
+        $order = self::sortOrder($raw, $n);
+        $correct = [];
+
+        for ($k = 0; $k < $n - 1; ++$k) {
+            if (null === $order) {
+                $correct[$k] = false;
+                continue;
+            }
+
+            $x = Power\Dec::parse((string) $a['v'][$order[$k]]) ?? new Power\Dec(0);
+            $y = Power\Dec::parse((string) $a['v'][$order[$k + 1]]) ?? new Power\Dec(0);
+            $c = $x->cmp($y);
+            $correct[$k] = 'desc' === ($a['dir'] ?? 'asc') ? $c >= 0 : $c <= 0;
+        }
+
+        return $this->result($correct);
+    }
+
+    /**
+     * A permutation of 0 … n−1, otherwise null.
+     *
+     * @return list<int>|null
+     */
+    public static function sortOrder(mixed $raw, int $n): array|null
+    {
+        if (!\is_array($raw) || \count($raw) !== $n || !array_is_list($raw)) {
+            return null;
+        }
+
+        $order = [];
+
+        foreach ($raw as $k) {
+            if (!\is_int($k) && !(\is_string($k) && ctype_digit($k))) {
+                return null;
+            }
+
+            $order[] = (int) $k;
+        }
+
+        $sorted = $order;
+        sort($sorted);
+
+        return $sorted === range(0, $n - 1) ? $order : null;
     }
 
     /**

@@ -337,7 +337,7 @@ final class PreviewSession
     {
         $fields = [];
 
-        foreach (['type', 'taskCounts', 'tasks', 'sameTasks', 'timeLimit', 'pointsForSix', 'gradeStep'] as $field) {
+        foreach (['type', 'taskCounts', 'powerExponents', 'tasks', 'sameTasks', 'timeLimit', 'pointsForSix', 'gradeStep'] as $field) {
             $value = $test[$field] ?? '';
             $fields[$field] = \is_scalar($value) || null === $value ? (string) $value : serialize($value);
         }

@@ -223,6 +223,36 @@
 .school-test .st-ggb-msg { padding: 12px 0; font-size: .9rem; color: var(--st-muted, #667085); }
 .school-test .st-ggb-msg[hidden] { display: none; }
 
+/* Powers of ten: boxes in rows (also in the exponent) and cards to order */
+.school-test .st-crows { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.school-test .st-crow { font-size: 1.15rem; line-height: 1.5; padding-top: .55em; font-variant-numeric: tabular-nums; }
+.school-test .st-crow sup { font-size: .72em; line-height: 0; }
+.school-test .st-crow sup.st-csup { font-size: 1rem; vertical-align: .62em; }
+.school-test .st-cbox { display: inline-flex; align-items: center; gap: 4px; padding: 1px 3px; border-radius: 8px; vertical-align: baseline; }
+.school-test .st-cbox.st-cell-ok { background: #e2f4e9; }
+.school-test .st-cbox.st-cell-bad { background: #fbe6e5; }
+.school-test .st-cin { font: inherit; text-align: center; padding: 1px 6px; width: 6.5em; }
+.school-test .st-cin-l { width: 10.5em; }
+.school-test .st-cin-s { width: 3em; padding: 0 3px; font-size: .85rem; line-height: 1.5; }
+.school-test .st-csol { font-weight: 700; color: var(--st-ok); font-size: .9em; }
+.school-test .st-cmp { display: inline-flex; gap: 4px; }
+.school-test .st-cmp .st-opt { padding: 0 12px; min-width: 2.4em; line-height: 1.9; font-weight: 700; }
+.school-test .st-sortbox { max-width: 30rem; margin-top: 8px; }
+.school-test .st-send { font-size: .85rem; color: var(--st-muted, #667085); padding: 2px 6px; }
+.school-test .st-scards { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.school-test .st-scard { position: relative; display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 4px; border: 2px solid var(--st-line); border-radius: 12px; background: #fff; font-size: 1.1rem; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.school-test .st-scard.st-dragging { z-index: 2; cursor: grabbing; border-color: var(--st-accent); box-shadow: 0 8px 22px rgba(29, 63, 143, .25); }
+.school-test .st-grip { padding: 4px 6px; color: var(--st-muted, #667085); font-size: 1.2rem; line-height: 1; touch-action: none; cursor: grab; }
+.school-test .st-sval { flex: 1; font-variant-numeric: tabular-nums; }
+.school-test .st-mv { display: inline-flex; gap: 4px; }
+.school-test .st-mvbtn { font: inherit; font-size: .8rem; width: 2.2em; height: 2em; border: 2px solid var(--st-line); border-radius: 8px; background: #fff; color: var(--st-accent); cursor: pointer; }
+.school-test .st-mvbtn:disabled, .school-test .st-cmp .st-opt:disabled { cursor: default; opacity: .6; }
+.school-test .st-scard.st-pair-ok::before, .school-test .st-scard.st-pair-bad::before { position: absolute; left: 50%; top: -15px; transform: translateX(-50%); font-size: .8rem; font-weight: 800; line-height: 1; padding: 2px 6px; border-radius: 99px; color: #fff; }
+.school-test .st-scard.st-pair-ok::before { content: '✓'; background: var(--st-ok); }
+.school-test .st-scard.st-pair-bad::before { content: '✗'; background: var(--st-bad); }
+.school-test .st-ssol { display: inline-block; font-weight: 600; }
+.school-test .st-ssol .st-pcard { white-space: nowrap; }
+
 /* Terms (Produkte von Binomen) */
 .school-test .st-binfig-wrap { margin: 8px 0; }
 .school-test .st-binfig-wrap svg { display: block; max-width: 100%; height: auto; }

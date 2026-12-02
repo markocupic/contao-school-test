@@ -30,6 +30,7 @@ final class WorksheetRenderer
         'triangle' => 'Konstruiere das Dreieck mit Geodreieck und Zirkel im Feld. Beschrifte die Ecken A, B und C und zeichne die drei Seiten.',
         'symmetry' => 'Zeichne alle Symmetrieachsen ein und markiere das Symmetriezentrum Z. Hat die Figur keine Symmetrie, kreuze «keine Symmetrie» an.',
         'rat' => 'Löse nach x auf. Schreibe den Lösungsweg auf.',
+        'sort' => 'Schreibe die Buchstaben der Karten in der richtigen Reihenfolge in die Felder.',
     ];
 
     public function __construct(
@@ -52,7 +53,7 @@ final class WorksheetRenderer
 
         // Drop the hints for typing and clicking (x² key, ^, GeoGebra)
         $sentences = preg_split('/(?<=[.!])\s+/u', trim((string) $section['instruction'])) ?: [];
-        $paper = array_filter($sentences, static fn (string $s): bool => !preg_match('/\^|Taste|[Kk]lick|GeoGebra|tippe|eingeben|Knopf/u', $s));
+        $paper = array_filter($sentences, static fn (string $s): bool => !preg_match('/\^|Taste|[Kk]lick|GeoGebra|[Tt]ippe|eingeben|Knopf/u', $s));
 
         return implode(' ', $paper);
     }
@@ -62,7 +63,7 @@ final class WorksheetRenderer
      */
     public static function isWide(array $task): bool
     {
-        return \in_array($task['a']['type'], ['angles', 'terms', 'table', 'points', 'triangle', 'symmetry'], true);
+        return \in_array($task['a']['type'], ['angles', 'terms', 'table', 'points', 'triangle', 'symmetry', 'cloze', 'sort'], true);
     }
 
     /**
@@ -80,6 +81,7 @@ final class WorksheetRenderer
             'terms' => $this->terms($a),
             'table' => $this->table($a, null),
             'points' => '<div class="fig">'.$this->board->render($a, [], [], null, false, self::GRID_MM).'</div>',
+            'cloze', 'sort' => '<div class="st-cloze">'.Power\PowerHtml::blank($a).'</div>',
             'symmetry' => '<div class="fig sym">'.SymmetryGenerator::svg($a, null, [], false).'</div><div class="choice"><span class="tick"></span> keine Symmetrie</div>',
             // Construction with compass and ruler: the sheet of the online board in real size
             'triangle' => '<div class="construct" style="width:'.(10 * ($a['draw']['grid'][0] ?? 16)).'mm;height:'.(10 * ($a['draw']['grid'][1] ?? 11)).'mm"></div>',
@@ -101,6 +103,7 @@ final class WorksheetRenderer
             'symmetry' => '<div class="fig sym sol">'.SymmetryGenerator::svg($a).'</div><div>'.$this->solutions->solution($a).'</div>',
             'terms' => ($a['svg'] ?? '' ? '<div class="fig sol">'.$a['svg'].'</div>' : '').'<div>'.$this->solutions->solution($a).'</div>',
             'triangle' => '<div>Gegeben: '.$this->solutions->solution($a).'</div>',
+            'cloze', 'sort' => '<div class="st-cloze">'.Power\PowerHtml::blankSolution($a).'</div>',
             default => $this->solutions->solution($a),
         };
     }

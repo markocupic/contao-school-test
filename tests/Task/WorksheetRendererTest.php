@@ -20,6 +20,7 @@ use Markocupic\ContaoSchoolTest\TestType\EquationTestType;
 use Markocupic\ContaoSchoolTest\TestType\FigureAreaTestType;
 use Markocupic\ContaoSchoolTest\TestType\GeometryTransformTestType;
 use Markocupic\ContaoSchoolTest\TestType\MentalArithmeticTestType;
+use Markocupic\ContaoSchoolTest\TestType\PowerOfTenTestType;
 use Markocupic\ContaoSchoolTest\TestType\TaskCounts;
 use Markocupic\ContaoSchoolTest\TestType\TriangleTestType;
 use PHPUnit\Framework\TestCase;
@@ -30,7 +31,7 @@ class WorksheetRendererTest extends TestCase
     {
         $renderer = new WorksheetRenderer(new SolutionRenderer(), new BoardSvg());
         mt_srand(5);
-        $types = [new AngleTestType(), new BinomialTestType(), new EquationTestType(), new FigureAreaTestType(), new GeometryTransformTestType(), new MentalArithmeticTestType(), new TriangleTestType()];
+        $types = [new AngleTestType(), new BinomialTestType(), new EquationTestType(), new FigureAreaTestType(), new GeometryTransformTestType(), new MentalArithmeticTestType(), new PowerOfTenTestType(), new TriangleTestType()];
 
         foreach ($types as $type) {
             $counts = array_fill_keys(array_keys($type->getTaskKinds()), 2);

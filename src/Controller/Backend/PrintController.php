@@ -28,6 +28,7 @@ use Markocupic\ContaoSchoolTest\Task\AnswerChecker;
 use Markocupic\ContaoSchoolTest\Task\Evaluator;
 use Markocupic\ContaoSchoolTest\Task\Geometry\BoardSvg;
 use Markocupic\ContaoSchoolTest\Task\Geometry\SymmetryGenerator;
+use Markocupic\ContaoSchoolTest\Task\Power\PowerHtml;
 use Markocupic\ContaoSchoolTest\Task\SolutionRenderer;
 use Markocupic\ContaoSchoolTest\Task\TaskPresenter;
 use Markocupic\ContaoSchoolTest\Task\Triangle\TriangleGenerator;
@@ -179,10 +180,11 @@ class PrintController
                         'triangle' => $this->renderTriangle($task['a'], $given, $r['correct']),
                         'symmetry' => SymmetryGenerator::svg($task['a'], Evaluator::symmetryAnswer($given), $r['correct']),
                         'angles' => $task['a']['solSvg'].$this->renderAngles($task['a'], \is_array($given) ? $given : [], $r['correct']),
+                        'cloze', 'sort' => '<div class="st-cloze">'.PowerHtml::evaluation($task['a'], $given, $r['correct']).'</div>',
                         'terms' => ($task['a']['svg'] ?? '').$this->renderTerms($task['a'], \is_array($given) ? $given : [], $r['correct']),
                         default => '',
                     },
-                    'legend' => 'symmetry' === $task['a']['type'] ? 'Lösung grün gestrichelt (Achsen) und grüner Kreis (Zentrum) · Achsen und Z des Kindes: grün richtig, rot falsch' : ('triangle' === $task['a']['type'] ? 'Lösung grün gestrichelt auf die Seite AB gelegt · Seiten: grün alle drei als Strecken gezeichnet, rot nicht' : ('points' === $task['a']['type'] ? 'Lösung grün gestrichelt'.(empty($task['a']['draw']['free']) ? '' : ', Kreise: '.(string) round((float) ($task['a']['tol'] ?? 0.6) * 5, 1).' mm Toleranz').' · gesetzte Punkte: grün richtig, rot falsch'.(empty($task['a']['draw']['ggb']) ? '' : ' · Strecken: grün richtig verbunden, rot falsch') : '')),
+                    'legend' => 'symmetry' === $task['a']['type'] ? 'Lösung grün gestrichelt (Achsen) und grüner Kreis (Zentrum) · Achsen und Z des Kindes: grün richtig, rot falsch' : ('triangle' === $task['a']['type'] ? 'Lösung grün gestrichelt auf die Seite AB gelegt · Seiten: grün alle drei als Strecken gezeichnet, rot nicht' : ('sort' === $task['a']['type'] ? '1 Punkt pro richtig geordnetem Nachbarpaar' : ('points' === $task['a']['type'] ? 'Lösung grün gestrichelt'.(empty($task['a']['draw']['free']) ? '' : ', Kreise: '.(string) round((float) ($task['a']['tol'] ?? 0.6) * 5, 1).' mm Toleranz').' · gesetzte Punkte: grün richtig, rot falsch'.(empty($task['a']['draw']['ggb']) ? '' : ' · Strecken: grün richtig verbunden, rot falsch') : ''))),
                     'table' => 'table' === $task['a']['type'] ? $this->renderTable($task['a'], \is_array($given) ? $given : [], $r['correct']) : '',
                     'given' => $this->renderGiven($task['a'], $given),
                     'solution' => $this->solutions->solution($task['a']),

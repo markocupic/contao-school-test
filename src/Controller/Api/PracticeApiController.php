@@ -24,6 +24,7 @@ use Markocupic\ContaoSchoolTest\Task\TaskTranslator;
 use Markocupic\ContaoSchoolTest\Task\Triangle\TriangleGenerator;
 use Markocupic\ContaoSchoolTest\Task\Triangle\TriangleGeometry;
 use Markocupic\ContaoSchoolTest\TestType\PracticeTestTypeInterface;
+use Markocupic\ContaoSchoolTest\TestType\PracticeVariantsInterface;
 use Markocupic\ContaoSchoolTest\TestType\TestTypeRegistry;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -86,7 +87,9 @@ final class PracticeApiController
             }
 
             $difficulty = \in_array($data['difficulty'] ?? '', PracticeTestTypeInterface::DIFFICULTIES, true) ? (string) $data['difficulty'] : 'medium';
-            $sections = $type->generatePractice((string) ($data['topic'] ?? ''), $difficulty);
+            $sections = $type instanceof PracticeVariantsInterface
+                ? $type->generatePracticeVariant((string) ($data['topic'] ?? ''), $difficulty, (string) ($data['variant'] ?? ''))
+                : $type->generatePractice((string) ($data['topic'] ?? ''), $difficulty);
 
             // Several rounds side by side (one per browser tab), the oldest go first
             $rounds = self::rounds($session->get($key));
@@ -140,6 +143,14 @@ final class PracticeApiController
                 // Terms: decimal comma in French and Italian
                 if ('terms' === ($task['a']['type'] ?? '')) {
                     $tasks[$id]['cells'] = array_map(fn (string $c): string => $this->translator->decimals($c, $lang), $tasks[$id]['cells']);
+                    $tasks[$id]['way'] = $this->translator->decimals($tasks[$id]['way'], $lang);
+                }
+
+                // Powers of ten: number words and decimal comma
+                if (\in_array($task['a']['type'] ?? '', ['cloze', 'sort'], true)) {
+                    $translate = fn (string $h): string => $this->translator->decimals($this->translator->numberWords($h, $lang), $lang);
+                    $tasks[$id]['solution'] = $translate($tasks[$id]['solution']);
+                    $tasks[$id]['cells'] = array_map($translate, $tasks[$id]['cells']);
                     $tasks[$id]['way'] = $this->translator->decimals($tasks[$id]['way'], $lang);
                 }
 

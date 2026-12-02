@@ -19,6 +19,7 @@ use Markocupic\ContaoSchoolTest\Task\Binomial\BinomialTexts;
 use Markocupic\ContaoSchoolTest\Task\Equation\EquationTexts;
 use Markocupic\ContaoSchoolTest\Task\FigureArea\FigureAreaTexts;
 use Markocupic\ContaoSchoolTest\Task\Geometry\SymmetryTexts;
+use Markocupic\ContaoSchoolTest\Task\Power\PowerTexts;
 use Markocupic\ContaoSchoolTest\Task\Triangle\TriangleTexts;
 
 /**
@@ -324,10 +325,29 @@ final class TaskTranslator
                 $part = preg_replace($regex, $translations[$i], $part);
             }
 
-            $parts[$k] = $this->units($part, $lang);
+            $parts[$k] = $this->numberWords($this->units($part, $lang), $lang);
         }
 
         return implode('', $parts);
+    }
+
+    /**
+     * Number words of powers of ten («1 Million», «100 Milliarden») and the decimal comma
+     * (French, Italian) in the text of a task part or a card.
+     */
+    public function numberWords(string $html, string $lang): string
+    {
+        $i = $this->index($lang);
+
+        if (null === $i) {
+            return $html;
+        }
+
+        foreach (PowerTexts::WORDS as $de => $translations) {
+            $html = preg_replace('/(?<![\d\'])'.preg_quote($de, '/').'(?![a-z])/u', $translations[$i], $html) ?? $html;
+        }
+
+        return $html;
     }
 
     /**
@@ -346,7 +366,7 @@ final class TaskTranslator
             return $text;
         }
 
-        return self::TEXTS[$text][$i] ?? AngleTexts::TITLES[$text][$i] ?? EquationTexts::TITLES[$text][$i] ?? TriangleTexts::TITLES[$text][$i] ?? BinomialTexts::TITLES[$text][$i] ?? SymmetryTexts::TEXTS[$text][$i] ?? FigureAreaTexts::TEXTS[$text][$i] ?? $this->phrase($text, $i) ?? $text;
+        return self::TEXTS[$text][$i] ?? AngleTexts::TITLES[$text][$i] ?? EquationTexts::TITLES[$text][$i] ?? TriangleTexts::TITLES[$text][$i] ?? BinomialTexts::TITLES[$text][$i] ?? SymmetryTexts::TEXTS[$text][$i] ?? FigureAreaTexts::TEXTS[$text][$i] ?? PowerTexts::TITLES[$text][$i] ?? $this->phrase($text, $i) ?? $text;
     }
 
     /**
@@ -426,7 +446,7 @@ final class TaskTranslator
         }
 
         $compiled = [];
-        $templates = AngleTexts::PHRASES + EquationTexts::PHRASES + TriangleTexts::PHRASES + BinomialTexts::PHRASES + SymmetryTexts::PHRASES + FigureAreaTexts::PHRASES;
+        $templates = AngleTexts::PHRASES + EquationTexts::PHRASES + TriangleTexts::PHRASES + BinomialTexts::PHRASES + SymmetryTexts::PHRASES + FigureAreaTexts::PHRASES + PowerTexts::PHRASES;
 
         // Most literal text first: "bei {1} und {2}" before "bei {1}"
         uksort($templates, static fn (string $a, string $b): int => mb_strlen(preg_replace('/\{\d+\}/', '', $b)) <=> mb_strlen(preg_replace('/\{\d+\}/', '', $a)));

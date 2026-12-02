@@ -68,6 +68,7 @@
             practiceTitle: 'Üben: {0}', practiceIntro: 'Du bekommst Aufgaben wie im Test, bei jedem Start neue. Nichts wird gespeichert und es gibt keine Note. Nach dem Auswerten siehst du zu jeder Aufgabe die Lösung und den Lösungsweg.',
             practiceTime: 'Zeit wie im Test: {0} Minuten.', practiceStart: 'Übung starten', generating: 'Aufgaben werden erzeugt …', practiceError: 'Die Übung kann nicht gestartet werden.',
             check: 'Auswerten', again: 'Neue Übung', timeUp: 'Die Zeit ist abgelaufen.', checkError: 'Die Auswertung hat nicht geklappt.',
+            sort_asc: 'kleinste Zahl', sort_desc: 'grösste Zahl', sort_up: 'nach oben', sort_down: 'nach unten', sort_card: 'Karte {0}', pairsRight: '{0} von {1} Nachbarpaaren richtig geordnet.', sortUntouched: 'Du hast die Karten noch nicht geordnet.', sortSolution: 'Richtige Reihenfolge:', cmp_pick: 'Zeichen wählen', exponent: 'Exponent', variant: 'Exponenten',
             fieldsRight: '{0} von {1} Feldern richtig.', right: 'Richtig.', solution: 'Lösung', scoreSmall: '{0} / {1} Punkte',
             practiceResult: '<strong>{0} von {1} Punkten ({2} %).</strong> Schau dir die Lösungswege der falschen Aufgaben an und starte dann eine neue Übung.',
             tryBtn: 'Prüfen', checkAll: 'Übung auswerten', tryWrong: 'Noch nicht richtig.', tryAgain: 'Korrigiere und prüfe nochmals.',
@@ -108,6 +109,7 @@
             practiceTitle: 'S’entraîner&nbsp;: {0}', practiceIntro: 'Tu reçois des tâches comme au test, de nouvelles à chaque fois. Rien n’est enregistré et il n’y a pas de note. Après la correction, tu vois la solution et la démarche de chaque tâche.',
             practiceTime: 'Temps comme au test&nbsp;: {0} minutes.', practiceStart: 'Commencer l’entraînement', generating: 'Création des tâches …', practiceError: 'L’entraînement ne peut pas commencer.',
             check: 'Corriger', again: 'Nouvel entraînement', timeUp: 'Le temps est écoulé.', checkError: 'La correction n’a pas fonctionné.',
+            sort_asc: 'plus petit nombre', sort_desc: 'plus grand nombre', sort_up: 'vers le haut', sort_down: 'vers le bas', sort_card: 'Carte {0}', pairsRight: '{0} paires voisines sur {1} dans le bon ordre.', sortUntouched: 'Tu n’as pas encore ordonné les cartes.', sortSolution: 'Bon ordre&nbsp;:', cmp_pick: 'Choisir le signe', exponent: 'Exposant', variant: 'Exposants',
             fieldsRight: '{0} cases justes sur {1}.', right: 'Juste.', solution: 'Solution', scoreSmall: '{0} / {1} points',
             practiceResult: '<strong>{0} points sur {1} ({2}&nbsp;%).</strong> Regarde la démarche des tâches fausses, puis commence un nouvel entraînement.',
             tryBtn: 'Vérifier', checkAll: 'Corriger l’entraînement', tryWrong: 'Pas encore juste.', tryAgain: 'Corrige et vérifie encore.',
@@ -148,6 +150,7 @@
             practiceTitle: 'Esercitarsi: {0}', practiceIntro: 'Ricevi esercizi come nel test, nuovi a ogni avvio. Non viene salvato nulla e non c’è nessun voto. Dopo la correzione vedi la soluzione e il procedimento di ogni esercizio.',
             practiceTime: 'Tempo come nel test: {0} minuti.', practiceStart: 'Iniziare l’esercizio', generating: 'Creazione degli esercizi …', practiceError: 'L’esercizio non può essere avviato.',
             check: 'Correggere', again: 'Nuovo esercizio', timeUp: 'Il tempo è scaduto.', checkError: 'La correzione non è riuscita.',
+            sort_asc: 'numero più piccolo', sort_desc: 'numero più grande', sort_up: 'su', sort_down: 'giù', sort_card: 'Carta {0}', pairsRight: '{0} coppie vicine su {1} nell’ordine giusto.', sortUntouched: 'Non hai ancora ordinato le carte.', sortSolution: 'Ordine giusto:', cmp_pick: 'Scegli il segno', exponent: 'Esponente', variant: 'Esponenti',
             fieldsRight: '{0} caselle giuste su {1}.', right: 'Giusto.', solution: 'Soluzione', scoreSmall: '{0} / {1} punti',
             practiceResult: '<strong>{0} punti su {1} ({2} %).</strong> Guarda il procedimento degli esercizi sbagliati e poi inizia un nuovo esercizio.',
             tryBtn: 'Verifica', checkAll: 'Correggi l’esercizio', tryWrong: 'Non ancora giusto.', tryAgain: 'Correggi e verifica di nuovo.',
@@ -188,6 +191,7 @@
             practiceTitle: 'Practice: {0}', practiceIntro: 'You get tasks like in the test, new ones every time. Nothing is saved and there is no grade. After checking you see the solution and the steps for every task.',
             practiceTime: 'Time as in the test: {0} minutes.', practiceStart: 'Start practice', generating: 'Creating tasks …', practiceError: 'The practice cannot be started.',
             check: 'Check', again: 'New practice', timeUp: 'Time is up.', checkError: 'The check did not work.',
+            sort_asc: 'smallest number', sort_desc: 'largest number', sort_up: 'move up', sort_down: 'move down', sort_card: 'Card {0}', pairsRight: '{0} of {1} neighbouring pairs in the right order.', sortUntouched: 'You have not ordered the cards yet.', sortSolution: 'Right order:', cmp_pick: 'Choose the sign', exponent: 'Exponent', variant: 'Exponents',
             fieldsRight: '{0} of {1} fields correct.', right: 'Correct.', solution: 'Solution', scoreSmall: '{0} / {1} points',
             practiceResult: '<strong>{0} of {1} points ({2} %).</strong> Look at the steps of the wrong tasks, then start a new practice.',
             tryBtn: 'Check', checkAll: 'Finish and show solutions', tryWrong: 'Not right yet.', tryAgain: 'Correct it and check again.',
@@ -320,6 +324,10 @@
             return `<li class="st-task st-wide st-ang" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span><div class="st-angfig">${a.svg}</div><div class="st-angins">${fields}</div></div></li>`;
         } else if ('terms' === a.type) {
             return termsHtml(t, ti);
+        } else if ('cloze' === a.type) {
+            return clozeHtml(t, ti);
+        } else if ('sort' === a.type) {
+            return sortHtml(t, ti);
         } else if ('points' === a.type || 'triangle' === a.type || 'symmetry' === a.type) {
             return `<li class="st-task st-wide st-geo${'triangle' === a.type ? ' st-tri' : ''}${'symmetry' === a.type ? ' st-sym' : ''}" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span>${boardHtml(t)}</div></li>`;
         } else if ('table' === a.type) {
@@ -543,6 +551,190 @@
         return `<li class="st-task st-wide st-terms" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span>${a.svg ? `<div class="st-binfig-wrap">${a.svg}</div>` : ''}<div class="st-tfields">${body}</div>${keys}</div></li>`;
     }
 
+    /* ---------- Powers of ten: boxes in rows ("cloze") and cards to order ("sort") ---------- */
+
+    // Rows of text parts (generated by the server), boxes (also in the exponent) and «<, >, =» choices
+    function clozeHtml(t, ti) {
+        const parts = (row) => row.map((p) => {
+            if (undefined !== p.t) {
+                return p.t;
+            }
+
+            if (p.frac) {
+                return `<span class="fr"><span class="nu">${parts(p.frac[0])}</span><span class="de">${parts(p.frac[1])}</span></span>`;
+            }
+
+            if (undefined !== p.cmp) {
+                return `<span class="st-cbox st-cmpbox"><span class="st-cmp" role="group" aria-label="${tx('cmp_pick')}">${['<', '>', '='].map((c) => `<button type="button" class="st-opt" data-cmp="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}</span><input type="hidden" data-k="${t.id}" data-col="${p.cmp}"></span>`;
+            }
+
+            const box = `<span class="st-cbox"><input class="st-cin st-cin-${esc(p.w)}" data-k="${t.id}" data-col="${p.in}" inputmode="${p.sup ? 'text' : 'decimal'}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${p.sup ? tx('exponent') : tx('result')}"></span>`;
+
+            return p.sup ? `<sup class="st-csup">${box}</sup>` : box;
+        }).join('');
+
+        return `<li class="st-task st-wide st-cloze" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span><div class="st-crows">${a2rows(t.a.items, parts)}</div></div></li>`;
+    }
+
+    const a2rows = (items, parts) => items.map((row) => `<div class="st-crow">${parts(row)}</div>`).join('');
+
+    // Cards (generated by the server) in a column: drag them or move them with the arrows
+    function sortHtml(t, ti) {
+        const a = t.a;
+        const cards = a.cards.map((c, k) => `<li class="st-scard" data-idx="${k}"><span class="st-grip" aria-hidden="true">⠿</span><span class="st-sval">${c}</span><span class="st-mv"><button type="button" class="st-mvbtn" data-mv="-1" aria-label="${tx('sort_up')}">▲</button><button type="button" class="st-mvbtn" data-mv="1" aria-label="${tx('sort_down')}">▼</button></span></li>`).join('');
+        const first = 'desc' === a.dir ? 'sort_desc' : 'sort_asc';
+        const last = 'desc' === a.dir ? 'sort_asc' : 'sort_desc';
+
+        return `<li class="st-task st-wide st-sort" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span><div class="st-sortbox"><div class="st-send">▲ ${tx(first)}</div><ol class="st-scards">${cards}</ol><div class="st-send">▼ ${tx(last)}</div></div><input type="hidden" data-k="${t.id}" data-json="1"></div></li>`;
+    }
+
+    function mountPower(root) {
+        root.querySelectorAll('.st-cloze:not([data-mounted])').forEach((li) => {
+            li.dataset.mounted = '1';
+
+            li.querySelectorAll('.st-cmpbox').forEach((box) => {
+                const inp = box.querySelector('input[type="hidden"]');
+                const mark = () => box.querySelectorAll('[data-cmp]').forEach((b) => {
+                    b.classList.toggle('on', b.dataset.cmp === inp.value);
+                    b.setAttribute('aria-pressed', String(b.dataset.cmp === inp.value));
+                });
+                box.querySelectorAll('[data-cmp]').forEach((b) => b.addEventListener('click', () => {
+                    if (inp.disabled) {
+                        return;
+                    }
+
+                    inp.value = b.dataset.cmp;
+                    mark();
+                    inp.dispatchEvent(new Event('input', {bubbles: true}));
+                }));
+                mark();
+            });
+        });
+
+        root.querySelectorAll('.st-sort:not([data-mounted])').forEach((li) => {
+            li.dataset.mounted = '1';
+            const list = li.querySelector('.st-scards');
+            const inp = li.querySelector('input[data-json]');
+            const cards = () => [...list.children];
+
+            // Saved order back on the screen
+            try {
+                const order = JSON.parse(inp.value || 'null');
+
+                if (Array.isArray(order) && order.length === cards().length) {
+                    order.forEach((k) => {
+                        const c = list.querySelector(`[data-idx="${+k}"]`);
+
+                        if (c) {
+                            list.appendChild(c);
+                        }
+                    });
+                }
+            } catch (e) {
+                inp.value = '';
+            }
+
+            const commit = () => {
+                inp.value = JSON.stringify(cards().map((c) => +c.dataset.idx));
+                inp.dispatchEvent(new Event('input', {bubbles: true}));
+            };
+
+            // Arrows: one place up or down
+            list.addEventListener('click', (e) => {
+                const b = e.target.closest('[data-mv]');
+
+                if (!b || inp.disabled) {
+                    return;
+                }
+
+                const card = b.closest('.st-scard');
+                const all = cards();
+                const i = all.indexOf(card);
+                const j = i + +b.dataset.mv;
+
+                if (j < 0 || j >= all.length) {
+                    return;
+                }
+
+                if (j < i) {
+                    list.insertBefore(card, all[j]);
+                } else {
+                    list.insertBefore(card, all[j].nextSibling);
+                }
+
+                commit();
+                card.querySelector(`[data-mv="${b.dataset.mv}"]`)?.focus();
+            });
+
+            // Dragging with mouse, pen or finger (with the finger only on the grip, so the page still scrolls)
+            let drag = null;
+
+            list.addEventListener('pointerdown', (e) => {
+                const card = e.target.closest('.st-scard');
+
+                if (!card || inp.disabled || e.target.closest('button') || ('touch' === e.pointerType && !e.target.closest('.st-grip')) || 0 !== e.button) {
+                    return;
+                }
+
+                e.preventDefault();
+                drag = {card, id: e.pointerId, y: e.clientY, top: card.getBoundingClientRect().top, moved: false};
+                card.setPointerCapture(e.pointerId);
+                card.classList.add('st-dragging');
+            });
+
+            list.addEventListener('pointermove', (e) => {
+                if (!drag || e.pointerId !== drag.id) {
+                    return;
+                }
+
+                const card = drag.card;
+                const mid = (el) => {
+                    const r = el.getBoundingClientRect();
+
+                    return r.top + r.height / 2;
+                };
+                // Where the card should be: under the pointer
+                const want = drag.top + e.clientY - drag.y + card.offsetHeight / 2;
+                card.style.transform = '';
+
+                // Past the middle of a neighbour: swap places (several at once when dragged fast)
+                for (let guard = 0; guard < 20; ++guard) {
+                    const next = card.nextElementSibling;
+                    const prev = card.previousElementSibling;
+
+                    if (next && want > mid(next)) {
+                        list.insertBefore(next, card);
+                    } else if (prev && want < mid(prev)) {
+                        list.insertBefore(card, prev);
+                    } else {
+                        break;
+                    }
+
+                    drag.moved = true;
+                }
+
+                card.style.transform = `translateY(${want - mid(card)}px)`;
+            });
+
+            const end = (e) => {
+                if (!drag || e.pointerId !== drag.id) {
+                    return;
+                }
+
+                drag.card.classList.remove('st-dragging');
+                drag.card.style.transform = '';
+
+                if (drag.moved) {
+                    commit();
+                }
+
+                drag = null;
+            };
+            list.addEventListener('pointerup', end);
+            list.addEventListener('pointercancel', end);
+        });
+    }
+
     function mountTerms(root) {
         root.querySelectorAll('.st-terms:not([data-mounted])').forEach((li) => {
             li.dataset.mounted = '1';
@@ -613,6 +805,7 @@
 
     function mountBoards(root) {
         mountTerms(root);
+        mountPower(root);
         root.querySelectorAll('.st-board:not([data-mounted])').forEach((el) => {
             el.dataset.mounted = '1';
             el.stBoard = el.classList.contains('st-symboard') ? createSymBoard(el) : (el.classList.contains('st-ggb') ? createGgbBoard(el) : createBoard(el));
@@ -2078,8 +2271,23 @@
         return inp.dataset.pts ? parsePoints(inp.value, +inp.dataset.pts).some(Boolean) : '' !== inp.value.trim();
     };
 
+    // Cards in order: the order of the card indices, null as long as nothing was moved
+    const jsonValue = (inp) => {
+        try {
+            const v = JSON.parse(inp.value || 'null');
+
+            return Array.isArray(v) ? v : null;
+        } catch (e) {
+            return null;
+        }
+    };
+
     // Value of one input for the answers object
     const inputValue = (inp) => {
+        if (inp.dataset.json) {
+            return jsonValue(inp);
+        }
+
         if (!inp.dataset.pts) {
             return inp.value;
         }
@@ -2810,7 +3018,9 @@
                 return;
             }
 
-            if (inp.dataset.sym && !Array.isArray(v)) {
+            if (inp.dataset.json) {
+                inp.value = Array.isArray(v) ? JSON.stringify(v) : '';
+            } else if (inp.dataset.sym && !Array.isArray(v)) {
                 inp.value = JSON.stringify([v.z || null, [], v.axes || [], !!v.none]);
             } else if (inp.dataset.pts) {
                 inp.value = JSON.stringify(v);
@@ -2949,7 +3159,7 @@
         const usable = MAINS.filter((m) => typesOf(m).length);
 
         // Current choice, kept while the page is open. A single area or type is preselected.
-        const choice = {main: 1 === usable.length ? usable[0] : '', type: 1 === types.length ? types[0].alias : '', topic: '', difficulty: 'medium'};
+        const choice = {main: 1 === usable.length ? usable[0] : '', type: 1 === types.length ? types[0].alias : '', topic: '', difficulty: 'medium', variant: ''};
 
         const topicsOf = (type) => Object.entries((type && type.topics) || {});
 
@@ -2957,7 +3167,9 @@
             const type = typeOf(choice.type);
             const topic = type && type.topics ? type.topics[choice.topic] : null;
 
-            return [topic ? L(topic) : L(type && type.labels), type && false === type.difficulty ? '' : tx(choice.difficulty)].filter(Boolean).join(' · ');
+            const variant = type && type.variants ? type.variants[choice.variant] : null;
+
+            return [topic ? L(topic) : L(type && type.labels), variant ? L(variant) : '', type && false === type.difficulty ? '' : tx(choice.difficulty)].filter(Boolean).join(' · ');
         };
 
         const optionButtons = (items, attr, current) => items.map(([value, text]) => `<button type="button" class="st-opt${value === current ? ' on' : ''}" data-${attr}="${esc(value)}" aria-pressed="${value === current}">${esc(text)}</button>`).join('');
@@ -2995,6 +3207,13 @@
                 choice.topic = topics[0][0];
             }
 
+            // A further choice (powers of ten: exponents), the first one preselected
+            const variants = Object.entries((type && type.variants) || {});
+
+            if (variants.length && !type.variants[choice.variant]) {
+                choice.variant = variants[0][0];
+            }
+
             root.innerHTML = `
                 <div class="st-card st-practice">
                     <div class="st-topbar">${langPicker()}<span class="st-stars">${ICON.star}${1 === stars.get() ? tx('starsOne') : tx('stars', stars.get())}</span></div>
@@ -3007,6 +3226,9 @@
                         ${type && topics.length ? `
                         <div class="st-chooselabel">${tx('chooseArea')}</div>
                         <div class="st-options" role="group" aria-label="${tx('chooseArea')}">${optionButtons(topics.map(([k, v]) => [k, L(v)]), 'topic', choice.topic)}</div>` : ''}
+                        ${variants.length ? `
+                        <div class="st-chooselabel">${esc(L(type.variantLabel) || tx('variant'))}</div>
+                        <div class="st-options" role="group" aria-label="${esc(L(type.variantLabel) || tx('variant'))}">${optionButtons(variants.map(([k, v]) => [k, L(v)]), 'variant', choice.variant)}</div>` : ''}
                         ${type && false !== type.difficulty ? `
                         <div class="st-chooselabel">${tx('chooseLevel')}</div>
                         <div class="st-options" role="group" aria-label="${tx('chooseLevel')}">${optionButtons(DIFFS.map((d) => [d, tx(d)]), 'diff', choice.difficulty)}</div>` : ''}
@@ -3026,6 +3248,10 @@
                 choice.topic = b.dataset.topic;
                 showStart();
             }));
+            root.querySelectorAll('[data-variant]').forEach((b) => b.addEventListener('click', () => {
+                choice.variant = b.dataset.variant;
+                showStart();
+            }));
             root.querySelectorAll('[data-diff]').forEach((b) => b.addEventListener('click', () => {
                 choice.difficulty = b.dataset.diff;
                 showStart();
@@ -3037,7 +3263,7 @@
             msg('', tx('generating'));
 
             try {
-                const res = await post('new', {lang, type: choice.type, topic: choice.topic, difficulty: choice.difficulty});
+                const res = await post('new', {lang, type: choice.type, topic: choice.topic, difficulty: choice.difficulty, variant: choice.variant});
 
                 if ('running' !== res.state) {
                     msg('bad', esc(errorText(res, 'practiceError')));
@@ -3159,7 +3385,7 @@
         }
 
         // Input boxes of a task that can be marked per field
-        const fieldBox = (li, inp) => inp.closest('td.st-kin') || inp.closest('.st-trow') || inp.closest('label.st-angin') || inp.closest('label') || inp.closest('td');
+        const fieldBox = (li, inp) => inp.closest('.st-cbox') || inp.closest('td.st-kin') || inp.closest('.st-trow') || inp.closest('label.st-angin') || inp.closest('label') || inp.closest('td');
 
         function clearTry(li) {
             if (state && state.tried) {
@@ -3241,7 +3467,7 @@
         function showTry(li, r) {
             clearTry(li);
             const ok = r.points === r.max;
-            const fields = li.classList.contains('st-wide') && !li.classList.contains('st-geo');
+            const fields = li.classList.contains('st-wide') && !li.classList.contains('st-geo') && !li.classList.contains('st-sort');
             let head;
 
             if (fields) {
@@ -3263,6 +3489,8 @@
                     }
                 });
                 head = ok ? tx('right') : `${tx('fieldsRight', r.points, r.max)} ${tx('tryAgain')}`;
+            } else if (li.classList.contains('st-sort')) {
+                head = ok ? tx('right') : `${null === jsonValue(li.querySelector('input[data-json]')) ? tx('sortUntouched') : tx('pairsRight', r.points, r.max)} ${tx('tryAgain')}`;
             } else if (li.classList.contains('st-sym')) {
                 head = ok ? tx('right') : `${tx(r.correct[0] ? 'symAxesOk' : 'symAxesBad')} ${tx(r.correct[1] ? 'symCenterOk' : 'symCenterBad')} ${tx('tryAgain')}`;
             } else if (li.classList.contains('st-tri')) {
@@ -3349,7 +3577,7 @@
                 li.classList.add(ok ? 'st-ok' : 'st-bad');
 
                 // Table: mark each cell, show the solution under wrong ones
-                Object.entries(li.classList.contains('st-ang') || li.classList.contains('st-terms') ? {} : r.cells || {}).forEach(([col, show]) => {
+                Object.entries(li.classList.contains('st-ang') || li.classList.contains('st-terms') || li.classList.contains('st-cloze') ? {} : r.cells || {}).forEach(([col, show]) => {
                     const inp = li.querySelector(`input[data-col="${col}"]`);
 
                     if (!inp) {
@@ -3400,6 +3628,27 @@
                         }
                     });
                     head = ok ? tx('right') : tx('fieldsRight', r.points, r.max);
+                } else if (li.classList.contains('st-cloze')) {
+                    // Every box marked, the solution next to the wrong ones
+                    li.querySelectorAll('input[data-col]').forEach((inp) => {
+                        const col = inp.dataset.col;
+                        const box = inp.closest('.st-cbox');
+                        box.classList.add(r.correct[col] ? 'st-cell-ok' : 'st-cell-bad');
+
+                        if (!r.correct[col] && r.cells && undefined !== r.cells[col]) {
+                            box.insertAdjacentHTML('beforeend', `<span class="st-csol">${r.cells[col]}</span>`);
+                        }
+                    });
+                    head = ok ? tx('right') : tx('fieldsRight', r.points, r.max);
+                } else if (li.classList.contains('st-sort')) {
+                    // Neighbouring pairs marked, the right order below
+                    const order = jsonValue(li.querySelector('input[data-json]'));
+                    li.querySelectorAll('.st-scard').forEach((card, n) => {
+                        if (null !== order && n > 0) {
+                            card.classList.add(r.correct[n - 1] ? 'st-pair-ok' : 'st-pair-bad');
+                        }
+                    });
+                    head = ok ? tx('right') : `${null === order ? tx('sortUntouched') : tx('pairsRight', r.points, r.max)} ${tx('sortSolution')}<br>`;
                 } else if (li.classList.contains('st-sym')) {
                     // Symmetry: the axes and the centre drawn in green
                     li.querySelector('.st-board')?.stBoard?.showResult([], r.correct, r.sym);

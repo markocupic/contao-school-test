@@ -43,6 +43,7 @@ final class SolutionRenderer
             'terms' => implode(', ', array_map(static fn (array $f, array $v): string => trim(($f['prompt'] ?? '').' '.$v['show']), $a['fields'], $a['v'])),
             'triangle' => implode(', ', array_map(static fn (array $g): string => (new Triangle\TriangleGenerator())->measure($g['k'], (float) $g['v']), $a['given'])),
             'points' => implode(', ', array_map(static fn (array $p, int $i): string => \chr(65 + $i).'′ ('.Util::fmt($p[0]).'|'.Util::fmt($p[1]).')', $a['img'], array_keys($a['img']))),
+            'cloze', 'sort' => Power\PowerHtml::solution($a),
             'symmetry' => match (true) {
                 $a['axes'] && null !== $a['center'] => 'achsen- und punktsymmetrisch, '.\count($a['axes']).' '.(1 === \count($a['axes']) ? 'Achse' : 'Achsen'),
                 (bool) $a['axes'] => 'nur achsensymmetrisch, '.\count($a['axes']).' '.(1 === \count($a['axes']) ? 'Achse' : 'Achsen'),
@@ -65,6 +66,11 @@ final class SolutionRenderer
         // Terms: the solution of every field
         if ('terms' === $a['type']) {
             return array_map(static fn (array $v): string => $v['show'], $a['v']);
+        }
+
+        // Powers of ten: the solution of every box
+        if ('cloze' === $a['type']) {
+            return $a['show'];
         }
 
         // Angles: one field per unknown

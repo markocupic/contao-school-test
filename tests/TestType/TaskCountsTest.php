@@ -17,6 +17,7 @@ use Markocupic\ContaoSchoolTest\TestType\EquationTestType;
 use Markocupic\ContaoSchoolTest\TestType\FigureAreaTestType;
 use Markocupic\ContaoSchoolTest\TestType\GeometryTransformTestType;
 use Markocupic\ContaoSchoolTest\TestType\MentalArithmeticTestType;
+use Markocupic\ContaoSchoolTest\TestType\PowerOfTenTestType;
 use Markocupic\ContaoSchoolTest\TestType\TaskCounts;
 use Markocupic\ContaoSchoolTest\TestType\TaskKindsInterface;
 use Markocupic\ContaoSchoolTest\TestType\TriangleTestType;
@@ -126,7 +127,7 @@ class TaskCountsTest extends TestCase
 
     public function testEveryTypeHasConsistentKinds(): void
     {
-        foreach ([new AngleTestType(), new BinomialTestType(), new EquationTestType(), new FigureAreaTestType(), new GeometryTransformTestType(), new MentalArithmeticTestType(), new TriangleTestType()] as $type) {
+        foreach ([new AngleTestType(), new BinomialTestType(), new EquationTestType(), new FigureAreaTestType(), new GeometryTransformTestType(), new MentalArithmeticTestType(), new PowerOfTenTestType(), new TriangleTestType()] as $type) {
             $this->assertTrue($type instanceof TaskKindsInterface);
             $this->assertStringContainsString('taskCounts', $type->getPaletteFields());
             $kinds = $type->getTaskKinds();

@@ -181,6 +181,16 @@ $GLOBALS['TL_DCA']['tl_st_test'] = [
             'eval' => ['mandatory' => true, 'min' => 1, 'actions' => ['copy', 'delete'], 'sortable' => true, 'tl_class' => 'clr'],
             'sql' => 'blob NULL',
         ],
+        'powerExponents' => [
+            // Zehnerpotenzen: only positive or positive and negative exponents (whole test)
+            'inputType' => 'radio',
+            'exclude' => true,
+            'default' => 'all',
+            'options' => ['pos', 'all'],
+            'reference' => &$GLOBALS['TL_LANG']['tl_st_test']['powerExponentsOptions'],
+            'eval' => ['tl_class' => 'clr'],
+            'sql' => "varchar(8) NOT NULL default 'all'",
+        ],
         'sameTasks' => [
             'inputType' => 'checkbox',
             'exclude' => true,
