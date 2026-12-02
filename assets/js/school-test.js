@@ -68,7 +68,7 @@
             practiceTitle: 'Üben: {0}', practiceIntro: 'Du bekommst Aufgaben wie im Test, bei jedem Start neue. Nichts wird gespeichert und es gibt keine Note. Nach dem Auswerten siehst du zu jeder Aufgabe die Lösung und den Lösungsweg.',
             practiceTime: 'Zeit wie im Test: {0} Minuten.', practiceStart: 'Übung starten', generating: 'Aufgaben werden erzeugt …', practiceError: 'Die Übung kann nicht gestartet werden.',
             check: 'Auswerten', again: 'Neue Übung', timeUp: 'Die Zeit ist abgelaufen.', checkError: 'Die Auswertung hat nicht geklappt.',
-            sort_asc: 'kleinste Zahl', sort_desc: 'grösste Zahl', sort_up: 'nach oben', sort_down: 'nach unten', sort_card: 'Karte {0}', pairsRight: '{0} von {1} Nachbarpaaren richtig geordnet.', sortUntouched: 'Du hast die Karten noch nicht geordnet.', sortSolution: 'Richtige Reihenfolge:', cmp_pick: 'Zeichen wählen', exponent: 'Exponent', variant: 'Exponenten',
+            sort_top: 'Oben: {0}', sort_bottom: 'Unten: {0}', sort_asc: 'kleinste Zahl', sort_desc: 'grösste Zahl', sort_up: 'nach oben', sort_down: 'nach unten', sort_card: 'Karte {0}', pairsRight: '{0} von {1} Nachbarpaaren richtig geordnet.', sortUntouched: 'Du hast die Karten noch nicht geordnet.', sortSolution: 'Richtige Reihenfolge:', cmp_pick: 'Zeichen wählen', exponent: 'Exponent', variant: 'Exponenten',
             fieldsRight: '{0} von {1} Feldern richtig.', right: 'Richtig.', solution: 'Lösung', scoreSmall: '{0} / {1} Punkte',
             practiceResult: '<strong>{0} von {1} Punkten ({2} %).</strong> Schau dir die Lösungswege der falschen Aufgaben an und starte dann eine neue Übung.',
             tryBtn: 'Prüfen', checkAll: 'Übung auswerten', tryWrong: 'Noch nicht richtig.', tryAgain: 'Korrigiere und prüfe nochmals.',
@@ -109,7 +109,7 @@
             practiceTitle: 'S’entraîner&nbsp;: {0}', practiceIntro: 'Tu reçois des tâches comme au test, de nouvelles à chaque fois. Rien n’est enregistré et il n’y a pas de note. Après la correction, tu vois la solution et la démarche de chaque tâche.',
             practiceTime: 'Temps comme au test&nbsp;: {0} minutes.', practiceStart: 'Commencer l’entraînement', generating: 'Création des tâches …', practiceError: 'L’entraînement ne peut pas commencer.',
             check: 'Corriger', again: 'Nouvel entraînement', timeUp: 'Le temps est écoulé.', checkError: 'La correction n’a pas fonctionné.',
-            sort_asc: 'plus petit nombre', sort_desc: 'plus grand nombre', sort_up: 'vers le haut', sort_down: 'vers le bas', sort_card: 'Carte {0}', pairsRight: '{0} paires voisines sur {1} dans le bon ordre.', sortUntouched: 'Tu n’as pas encore ordonné les cartes.', sortSolution: 'Bon ordre&nbsp;:', cmp_pick: 'Choisir le signe', exponent: 'Exposant', variant: 'Exposants',
+            sort_top: 'En haut&nbsp;: {0}', sort_bottom: 'En bas&nbsp;: {0}', sort_asc: 'plus petit nombre', sort_desc: 'plus grand nombre', sort_up: 'vers le haut', sort_down: 'vers le bas', sort_card: 'Carte {0}', pairsRight: '{0} paires voisines sur {1} dans le bon ordre.', sortUntouched: 'Tu n’as pas encore ordonné les cartes.', sortSolution: 'Bon ordre&nbsp;:', cmp_pick: 'Choisir le signe', exponent: 'Exposant', variant: 'Exposants',
             fieldsRight: '{0} cases justes sur {1}.', right: 'Juste.', solution: 'Solution', scoreSmall: '{0} / {1} points',
             practiceResult: '<strong>{0} points sur {1} ({2}&nbsp;%).</strong> Regarde la démarche des tâches fausses, puis commence un nouvel entraînement.',
             tryBtn: 'Vérifier', checkAll: 'Corriger l’entraînement', tryWrong: 'Pas encore juste.', tryAgain: 'Corrige et vérifie encore.',
@@ -150,7 +150,7 @@
             practiceTitle: 'Esercitarsi: {0}', practiceIntro: 'Ricevi esercizi come nel test, nuovi a ogni avvio. Non viene salvato nulla e non c’è nessun voto. Dopo la correzione vedi la soluzione e il procedimento di ogni esercizio.',
             practiceTime: 'Tempo come nel test: {0} minuti.', practiceStart: 'Iniziare l’esercizio', generating: 'Creazione degli esercizi …', practiceError: 'L’esercizio non può essere avviato.',
             check: 'Correggere', again: 'Nuovo esercizio', timeUp: 'Il tempo è scaduto.', checkError: 'La correzione non è riuscita.',
-            sort_asc: 'numero più piccolo', sort_desc: 'numero più grande', sort_up: 'su', sort_down: 'giù', sort_card: 'Carta {0}', pairsRight: '{0} coppie vicine su {1} nell’ordine giusto.', sortUntouched: 'Non hai ancora ordinato le carte.', sortSolution: 'Ordine giusto:', cmp_pick: 'Scegli il segno', exponent: 'Esponente', variant: 'Esponenti',
+            sort_top: 'In alto: {0}', sort_bottom: 'In basso: {0}', sort_asc: 'numero più piccolo', sort_desc: 'numero più grande', sort_up: 'su', sort_down: 'giù', sort_card: 'Carta {0}', pairsRight: '{0} coppie vicine su {1} nell’ordine giusto.', sortUntouched: 'Non hai ancora ordinato le carte.', sortSolution: 'Ordine giusto:', cmp_pick: 'Scegli il segno', exponent: 'Esponente', variant: 'Esponenti',
             fieldsRight: '{0} caselle giuste su {1}.', right: 'Giusto.', solution: 'Soluzione', scoreSmall: '{0} / {1} punti',
             practiceResult: '<strong>{0} punti su {1} ({2} %).</strong> Guarda il procedimento degli esercizi sbagliati e poi inizia un nuovo esercizio.',
             tryBtn: 'Verifica', checkAll: 'Correggi l’esercizio', tryWrong: 'Non ancora giusto.', tryAgain: 'Correggi e verifica di nuovo.',
@@ -191,7 +191,7 @@
             practiceTitle: 'Practice: {0}', practiceIntro: 'You get tasks like in the test, new ones every time. Nothing is saved and there is no grade. After checking you see the solution and the steps for every task.',
             practiceTime: 'Time as in the test: {0} minutes.', practiceStart: 'Start practice', generating: 'Creating tasks …', practiceError: 'The practice cannot be started.',
             check: 'Check', again: 'New practice', timeUp: 'Time is up.', checkError: 'The check did not work.',
-            sort_asc: 'smallest number', sort_desc: 'largest number', sort_up: 'move up', sort_down: 'move down', sort_card: 'Card {0}', pairsRight: '{0} of {1} neighbouring pairs in the right order.', sortUntouched: 'You have not ordered the cards yet.', sortSolution: 'Right order:', cmp_pick: 'Choose the sign', exponent: 'Exponent', variant: 'Exponents',
+            sort_top: 'Top: {0}', sort_bottom: 'Bottom: {0}', sort_asc: 'smallest number', sort_desc: 'largest number', sort_up: 'move up', sort_down: 'move down', sort_card: 'Card {0}', pairsRight: '{0} of {1} neighbouring pairs in the right order.', sortUntouched: 'You have not ordered the cards yet.', sortSolution: 'Right order:', cmp_pick: 'Choose the sign', exponent: 'Exponent', variant: 'Exponents',
             fieldsRight: '{0} of {1} fields correct.', right: 'Correct.', solution: 'Solution', scoreSmall: '{0} / {1} points',
             practiceResult: '<strong>{0} of {1} points ({2} %).</strong> Look at the steps of the wrong tasks, then start a new practice.',
             tryBtn: 'Check', checkAll: 'Finish and show solutions', tryWrong: 'Not right yet.', tryAgain: 'Correct it and check again.',
@@ -585,7 +585,7 @@
         const first = 'desc' === a.dir ? 'sort_desc' : 'sort_asc';
         const last = 'desc' === a.dir ? 'sort_asc' : 'sort_desc';
 
-        return `<li class="st-task st-wide st-sort" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span><div class="st-sortbox"><div class="st-send">▲ ${tx(first)}</div><ol class="st-scards">${cards}</ol><div class="st-send">▼ ${tx(last)}</div></div><input type="hidden" data-k="${t.id}" data-json="1"></div></li>`;
+        return `<li class="st-task st-wide st-sort" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span><div class="st-sortbox"><div class="st-send">${tx('sort_top', tx(first))}</div><ol class="st-scards st-scards-${'desc' === a.dir ? 'desc' : 'asc'}">${cards}</ol><div class="st-send">${tx('sort_bottom', tx(last))}</div></div><input type="hidden" data-k="${t.id}" data-json="1"></div></li>`;
     }
 
     function mountPower(root) {
