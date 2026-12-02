@@ -30,7 +30,7 @@ final class LoginThrottle
     public const WAIT = 120;
 
     /**
-     * Failures older than this are forgotten.
+     * Failures are counted in a window of 15 minutes from the first one.
      */
     private const WINDOW = 900;
 
@@ -74,15 +74,20 @@ final class LoginThrottle
                 continue;
             }
 
+            // Fixed window from the first failure: later failures do not make it longer
+            if ($now - $state['since'] >= self::WINDOW) {
+                $state = ['n' => 0, 'until' => 0, 'since' => $now];
+            }
+
             ++$state['n'];
 
             if ($state['n'] >= $max) {
-                $state = ['n' => 0, 'until' => $now + self::WAIT];
+                $state = ['n' => 0, 'until' => $now + self::WAIT, 'since' => $now + self::WAIT];
             }
 
             $item = $this->cache->getItem($key);
             $item->set($state);
-            $item->expiresAfter(self::WINDOW);
+            $item->expiresAfter(max(1, max($state['until'], $state['since'] + self::WINDOW) - $now));
             $this->cache->save($item);
         }
     }
@@ -109,13 +114,13 @@ final class LoginThrottle
     }
 
     /**
-     * @return array{n: int, until: int}
+     * @return array{n: int, until: int, since: int}
      */
     private function state(string $key): array
     {
         $item = $this->cache->getItem($key);
         $value = $item->isHit() ? $item->get() : null;
 
-        return \is_array($value) ? ['n' => (int) ($value['n'] ?? 0), 'until' => (int) ($value['until'] ?? 0)] : ['n' => 0, 'until' => 0];
+        return \is_array($value) ? ['n' => (int) ($value['n'] ?? 0), 'until' => (int) ($value['until'] ?? 0), 'since' => (int) ($value['since'] ?? 0)] : ['n' => 0, 'until' => 0, 'since' => 0];
     }
 }

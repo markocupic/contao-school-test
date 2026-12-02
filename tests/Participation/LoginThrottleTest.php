@@ -90,6 +90,20 @@ class LoginThrottleTest extends TestCase
         $this->assertSame(0, $throttle->wait('10.0.0.1', 'lea.mueller'));
     }
 
+    public function testTheWindowDoesNotGrowWithEveryFailure(): void
+    {
+        $throttle = $this->throttle();
+
+        // 49 failures of a whole school network spread over 20 minutes: no waiting for anybody
+        for ($i = 0; $i < 49; ++$i) {
+            $throttle->registerFailure('10.0.0.1', 'kid'.$i);
+            $this->now += 25;
+        }
+
+        $throttle->registerFailure('10.0.0.1', 'kid49');
+        $this->assertSame(0, $throttle->wait('10.0.0.1', 'someone'));
+    }
+
     private function throttle(): LoginThrottle
     {
         $pool = new InMemoryCachePool();

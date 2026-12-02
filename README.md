@@ -146,7 +146,7 @@ Zugriff auf «Schultests» haben nur Backend-Benutzer, für deren Benutzergruppe
 - **Zeit**: Optional. Die Uhr läuft nur, solange der Test offen ist (nicht während einer Sperre). Ist die Zeit um, wird automatisch abgegeben.
 - **Abgeschlossene Tests** können nicht nochmals gestartet werden. Das Kind sieht nach der Abgabe seine Punktzahl (nicht die Note).
 - Ein Test kann in der Teilnahmen-Liste auf «Offen» zurückgesetzt werden: Aufgaben und Antworten werden gelöscht, der Test beginnt neu.
-- Nach 5 falschen Anmeldungen (Benutzername und Code oder Wiederaufnahme-Code) wartet die Schülerin oder der Schüler 2 Minuten, danach gibt es 5 neue Versuche. Gezählt wird pro IP-Adresse und Benutzername: Hinter einem Schulnetz mit einer gemeinsamen IP-Adresse sperrt ein Kind nicht die ganze Klasse. Zusätzlich wartet eine IP-Adresse 2 Minuten nach 50 falschen Anmeldungen (gegen das Durchprobieren vieler Benutzernamen). Eine erfolgreiche Anmeldung setzt den Zähler des Kindes zurück.
+- Nach 5 falschen Anmeldungen (Benutzername und Code oder Wiederaufnahme-Code) wartet die Schülerin oder der Schüler 2 Minuten, danach gibt es 5 neue Versuche. Gezählt wird pro IP-Adresse und Benutzername: Hinter einem Schulnetz mit einer gemeinsamen IP-Adresse sperrt ein Kind nicht die ganze Klasse. Zusätzlich wartet eine IP-Adresse 2 Minuten nach 50 falschen Anmeldungen (gegen das Durchprobieren vieler Benutzernamen). Eine erfolgreiche Anmeldung setzt den Zähler des Kindes zurück. Gezählt wird in einem festen Fenster von 15 Minuten ab dem ersten Fehlversuch; weitere Fehlversuche verlängern es nicht.
 
 ## Safe Exam Browser
 
