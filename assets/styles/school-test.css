@@ -239,12 +239,7 @@
 .school-test .st-cmp .st-opt { padding: 0 12px; min-width: 2.4em; line-height: 1.9; font-weight: 700; }
 .school-test .st-sortbox { max-width: 30rem; margin-top: 8px; }
 .school-test .st-send { font-size: .9rem; font-weight: 600; color: var(--st-accent); padding: 2px 6px; }
-.school-test .st-scards { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
-/* The sign between two cards, read from top to bottom: 18 < 53 < 62 */
-.school-test .st-scard:not(:last-child)::after { position: absolute; left: 50%; bottom: -18px; width: 18px; margin-left: -9px; text-align: center; font-weight: 800; font-size: 1rem; line-height: 18px; color: var(--st-accent); }
-.school-test .st-scards-asc .st-scard:not(:last-child)::after { content: '<'; }
-.school-test .st-scards-desc .st-scard:not(:last-child)::after { content: '>'; }
-.school-test .st-scard.st-dragging::after { display: none; }
+.school-test .st-scards { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .school-test .st-scard { position: relative; display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 4px; border: 2px solid var(--st-line); border-radius: 12px; background: #fff; font-size: 1.1rem; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
 .school-test .st-scard.st-dragging { z-index: 2; cursor: grabbing; border-color: var(--st-accent); box-shadow: 0 8px 22px rgba(29, 63, 143, .25); }
 .school-test .st-grip { padding: 4px 6px; color: var(--st-muted, #667085); font-size: 1.2rem; line-height: 1; touch-action: none; cursor: grab; }
@@ -252,7 +247,7 @@
 .school-test .st-mv { display: inline-flex; gap: 4px; }
 .school-test .st-mvbtn { font: inherit; font-size: .8rem; width: 2.2em; height: 2em; border: 2px solid var(--st-line); border-radius: 8px; background: #fff; color: var(--st-accent); cursor: pointer; }
 .school-test .st-mvbtn:disabled, .school-test .st-cmp .st-opt:disabled { cursor: default; opacity: .6; }
-.school-test .st-scard.st-pair-ok::before, .school-test .st-scard.st-pair-bad::before { position: absolute; left: calc(50% + 18px); top: -18px; font-size: .8rem; font-weight: 800; line-height: 1; padding: 2px 6px; border-radius: 99px; color: #fff; }
+.school-test .st-scard.st-pair-ok::before, .school-test .st-scard.st-pair-bad::before { position: absolute; left: 50%; top: -16px; transform: translateX(-50%); font-size: .8rem; font-weight: 800; line-height: 1; padding: 2px 6px; border-radius: 99px; color: #fff; }
 .school-test .st-scard.st-pair-ok::before { content: '✓'; background: var(--st-ok); }
 .school-test .st-scard.st-pair-bad::before { content: '✗'; background: var(--st-bad); }
 .school-test .st-ssol { display: inline-block; font-weight: 600; }

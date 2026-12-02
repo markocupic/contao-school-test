@@ -461,7 +461,8 @@ final class PowerGenerator
             $cards[] = $card;
         }
 
-        $asc = Util::chance(0.6);
+        // Always from the smallest (top) to the largest (bottom)
+        $asc = true;
         $order = array_keys($values);
         usort($order, static fn (int $a, int $b): int => $values[$a]->cmp($values[$b]) * ($asc ? 1 : -1));
 
