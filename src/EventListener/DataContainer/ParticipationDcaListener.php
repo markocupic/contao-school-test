@@ -20,6 +20,7 @@ use Contao\CoreBundle\DataContainer\DataContainerOperation;
 use Contao\StringUtil;
 use Doctrine\DBAL\Connection;
 use Markocupic\ContaoSchoolTest\Grading\GradeCalculator;
+use Markocupic\ContaoSchoolTest\Mail\EvaluationMailer;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationReset;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationStatus;
 
@@ -30,6 +31,11 @@ class ParticipationDcaListener
         private readonly ParticipationReset $reset,
     ) {
     }
+
+    /**
+     * @var array<int, array<int, string>> test ID => [student ID => e-mail], one query per list
+     */
+    private array $emails = [];
 
     #[AsCallback(table: 'tl_st_participation', target: 'list.sorting.child_record')]
     public function childRecord(array $row): string
@@ -45,10 +51,11 @@ class ParticipationDcaListener
             ? \sprintf(' · %d/%d Punkte · Note %s', $row['points'], $row['maxPoints'], GradeCalculator::format($row['grade']))
             : '';
         $lang = !empty($row['lang']) && 'de' !== $row['lang'] ? ' · '.strtoupper((string) $row['lang']) : '';
+        $mail = (int) ($row['mailSentAt'] ?? 0) > 0 ? ' · Auswertung gesendet am '.date('d.m.Y H:i', (int) $row['mailSentAt']) : '';
         $locks = (int) $row['lockCount'] > 0 ? \sprintf(' · <span style="color:#c33">%d× gesperrt</span>', $row['lockCount']) : '';
 
         return \sprintf(
-            '<div><strong>%s</strong> · Code <code>%s</code> · <span style="color:%s">%s</span>%s%s%s</div>',
+            '<div><strong>%s</strong> · Code <code>%s</code> · <span style="color:%s">%s</span>%s%s%s%s</div>',
             StringUtil::specialchars($row['studentName']),
             StringUtil::specialchars($row['code']),
             $colors[$row['status']] ?? '#777',
@@ -56,6 +63,7 @@ class ParticipationDcaListener
             $result,
             $lang,
             $locks,
+            $mail,
         );
     }
 
@@ -66,6 +74,19 @@ class ParticipationDcaListener
     public function resetButton(DataContainerOperation $operation): void
     {
         if (ParticipationStatus::OPEN === ($operation->getRecord()['status'] ?? ParticipationStatus::OPEN)) {
+            $operation->disable();
+        }
+    }
+
+    /**
+     * «Auswertung senden» only for a finished test of a student with an e-mail address.
+     */
+    #[AsCallback(table: 'tl_st_participation', target: 'list.operations.mail.button')]
+    public function mailButton(DataContainerOperation $operation): void
+    {
+        $row = $operation->getRecord() ?? [];
+
+        if (!EvaluationMailer::canSend($row, $this->studentEmail((int) ($row['pid'] ?? 0), (int) ($row['student'] ?? 0)))) {
             $operation->disable();
         }
     }
@@ -84,5 +105,15 @@ class ParticipationDcaListener
         } elseif (ParticipationStatus::LOCKED === $status) {
             $this->connection->update('tl_st_participation', ['token' => ''], ['id' => $dc->id]);
         }
+    }
+
+    private function studentEmail(int $testId, int $studentId): string
+    {
+        $this->emails[$testId] ??= $this->connection->fetchAllKeyValue(
+            'SELECT s.id, s.email FROM tl_st_student s INNER JOIN tl_st_participation p ON p.student = s.id WHERE p.pid = ?',
+            [$testId],
+        );
+
+        return (string) ($this->emails[$testId][$studentId] ?? '');
     }
 }

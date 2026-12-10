@@ -68,10 +68,17 @@ $GLOBALS['TL_DCA']['tl_st_participation'] = [
                 'icon' => 'bundles/markocupiccontaoschooltest/icons/reset.svg',
                 'attributes' => 'onclick="if(!confirm(\''.($GLOBALS['TL_LANG']['tl_st_participation']['resetConfirm'] ?? 'Zurücksetzen?').'\'))return false"',
             ],
+            // Evaluation as a PDF by e-mail to the student (ParticipationController::mail());
+            // greyed out without an e-mail address or before the test is handed in
+            'mail' => [
+                'href' => 'key=mail',
+                'icon' => 'bundles/markocupiccontaoschooltest/icons/mail.svg',
+                'attributes' => 'onclick="if(!confirm(\''.($GLOBALS['TL_LANG']['tl_st_participation']['mailConfirm'] ?? 'Auswertung senden?').'\'))return false"',
+            ],
         ],
     ],
     'palettes' => [
-        'default' => '{student_legend},studentName,code;{status_legend},status;{result_legend},points,maxPoints,grade,lang,lockCount,usedSeconds,startedAt,finishedAt',
+        'default' => '{student_legend},studentName,code;{status_legend},status;{result_legend},points,maxPoints,grade,lang,lockCount,usedSeconds,startedAt,finishedAt,mailSentAt',
     ],
     'fields' => [
         'id' => [
@@ -161,6 +168,12 @@ $GLOBALS['TL_DCA']['tl_st_participation'] = [
             'sql' => 'int(10) unsigned NOT NULL default 0',
         ],
         'finishedAt' => [
+            'inputType' => 'text',
+            'eval' => ['readonly' => true, 'rgxp' => 'datim', 'tl_class' => 'w50'],
+            'sql' => 'int(10) unsigned NOT NULL default 0',
+        ],
+        // Evaluation sent by e-mail (0 = not yet), see Mail\EvaluationMailer
+        'mailSentAt' => [
             'inputType' => 'text',
             'eval' => ['readonly' => true, 'rgxp' => 'datim', 'tl_class' => 'w50'],
             'sql' => 'int(10) unsigned NOT NULL default 0',

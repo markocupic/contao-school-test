@@ -33,6 +33,11 @@ class MarkocupicContaoSchoolTestExtension extends Extension
         // Minutes until a published test is unpublished automatically, see Cron\UnpublishTestsCron
         $container->setParameter(Configuration::ROOT_KEY.'.unpublish_after', $config['unpublish_after']);
 
+        // Language, subject and text of the evaluation mail, see Mail\EvaluationMailer
+        foreach (['language', 'subject', 'text'] as $key) {
+            $container->setParameter(Configuration::ROOT_KEY.'.evaluation_mail.'.$key, $config['evaluation_mail'][$key]);
+        }
+
         (new YamlFileLoader($container, new FileLocator(__DIR__.'/../../config')))->load('services.yaml');
     }
 }

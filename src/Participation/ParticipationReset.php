@@ -15,7 +15,7 @@ use Doctrine\DBAL\Connection;
 
 /**
  * Sets a participation back to «open»: the student starts again from the beginning with the same
- * username and code. Answers, points, grade, time and lock counter are gone; the tasks too, so
+ * username and code. Answers, points, grade, time, lock counter and the «evaluation sent» mark are gone; the tasks too, so
  * without «Gleiche Aufgaben für alle» there are new ones. The log keeps a «reset» entry.
  */
 class ParticipationReset
@@ -50,6 +50,7 @@ class ParticipationReset
             'finishedAt' => 0,
             'runningSince' => 0,
             'usedSeconds' => 0,
+            'mailSentAt' => 0,
             'tstamp' => time(),
             'log' => json_encode(\array_slice($entries, -200), JSON_THROW_ON_ERROR),
         ], ['id' => $id]);
