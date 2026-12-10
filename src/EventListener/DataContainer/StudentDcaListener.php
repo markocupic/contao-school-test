@@ -34,7 +34,9 @@ class StudentDcaListener
     {
         $username = '' !== (string) ($row['username'] ?? '') ? ' <span class="label-info">['.StringUtil::specialchars($row['username']).']</span>' : '';
 
-        return '<div>'.StringUtil::specialchars(trim($row['lastname'].' '.$row['firstname'])).$username.'</div>';
+        $email = '' !== (string) ($row['email'] ?? '') ? ' <span style="color:#777">· '.StringUtil::specialchars($row['email']).'</span>' : '';
+
+        return '<div>'.StringUtil::specialchars(trim($row['lastname'].' '.$row['firstname'])).$username.$email.'</div>';
     }
 
     /**

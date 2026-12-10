@@ -33,6 +33,7 @@ $GLOBALS['TL_DCA']['tl_st_participation'] = [
                 'id' => 'primary',
                 'pid' => 'index',
                 'code' => 'unique',
+                'evaluationToken' => 'index',
             ],
         ],
     ],
@@ -68,10 +69,17 @@ $GLOBALS['TL_DCA']['tl_st_participation'] = [
                 'icon' => 'bundles/markocupiccontaoschooltest/icons/reset.svg',
                 'attributes' => 'onclick="if(!confirm(\''.($GLOBALS['TL_LANG']['tl_st_participation']['resetConfirm'] ?? 'Zurücksetzen?').'\'))return false"',
             ],
+            // Personal link to the evaluation by e-mail to the student (ParticipationController::mail());
+            // greyed out without an e-mail address or before the test is handed in
+            'mail' => [
+                'href' => 'key=mail',
+                'icon' => 'bundles/markocupiccontaoschooltest/icons/mail.svg',
+                'attributes' => 'onclick="if(!confirm(\''.($GLOBALS['TL_LANG']['tl_st_participation']['mailConfirm'] ?? 'Auswertung senden?').'\'))return false"',
+            ],
         ],
     ],
     'palettes' => [
-        'default' => '{student_legend},studentName,code;{status_legend},status;{result_legend},points,maxPoints,grade,lang,lockCount,usedSeconds,startedAt,finishedAt',
+        'default' => '{student_legend},studentName,code;{status_legend},status;{result_legend},points,maxPoints,grade,lang,lockCount,usedSeconds,startedAt,finishedAt,mailSentAt',
     ],
     'fields' => [
         'id' => [
@@ -164,6 +172,17 @@ $GLOBALS['TL_DCA']['tl_st_participation'] = [
             'inputType' => 'text',
             'eval' => ['readonly' => true, 'rgxp' => 'datim', 'tl_class' => 'w50'],
             'sql' => 'int(10) unsigned NOT NULL default 0',
+        ],
+        // Evaluation sent by e-mail (0 = not yet), see Mail\EvaluationMailer
+        'mailSentAt' => [
+            'inputType' => 'text',
+            'eval' => ['readonly' => true, 'rgxp' => 'datim', 'tl_class' => 'w50'],
+            'sql' => 'int(10) unsigned NOT NULL default 0',
+        ],
+        // SHA-256 of the token in the link of the evaluation mail (Mail\EvaluationLink); the token
+        // itself is only in the mail. Empty: no valid link.
+        'evaluationToken' => [
+            'sql' => "varchar(64) NOT NULL default ''",
         ],
         'log' => [
             'sql' => 'text NULL',

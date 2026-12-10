@@ -60,7 +60,7 @@ $GLOBALS['TL_DCA']['tl_st_student'] = [
         ],
     ],
     'palettes' => [
-        'default' => '{name_legend},firstname,lastname;{login_legend},username',
+        'default' => '{name_legend},firstname,lastname,email;{login_legend},username',
     ],
     'fields' => [
         'id' => [
@@ -87,6 +87,14 @@ $GLOBALS['TL_DCA']['tl_st_student'] = [
             'search' => true,
             'eval' => ['mandatory' => true, 'maxlength' => 64, 'tl_class' => 'w50'],
             'sql' => "varchar(64) NOT NULL default ''",
+        ],
+        // Optional: a personal link to the evaluation can be sent to this address (Mail\EvaluationMailer)
+        'email' => [
+            'inputType' => 'text',
+            'exclude' => true,
+            'search' => true,
+            'eval' => ['rgxp' => 'email', 'maxlength' => 255, 'decodeEntities' => true, 'tl_class' => 'w50'],
+            'sql' => "varchar(255) NOT NULL default ''",
         ],
         // Test login together with the code; generated from the name if empty (StudentDcaListener)
         'username' => [

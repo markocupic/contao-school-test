@@ -1,0 +1,37 @@
+{# The student's own evaluation sheet behind the link of the evaluation mail (EvaluationLinkController).
+   s = null: the link is unknown, expired or the test was reset. #}
+{% extends '@MarkocupicContaoSchoolTest/backend/_print_base.html.twig' %}
+
+{% block title %}{{ label.title }}{% if s %}: {{ test.title }}{% endif %}{% endblock %}
+
+{% block style %}
+    .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; border-bottom: 2px solid #111; padding-bottom: 8px; margin-bottom: 6px; }
+    .grade { text-align: right; }
+    .grade .g { font-size: 34px; font-weight: 700; line-height: 1; }
+    .grade .p { font-size: 15px; }
+    .tasks { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .tasks td { padding: 4px 6px; border-bottom: 1px dotted #bbb; vertical-align: middle; }
+    .tasks .nr { width: 26px; font-weight: 700; }
+    .tasks .ans { width: 22%; }
+    .tasks .sol { width: 18%; }
+    .tasks .pt { width: 52px; text-align: right; white-space: nowrap; }
+    .tasks tr.wrong .ans { color: #c33; text-decoration: line-through; }
+    .tasks tr.right .ans { color: #2b8a3e; }
+    .notdone { padding: 12px 14px; background: #fff3d6; border-left: 4px solid #c88a00; margin-top: 12px; }
+    .gone { min-height: 0; }
+    /* Phones: the sheet as wide as the screen, wide drawings and tables scroll */
+    @media screen and (max-width: 820px) {
+        .page { width: auto; min-height: 0; margin: 0; padding: 16px 12px; box-shadow: none; overflow-x: auto; }
+        .tasks .ans, .tasks .sol { width: auto; }
+    }
+{% endblock %}
+
+{% block toolbar %}{{ label.title }}{% if s %} · {{ test.title }}{% endif %}{% endblock %}
+
+{% block body %}
+    {% if s %}
+        {{ include('@MarkocupicContaoSchoolTest/backend/_evaluation_sheet.html.twig') }}
+    {% else %}
+        <div class="page gone"><div class="notdone">{{ label.gone }}</div></div>
+    {% endif %}
+{% endblock %}
