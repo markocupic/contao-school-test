@@ -16,7 +16,6 @@ services:
             - ../src/Task/Util.php
             - ../src/Mail/EvaluationTexts.php
             - ../src/Mail/EvaluationMailException.php
-            - ../src/Pdf/SvgEmbedder.php
             - ../src/MarkocupicContaoSchoolTest.php
 
     Markocupic\ContaoSchoolTest\TestType\TestTypeRegistry:
@@ -31,9 +30,18 @@ services:
     Markocupic\ContaoSchoolTest\Controller\Backend\ParticipationController:
         public: true
 
-    # «Auswertung senden»: language, subject and text from the bundle configuration
+    # «Auswertung senden»: language, subject, text and lifetime of the link from the bundle configuration
+    # (mail, token and the student's page behind the link)
     Markocupic\ContaoSchoolTest\Mail\EvaluationMailer:
         arguments:
             $language: '%markocupic_contao_school_test.evaluation_mail.language%'
             $subject: '%markocupic_contao_school_test.evaluation_mail.subject%'
             $text: '%markocupic_contao_school_test.evaluation_mail.text%'
+
+    Markocupic\ContaoSchoolTest\Mail\EvaluationLink:
+        arguments:
+            $lifetime: '%markocupic_contao_school_test.evaluation_mail.link_lifetime%'
+
+    Markocupic\ContaoSchoolTest\Controller\Api\EvaluationLinkController:
+        arguments:
+            $language: '%markocupic_contao_school_test.evaluation_mail.language%'

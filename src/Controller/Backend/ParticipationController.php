@@ -32,7 +32,7 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 /**
  * Operations in the participation list (see contao/config/config.php):
  * «Zurücksetzen» (key=reset): the student can start the test again from the beginning.
- * «Auswertung senden» (key=mail): the evaluation as a PDF by e-mail to the student.
+ * «Auswertung senden» (key=mail): a personal link to the evaluation by e-mail to the student.
  */
 class ParticipationController
 {

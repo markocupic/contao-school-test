@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="{{ lang|default('de') }}">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <title>{% block title %}{% endblock %}</title>
     <style>
@@ -58,7 +59,7 @@
 </head>
 <body>
     <div class="toolbar">
-        <button type="button" onclick="window.print()">Drucken</button>
+        <button type="button" onclick="window.print()">{{ label.print|default('Drucken') }}</button>
         <span>{% block toolbar %}{% endblock %}</span>
     </div>
     {% block body %}{% endblock %}

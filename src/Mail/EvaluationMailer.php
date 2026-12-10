@@ -21,22 +21,24 @@ use Contao\StringUtil;
 use Doctrine\DBAL\Connection;
 use Markocupic\ContaoSchoolTest\Grading\GradeCalculator;
 use Markocupic\ContaoSchoolTest\Participation\ParticipationStatus;
-use Markocupic\ContaoSchoolTest\Pdf\EvaluationPdf;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 /**
- * Sends the evaluation of one finished test as a PDF to the student's e-mail address.
+ * Sends a personal link to the evaluation of one finished test to the student's e-mail address
+ * (EvaluationLink, page: Controller\Api\EvaluationLinkController). The mail has no attachment.
  * Sender: the admin address of the installation, reply address: the teacher.
- * Language, subject and text come from the bundle configuration (evaluation_mail).
+ * Language, subject, text and lifetime of the link come from the bundle configuration (evaluation_mail).
  */
 class EvaluationMailer
 {
     public function __construct(
         private readonly Connection $connection,
         private readonly MailerInterface $mailer,
-        private readonly EvaluationPdf $pdf,
+        private readonly EvaluationLink $link,
+        private readonly UrlGeneratorInterface $router,
         private readonly SimpleTokenParser $tokenParser,
         private readonly ContaoFramework $framework,
         private readonly string $language,
@@ -88,47 +90,42 @@ class EvaluationMailer
             throw new EvaluationMailException('Der Test wurde nicht gefunden.');
         }
 
-        $tokens = $this->tokens($test, $participation, $student, $teacher);
+        $from = $this->sender();
+        $now = time();
+        $until = $this->link->validUntil($now);
+
+        // From here on an earlier link no longer works
+        $token = $this->link->issue($participationId, $now);
+
+        $tokens = $this->tokens($test, $participation, $student, $teacher) + [
+            'link' => $this->router->generate('markocupic_school_test_evaluation_link', ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL),
+            'valid_until' => null === $until ? '' : date('d.m.Y', $until),
+        ];
 
         $email = (new Email())
-            ->from($this->sender())
+            ->from($from)
             ->to($to)
             ->subject($this->tokenParser->parse(EvaluationTexts::subject($this->language, $this->subject), $tokens))
-            ->text($this->tokenParser->parse(EvaluationTexts::text($this->language, $this->text), $tokens))
-            ->attach($this->pdf->render($test, $participation, $this->language), self::fileName($tokens), 'application/pdf')
+            ->text($this->tokenParser->parse(EvaluationTexts::text($this->language, $this->text, null !== $until), $tokens))
         ;
 
         if ('' !== $replyTo && false !== filter_var($replyTo, FILTER_VALIDATE_EMAIL)) {
             $email->replyTo('' !== $teacher ? new Address($replyTo, $teacher) : new Address($replyTo));
         }
 
-        $this->mailer->send($email);
+        try {
+            $this->mailer->send($email);
+        } catch (\Throwable $e) {
+            // Nothing was sent: the link and the «gesendet am» of the mail before stay as they were
+            $this->connection->update('tl_st_participation', [
+                'evaluationToken' => (string) ($participation['evaluationToken'] ?? ''),
+                'mailSentAt' => (int) ($participation['mailSentAt'] ?? 0),
+            ], ['id' => $participationId]);
 
-        $this->connection->update('tl_st_participation', ['mailSentAt' => time()], ['id' => $participationId]);
+            throw $e;
+        }
 
         return $to;
-    }
-
-    /**
-     * «Auswertung_Kopfrechnen_Muster_Anna.pdf».
-     *
-     * @param array<string, string> $tokens
-     */
-    public static function fileName(array $tokens): string
-    {
-        $part = static function (string $text): string {
-            $text = strtr($text, [
-                'ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'Ae', 'Ö' => 'Oe', 'Ü' => 'Ue', 'ß' => 'ss',
-                'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e', 'à' => 'a', 'â' => 'a', 'ç' => 'c', 'î' => 'i', 'ï' => 'i', 'ô' => 'o', 'ù' => 'u', 'û' => 'u',
-                'É' => 'E', 'È' => 'E', 'À' => 'A', 'Ç' => 'C',
-            ]);
-
-            return trim((string) preg_replace('/[^A-Za-z0-9]+/', '-', $text), '-');
-        };
-
-        $parts = array_filter([$part($tokens['test'] ?? ''), $part($tokens['lastname'] ?? ''), $part($tokens['firstname'] ?? '')], static fn (string $p): bool => '' !== $p);
-
-        return implode('_', ['Auswertung', ...$parts]).'.pdf';
     }
 
     /**

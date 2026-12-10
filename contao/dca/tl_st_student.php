@@ -88,7 +88,7 @@ $GLOBALS['TL_DCA']['tl_st_student'] = [
             'eval' => ['mandatory' => true, 'maxlength' => 64, 'tl_class' => 'w50'],
             'sql' => "varchar(64) NOT NULL default ''",
         ],
-        // Optional: the evaluation can be sent to this address as a PDF (Mail\EvaluationMailer)
+        // Optional: a personal link to the evaluation can be sent to this address (Mail\EvaluationMailer)
         'email' => [
             'inputType' => 'text',
             'exclude' => true,

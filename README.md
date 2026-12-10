@@ -132,7 +132,7 @@ Leicht entspricht Niveau C (Exponenten bis 6, vor der Zehnerpotenz höchstens ei
 7. **Arbeitsblatt drucken** (Symbol in der Testliste): der Test auf Papier zum Hineinschreiben, A4. Kopf mit Name, Datum, Punkte und Note; pro Abschnitt die Aufgaben mit Kästchen für die Ergebnisse, Brüche mit Zähler und Nenner, Prozent-Tabellen mit leeren Feldern, Winkel- und Flächenskizzen, Malkreuz, Ankreuzfelder Summen-/Produktterm. Spiegeln und Drehen auf Häuschenpapier (1 Häuschen = 5 mm), Konstruktionen ohne Häuschen im Originalmassstab, Dreieckskonstruktionen in einem leeren Feld 16 × 11 cm (zum Messen in echter Grösse beim Drucken «Tatsächliche Grösse» bzw. 100 % wählen). Die Anweisungen sind fürs Papier umgeschrieben (Geodreieck und Zirkel statt GeoGebra, keine Hinweise auf Tasten). «Lösungsblatt mitdrucken» in der Leiste hängt ein Lösungsblatt an. Mit «Gleiche Aufgaben für alle» sind es dieselben Aufgaben wie online (hat noch niemand gestartet, werden sie jetzt erzeugt und gespeichert), sonst bei jedem Öffnen neue Zufallsaufgaben. Als PDF: im Druckdialog «Als PDF speichern» (`Task\WorksheetRenderer`, `PrintController::worksheet()`).
 8. **Test zurücksetzen** (Teilnahmen eines Tests › Symbol «Zurücksetzen» bei der Schülerin bzw. dem Schüler, nach Rückfrage): die Teilnahme wird wieder «Offen», Antworten, Punkte, Note, Zeit und Sperrzähler sind gelöscht. Das Kind beginnt mit gleichem Benutzernamen und Code noch einmal von vorne; mit «Gleiche Aufgaben für alle» mit denselben Aufgaben wie die Klasse, sonst mit neuen. Bei offenen Teilnahmen ist das Symbol ausgegraut. Ein noch offenes Browserfenster des Kindes wird dabei gesperrt (`Participation\ParticipationReset`, `ParticipationController::reset()`).
 9. **Auswertung** (Symbol in der Testliste): Klassenübersicht und pro Schülerin und Schüler ein Blatt mit allen Aufgaben, Antworten, Lösungen, Punkten und Note.
-10. **Auswertung per E-Mail senden** (Teilnahmen eines Tests › Brief-Symbol bei der Schülerin bzw. dem Schüler, nach Rückfrage): Das Auswertungsblatt dieses Kindes geht als PDF-Anhang an seine E-Mail-Adresse (nur sein eigenes Blatt, ohne Klassenübersicht). Die Adresse erfasst du bei der Schülerin bzw. beim Schüler im neuen Feld «E-Mail-Adresse» (optional; nach dem Update `contao:migrate`). Das Symbol ist ausgegraut, solange der Test nicht abgegeben oder keine Adresse hinterlegt ist. Absender ist die E-Mail-Adresse des Systemadministrators aus den Contao-Einstellungen, die Antwortadresse die der eingeloggten Lehrperson. Die Teilnehmerliste zeigt danach «Auswertung gesendet am …» (Feld `mailSentAt`); man kann erneut senden, «Zurücksetzen» löscht den Vermerk. Sprache, Betreff und Text stellst du in `config/config.yaml` ein, siehe [Konfiguration](#konfiguration). Das PDF erzeugt Dompdf auf dem eigenen Server, es gehen keine Daten an einen fremden Dienst (`Mail\EvaluationMailer`, `Pdf\EvaluationPdf`, `ParticipationController::mail()`, Vorlage `templates/backend/evaluation_pdf.html.twig`).
+10. **Auswertung per E-Mail senden** (Teilnahmen eines Tests › Brief-Symbol bei der Schülerin bzw. dem Schüler, nach Rückfrage): Das Kind erhält eine E-Mail mit einem **persönlichen Link** zu seinem Auswertungsblatt (nur sein eigenes Blatt, ohne Klassenübersicht; ansehen und drucken, ohne Login). Die Adresse erfasst du bei der Schülerin bzw. beim Schüler im Feld «E-Mail-Adresse» (optional; nach dem Update `contao:migrate`). Das Symbol ist ausgegraut, solange der Test nicht abgegeben oder keine Adresse hinterlegt ist. Absender ist die E-Mail-Adresse des Systemadministrators aus den Contao-Einstellungen, die Antwortadresse die der eingeloggten Lehrperson. Die Teilnehmerliste zeigt danach «Auswertung gesendet am …» (Feld `mailSentAt`). **Der Link ist durch ein Token gesichert**: 64 zufällige Hex-Zeichen (256 Bit), die nur in der Mail stehen; in der Datenbank liegt nur ihr SHA-256 (`evaluationToken`). Der Link gilt 30 Tage (einstellbar), ein erneutes Senden erzeugt einen neuen Link und macht den alten ungültig, «Zurücksetzen» ebenfalls. Unbekannte, abgelaufene und ungültig gewordene Links zeigen alle dieselbe Seite «Dieser Link ist nicht mehr gültig» (404). Die Seite wird nicht gecacht, nicht indexiert und gibt den Link nicht per Referer weiter. Sprache, Betreff, Text und Gültigkeit stellst du in `config/config.yaml` ein, siehe [Konfiguration](#konfiguration) (`Mail\EvaluationMailer`, `Mail\EvaluationLink`, `Controller\Api\EvaluationLinkController`, Route `/_school_test/evaluation/{token}`, Vorlagen `templates/backend/evaluation_student.html.twig` und `_evaluation_sheet.html.twig`).
 
 ## Rechte im Backend
 
@@ -191,16 +191,22 @@ markocupic_contao_school_test:
     # Standard: 120. Mit 0 bleibt ein Test freigegeben, bis man die Freigabe von Hand aufhebt.
     unpublish_after: 120
 
-    # Auswertung per E-Mail an die Schülerinnen und Schüler (PDF im Anhang)
+    # Auswertung per E-Mail an die Schülerinnen und Schüler (persönlicher Link)
     evaluation_mail:
-        # Sprache von Mail und PDF: de (Standard), fr, it oder en
+        # Sprache der Mail und der Auswertungsseite: de (Standard), fr, it oder en
         language: de
+        # Tage, die der Link in der Mail gültig ist. Standard: 30. Mit 0 läuft er nicht ab.
+        link_lifetime: 30
         # Betreff und Text (reiner Text). Weglassen: eingebauter Text in der gewählten Sprache.
         subject: 'Deine Auswertung: ##test##'
         text: |
             Hallo ##firstname##
 
-            Im Anhang findest du die Auswertung zum Test «##test##» als PDF.
+            Die Auswertung zum Test «##test##» ist bereit. Über diesen persönlichen Link kannst du sie ansehen und ausdrucken:
+
+            ##link##
+
+            Der Link ist bis am ##valid_until## gültig. Gib ihn nicht weiter: Wer den Link kennt, kann deine Auswertung sehen.
 
             Schau dir in Ruhe an, welche Aufgaben du richtig gelöst hast und wo noch Fehler passiert sind. Bei den falschen Antworten steht jeweils die richtige Lösung.
 
@@ -210,9 +216,7 @@ markocupic_contao_school_test:
             ##teacher##
 ```
 
-Platzhalter in Betreff und Text: `##firstname##`, `##lastname##`, `##test##` (Titel des Tests), `##subject##` (Fach), `##class##`, `##points##`, `##max_points##`, `##grade##`, `##teacher##` (Name der eingeloggten Lehrperson). Das Beispiel oben ist der eingebaute deutsche Text (`Mail\EvaluationTexts`, auch auf Französisch, Italienisch und Englisch). Die Sprache gilt für die Mail sowie im PDF für Beschriftungen, Abschnittstitel, Aufgabentexte und Einheiten; Hinweise unter Zeichnungen bleiben deutsch.
-
-Ein geänderter Wert gilt sofort auch für bereits freigegebene Tests, gerechnet ab ihrem Freigabezeitpunkt.
+Platzhalter in Betreff und Text: `##link##` (persönlicher Link), `##valid_until##` (letzter gültiger Tag, leer bei `link_lifetime: 0`), `##firstname##`, `##lastname##`, `##test##` (Titel des Tests), `##subject##` (Fach), `##class##`, `##points##`, `##max_points##`, `##grade##`, `##teacher##` (Name der eingeloggten Lehrperson). Fehlt `##link##` in einem eigenen Text, wird der Link am Ende angehängt. Das Beispiel oben ist der eingebaute deutsche Text (`Mail\EvaluationTexts`, auch auf Französisch, Italienisch und Englisch). Die Sprache gilt für die Mail sowie auf der Auswertungsseite für Beschriftungen, Abschnittstitel, Aufgabentexte und Einheiten; Hinweise unter Zeichnungen bleiben deutsch. Eine geänderte `link_lifetime` gilt auch für bereits versandte Links (gerechnet ab dem Versand).
 
 ## Tests
 

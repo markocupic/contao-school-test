@@ -1,0 +1,39 @@
+{# One evaluation sheet (variable s, see PrintController::sheet()). Used by the backend print page
+   and by the student's page behind the link of the evaluation mail (labels in the student's language). #}
+{% set label = {class: 'Klasse', handedIn: 'abgegeben am', points: '%d von %d Punkten', p: 'P.'}|merge(label|default({})) %}
+<div class="page">
+    <div class="head">
+        <div>
+            <h1>{{ test.title }}</h1>
+            <div class="sub" style="margin:0">{{ s.row.studentName }} · {{ test.subject }} · {{ label.class }} {{ class }}{% if s.row.finishedAt %} · {{ label.handedIn }} {{ s.row.finishedAt|date('d.m.Y H:i') }}{% endif %}{% if lang|default('de') == 'de' and s.row.lang is defined and s.row.lang and s.row.lang != 'de' %} · gelöst auf {{ {fr: 'Französisch', it: 'Italienisch', en: 'Englisch'}[s.row.lang] ?? s.row.lang }}{% endif %}</div>
+        </div>
+        {% if s.finished %}
+            <div class="grade"><div class="g">{{ s.grade }}</div><div class="p">{{ label.points|format(s.row.points, s.row.maxPoints) }}</div></div>
+        {% endif %}
+    </div>
+
+    {% if not s.finished %}
+        <div class="notdone">Dieser Test ist noch nicht abgegeben (Status: {{ s.statusLabel }}).</div>
+    {% endif %}
+
+    {% for sec in s.sections %}
+        <h2><span class="letter">{{ sec.letter }}</span>{{ sec.title }}<span class="pts">{{ sec.points }} / {{ sec.max }} {{ label.p }}</span></h2>
+        <table class="tasks">
+            {% for t in sec.tasks %}
+                {% if t.figure %}
+                    <tr class="{{ t.points == t.max ? 'right' : 'wrong' }}"><td class="nr">{{ loop.index }}</td><td colspan="3"><div>{{ t.q|raw }}</div>{{ t.figure|raw }}{% if t.legend %}<div class="legend">{{ t.legend }}</div>{% endif %}</td><td class="pt">{{ t.points }} / {{ t.max }}</td></tr>
+                {% elseif t.isTable %}
+                    <tr><td class="nr">{{ loop.index }}</td><td colspan="3">{{ t.table|raw }}</td><td class="pt">{{ t.points }} / {{ t.max }}</td></tr>
+                {% else %}
+                    <tr class="{{ t.points == t.max ? 'right' : 'wrong' }}">
+                        <td class="nr">{{ loop.index }}</td>
+                        <td>{{ t.q|raw }}</td>
+                        <td class="ans">{{ t.given|raw }}</td>
+                        <td class="sol">{{ t.points == t.max ? '' : t.solution|raw }}</td>
+                        <td class="pt">{{ t.points }} / {{ t.max }}</td>
+                    </tr>
+                {% endif %}
+            {% endfor %}
+        </table>
+    {% endfor %}
+</div>

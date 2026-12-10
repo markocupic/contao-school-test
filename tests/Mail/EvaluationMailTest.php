@@ -32,32 +32,46 @@ class EvaluationMailTest extends TestCase
         $this->assertFalse(EvaluationMailer::canSend([], 'anna@example.org'));
     }
 
-    public function testFileName(): void
-    {
-        $this->assertSame('Auswertung_Kopfrechnen-1_Mueller-Meier_Lea.pdf', EvaluationMailer::fileName(['test' => 'Kopfrechnen 1', 'lastname' => 'Müller-Meier', 'firstname' => 'Léa']));
-        $this->assertSame('Auswertung_Brueche-Prozente_Muster.pdf', EvaluationMailer::fileName(['test' => 'Brüche / Prozente', 'lastname' => 'Muster', 'firstname' => '']));
-        $this->assertSame('Auswertung.pdf', EvaluationMailer::fileName([]));
-    }
-
     public function testBuiltInTextsInEveryLanguage(): void
     {
         foreach (TaskTranslator::LANGUAGES as $lang) {
+            $text = EvaluationTexts::text($lang);
+
             $this->assertStringContainsString('##test##', EvaluationTexts::subject($lang), $lang);
-            $this->assertStringContainsString('##firstname##', EvaluationTexts::text($lang), $lang);
-            $this->assertStringContainsString('##teacher##', EvaluationTexts::text($lang), $lang);
-            $this->assertStringNotContainsString("\n ", EvaluationTexts::text($lang), 'no indentation in the mail');
-            $this->assertSame(['evaluation', 'class', 'handedIn', 'grade', 'points', 'p'], array_keys(EvaluationTexts::labels($lang)), $lang);
+            $this->assertStringContainsString('##firstname##', $text, $lang);
+            $this->assertStringContainsString("\n\n##link##\n\n", $text, 'the link on a line of its own');
+            $this->assertStringContainsString('##valid_until##', $text, $lang);
+            $this->assertStringContainsString('##teacher##', $text, $lang);
+            $this->assertStringNotContainsString("\n ", $text, 'no indentation in the mail');
+            $this->assertStringNotContainsString('{validity}', $text, $lang);
+            $this->assertSame(['title', 'print', 'class', 'handedIn', 'points', 'p', 'gone'], array_keys(EvaluationTexts::labels($lang)), $lang);
         }
 
         $this->assertStringStartsWith('Hallo ##firstname##', EvaluationTexts::text('de'));
         $this->assertSame(EvaluationTexts::text('de'), EvaluationTexts::text('xx'), 'unknown language: German');
     }
 
+    public function testLinkWithoutLimit(): void
+    {
+        foreach (TaskTranslator::LANGUAGES as $lang) {
+            $text = EvaluationTexts::text($lang, null, false);
+
+            $this->assertStringNotContainsString('##valid_until##', $text, $lang);
+            $this->assertStringNotContainsString('{validity}', $text, $lang);
+            $this->assertStringContainsString('##link##', $text, $lang);
+        }
+    }
+
     public function testConfiguredTextsWin(): void
     {
         $this->assertSame('Test ##test##', EvaluationTexts::subject('de', ' Test ##test## '));
-        $this->assertSame('Hoi ##firstname##', EvaluationTexts::text('fr', 'Hoi ##firstname##'));
+        $this->assertSame("Hoi ##firstname##\n##link##", EvaluationTexts::text('fr', "Hoi ##firstname##\n##link##"));
         $this->assertSame(EvaluationTexts::SUBJECT['fr'], EvaluationTexts::subject('fr', ''));
-        $this->assertSame(EvaluationTexts::TEXT['it'], EvaluationTexts::text('it', null));
+        $this->assertSame(EvaluationTexts::text('it'), EvaluationTexts::text('it', '  '));
+    }
+
+    public function testConfiguredTextWithoutLinkGetsOne(): void
+    {
+        $this->assertSame("Hoi ##firstname##\n\n##link##", EvaluationTexts::text('de', 'Hoi ##firstname##'));
     }
 }
