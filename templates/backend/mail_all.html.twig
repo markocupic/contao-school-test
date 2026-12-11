@@ -1,0 +1,64 @@
+{# «Auswertung an alle senden» (ParticipationController::mailAll()), shown inside the Contao backend #}
+<div id="tl_buttons">
+    <a href="{{ back }}" class="header_back" title="{{ lang.mailAllBack|default('Zurück') }}" accesskey="b">{{ lang.mailAllBack|default('Zurück') }}</a>
+</div>
+
+<form class="tl_form tl_edit_form st-mail-all" method="post">
+    <div class="tl_formbody_edit">
+        <input type="hidden" name="FORM_SUBMIT" value="st_mail_all">
+        <input type="hidden" name="REQUEST_TOKEN" value="{{ request_token }}">
+
+        <fieldset class="tl_tbox nolegend">
+            <div class="widget">
+                <h2 style="margin:0 0 8px">{{ lang.mailAll.0|default('Auswertung an alle senden') }}: {{ title }}</h2>
+                <p class="tl_help tl_tip" style="margin:0">{{ lang.mailAllHelp|default('') }}</p>
+            </div>
+
+            {% if running %}
+                <div class="widget">
+                    <p class="tl_error" style="margin:8px 0">{{ lang.mailAllRunning|default('Der Versand läuft bereits.') }}</p>
+                </div>
+            {% endif %}
+
+            <div class="widget">
+                <h3><label>{{ lang.mailAllMode|default('Wem senden?') }}</label></h3>
+                <div class="tl_radio_container">
+                    {% for m in modes %}
+                        <input type="radio" name="mode" id="st_mode_{{ m.mode }}" class="tl_radio" value="{{ m.mode }}"{% if loop.first %} checked{% endif %}{% if running %} disabled{% endif %}>
+                        <label for="st_mode_{{ m.mode }}"><strong>{{ attribute(lang, 'mailAllMode_' ~ m.mode)|default(m.mode) }}</strong>: {{ (lang.mailAllCount|default('%d Mails'))|format(m.send|length) }}</label><br>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% for m in modes %}
+                <div class="widget st-mode-{{ m.mode }}" style="margin-top:12px">
+                    <h3>{{ attribute(lang, 'mailAllMode_' ~ m.mode)|default(m.mode) }}</h3>
+                    <details{% if loop.first %} open{% endif %}>
+                        <summary>{{ (lang.mailAllCount|default('%d Mails'))|format(m.send|length) }}</summary>
+                        {% if m.send is empty %}
+                            <p>–</p>
+                        {% else %}
+                            <ul style="margin:4px 0 0 18px;list-style:disc">
+                                {% for name in m.send %}<li>{{ name }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </details>
+                    {% if m.skipped is not empty %}
+                        <details>
+                            <summary>{{ (lang.mailAllSkipped|default('%d übersprungen'))|format(m.skipped|length) }}</summary>
+                            <ul style="margin:4px 0 0 18px;list-style:disc">
+                                {% for s in m.skipped %}<li>{{ s.0 }}: {{ s.1 }}</li>{% endfor %}
+                            </ul>
+                        </details>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </fieldset>
+    </div>
+
+    <div class="tl_formbody_submit">
+        <div class="tl_submit_container">
+            <button type="submit" class="tl_submit"{% if running %} disabled{% endif %} onclick="return confirm('{{ lang.mailAllConfirm|default('Versand starten?')|e('js') }}')">{{ lang.mailAllSubmit|default('Versand starten') }}</button>
+        </div>
+    </div>
+</form>

@@ -273,5 +273,10 @@ $GLOBALS['TL_DCA']['tl_st_test'] = [
             'eval' => ['doNotCopy' => true],
             'sql' => 'int(10) unsigned NOT NULL default 0',
         ],
+        // UUID of the Contao job of a running «Auswertung an alle senden» (Mail\BulkEvaluationMail), empty otherwise
+        'evaluationMailJob' => [
+            'eval' => ['doNotCopy' => true],
+            'sql' => "varchar(36) NOT NULL default ''",
+        ],
     ],
 ];

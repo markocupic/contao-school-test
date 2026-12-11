@@ -16,6 +16,7 @@ services:
             - ../src/Task/Util.php
             - ../src/Mail/EvaluationTexts.php
             - ../src/Mail/EvaluationMailException.php
+            - ../src/Messenger/SendEvaluationMailsMessage.php
             - ../src/MarkocupicContaoSchoolTest.php
 
     Markocupic\ContaoSchoolTest\TestType\TestTypeRegistry:

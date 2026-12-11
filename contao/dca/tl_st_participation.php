@@ -49,6 +49,15 @@ $GLOBALS['TL_DCA']['tl_st_participation'] = [
             'fields' => ['studentName', 'code', 'status'],
             'format' => '%s · Code %s · %s',
         ],
+        // «Auswertung an alle senden»: page with the choice and the overview, then the mails are sent
+        // one by one in the background (Contao job, ParticipationController::mailAll())
+        'global_operations' => [
+            'mailAll' => [
+                'href' => 'key=mailAll',
+                'icon' => 'bundles/markocupiccontaoschooltest/icons/mail.svg',
+                'class' => 'header_st_mail_all',
+            ],
+        ],
         'operations' => [
             'edit' => [
                 'href' => 'act=edit',

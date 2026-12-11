@@ -33,8 +33,9 @@ class MarkocupicContaoSchoolTestExtension extends Extension
         // Minutes until a published test is unpublished automatically, see Cron\UnpublishTestsCron
         $container->setParameter(Configuration::ROOT_KEY.'.unpublish_after', $config['unpublish_after']);
 
-        // Language, subject, text and lifetime of the link of the evaluation mail, see Mail\EvaluationMailer
-        foreach (['language', 'subject', 'text', 'link_lifetime'] as $key) {
+        // Language, subject, text and lifetime of the link of the evaluation mail, see Mail\EvaluationMailer;
+        // pause between the mails of «Auswertung an alle senden», see Messenger\SendEvaluationMailsHandler
+        foreach (['language', 'subject', 'text', 'link_lifetime', 'bulk_pause'] as $key) {
             $container->setParameter(Configuration::ROOT_KEY.'.evaluation_mail.'.$key, $config['evaluation_mail'][$key]);
         }
 

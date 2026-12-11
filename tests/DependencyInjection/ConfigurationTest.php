@@ -23,7 +23,7 @@ class ConfigurationTest extends TestCase
         $config = (new Processor())->processConfiguration(new Configuration(), []);
 
         $this->assertSame(120, $config['unpublish_after']);
-        $this->assertSame(['language' => 'de', 'subject' => null, 'text' => null, 'link_lifetime' => 30], $config['evaluation_mail']);
+        $this->assertSame(['language' => 'de', 'subject' => null, 'text' => null, 'link_lifetime' => 30, 'bulk_pause' => 1000], $config['evaluation_mail']);
     }
 
     public function testEvaluationMail(): void

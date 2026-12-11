@@ -29,5 +29,6 @@ $GLOBALS['BE_MOD']['school_test'] = [
         'worksheet' => [PrintController::class, 'worksheet'],
         'reset' => [ParticipationController::class, 'reset'],
         'mail' => [ParticipationController::class, 'mail'],
+        'mailAll' => [ParticipationController::class, 'mailAll'],
     ],
 ];
