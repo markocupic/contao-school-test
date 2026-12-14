@@ -47,6 +47,7 @@
     };
     const I18N = {
         de: {
+            main_mint: 'MINT', sub_mint: 'Raumstation der Tabellen', fxTo: 'bis', fxLabel: 'Formel für {0}', note_noeq: 'Eine Formel beginnt mit einem Gleichheitszeichen =.', note_syntax: 'Diese Formel lässt sich nicht lesen.', note_incomplete: 'Die Formel ist unvollständig.', note_paren: 'Die Klammern stimmen nicht: Jede Klammer muss geöffnet und wieder geschlossen werden.', note_unexpected: 'Mit «{0}» stimmt etwas nicht. Fehlt ein Rechenzeichen oder ein Strichpunkt?', note_quote: 'Ein Anführungszeichen " wird nicht geschlossen.', note_char: 'Das Zeichen «{0}» gehört nicht in eine Formel.', note_range: 'Nach dem Doppelpunkt fehlt das Ende des Bereichs, zum Beispiel B2:B9.', note_word: '«{0}» ist weder eine Zahl noch eine Zelle. Text gehört in Anführungszeichen, nach einem Funktionsnamen folgt eine Klammer.', note_fn: 'Die Funktion {0} gibt es nicht.', note_fnmean: 'Die Funktion {0} gibt es nicht. Meinst du {1}?', note_args: 'Der Funktion {0} fehlen Angaben in der Klammer.', note_pairs: '{0} braucht immer Paare aus Bereich und Kriterium.', note_ranges: 'In {0} müssen alle Bereiche gleich gross sein.', note_text: 'Mit dem Text «{0}» kann man nicht rechnen.', note_div0: 'Division durch null.', note_sqrt: 'Aus einer negativen Zahl lässt sich keine Wurzel ziehen.', note_const: 'Das Resultat stimmt nur bei diesen Zahlen. Verwende Zellbezüge statt eingetippter Zahlen.', note_fill: 'In der ersten Zelle stimmt es. Nach dem Ausfüllen nach unten stimmt es in {0} nicht mehr: Welcher Bezug muss fest bleiben ($)?', note_must: 'Das Resultat stimmt. Verlangt ist aber die Funktion {0}.', note_value: 'Deine Formel ergibt {0}.', note_wrong: 'Das ist noch nicht das gesuchte Resultat.',
             chooseMain: 'Was möchtest du üben?', chooseType: 'Thema', main_arithmetik: 'Arithmetik', main_algebra: 'Algebra', main_geometrie: 'Geometrie',
             chooseArea: 'Bereich', chooseLevel: 'Schwierigkeit', easy: 'Leicht', medium: 'Mittel', hard: 'Anspruchsvoller',
             missionTitle: 'Wohin fliegst du heute?', missionStart: 'Mission starten', sub_arithmetik: 'Planet der Zahlen', sub_algebra: 'Mond der Gleichungen', sub_geometrie: 'Formen-Galaxie', stars: '{0} Sterne', starsOne: '1 Stern', starsRound: 'Sterne in dieser Übung', progress: 'Fortschritt', landing: 'Noch {0} Aufgaben bis zur Landung', landingOne: 'Noch 1 Aufgabe bis zur Landung', landed: 'Alles ausgefüllt: bereit zur Landung!', landedDone: 'Gelandet!',
@@ -88,6 +89,7 @@
             vertices: 'Ecken', triHint: 'Die ersten drei Punkte heissen A, B und C. Willst du einem anderen Punkt einen dieser Namen geben, klicke zuerst auf A, B oder C und dann auf den Punkt. Zeichne zum Schluss die drei Seiten als Strecken. Hilfslinien darfst du löschen oder ausblenden, die Ecken bleiben.', measuresRight: '{0} von {1} Massen stimmen:', yours: 'bei dir {0}', sidesOk: 'Die drei Seiten sind als Strecken gezeichnet.', sidesBad: 'Zeichne die drei Seiten als Strecken.', solutionTri: 'Die Lösung ist grün gestrichelt auf deine Seite AB gelegt.',
         },
         fr: {
+            main_mint: 'MINT', sub_mint: 'Station des tableaux', fxTo: 'à', fxLabel: 'Formule pour {0}', note_noeq: 'Une formule commence par le signe égal =.', note_syntax: 'Cette formule est illisible.', note_incomplete: 'La formule est incomplète.', note_paren: 'Les parenthèses ne sont pas correctes : chaque parenthèse doit être ouverte et refermée.', note_unexpected: 'Quelque chose ne va pas avec «{0}». Manque-t-il un signe d’opération ou un point-virgule ?', note_quote: 'Un guillemet " n’est pas refermé.', note_char: 'Le caractère «{0}» n’a pas sa place dans une formule.', note_range: 'Après les deux-points, il manque la fin de la plage, par exemple B2:B9.', note_word: '«{0}» n’est ni un nombre ni une cellule. Le texte s’écrit entre guillemets, un nom de fonction est suivi d’une parenthèse.', note_fn: 'La fonction {0} n’existe pas.', note_fnmean: 'La fonction {0} n’existe pas. Veux-tu dire {1} ?', note_args: 'Il manque des arguments à la fonction {0}.', note_pairs: '{0} a toujours besoin de paires plage et critère.', note_ranges: 'Dans {0}, toutes les plages doivent avoir la même taille.', note_text: 'On ne peut pas calculer avec le texte «{0}».', note_div0: 'Division par zéro.', note_sqrt: 'On ne peut pas extraire la racine d’un nombre négatif.', note_const: 'Le résultat n’est juste qu’avec ces nombres. Utilise des références de cellules au lieu de nombres tapés.', note_fill: 'C’est juste dans la première cellule. Après la recopie vers le bas, ce n’est plus juste en {0} : quelle référence doit rester fixe ($) ?', note_must: 'Le résultat est juste. Mais il faut utiliser la fonction {0}.', note_value: 'Ta formule donne {0}.', note_wrong: 'Ce n’est pas encore le résultat cherché.',
             chooseMain: 'Que veux-tu travailler ?', chooseType: 'Thème', main_arithmetik: 'Arithmétique', main_algebra: 'Algèbre', main_geometrie: 'Géométrie',
             chooseArea: 'Domaine', chooseLevel: 'Difficulté', easy: 'Facile', medium: 'Moyen', hard: 'Exigeant',
             missionTitle: 'Où voles-tu aujourd’hui&nbsp;?', missionStart: 'Lancer la mission', sub_arithmetik: 'Planète des nombres', sub_algebra: 'Lune des équations', sub_geometrie: 'Galaxie des formes', stars: '{0} étoiles', starsOne: '1 étoile', starsRound: 'Étoiles de cet entraînement', progress: 'Progression', landing: 'Encore {0} tâches avant l’atterrissage', landingOne: 'Encore 1 tâche avant l’atterrissage', landed: 'Tout est rempli&nbsp;: prêt pour l’atterrissage&nbsp;!', landedDone: 'Atterri&nbsp;!',
@@ -129,6 +131,7 @@
             vertices: 'Sommets', triHint: 'Les trois premiers points s’appellent A, B et C. Pour donner un de ces noms à un autre point, clique d’abord sur A, B ou C, puis sur le point. Pour finir, trace les trois côtés comme segments. Tu peux effacer ou masquer les lignes de construction, les sommets restent.', measuresRight: '{0} mesures sur {1} sont justes&nbsp;:', yours: 'chez toi {0}', sidesOk: 'Les trois côtés sont tracés comme segments.', sidesBad: 'Trace les trois côtés comme segments.', solutionTri: 'La solution est tracée en vert pointillé sur ton côté AB.',
         },
         it: {
+            main_mint: 'MINT', sub_mint: 'Stazione delle tabelle', fxTo: 'fino a', fxLabel: 'Formula per {0}', note_noeq: 'Una formula inizia con il segno di uguale =.', note_syntax: 'Questa formula non si riesce a leggere.', note_incomplete: 'La formula è incompleta.', note_paren: 'Le parentesi non tornano: ogni parentesi va aperta e richiusa.', note_unexpected: 'Con «{0}» c’è qualcosa che non va. Manca un segno di operazione o un punto e virgola?', note_quote: 'Una virgoletta " non viene chiusa.', note_char: 'Il carattere «{0}» non fa parte di una formula.', note_range: 'Dopo i due punti manca la fine dell’intervallo, per esempio B2:B9.', note_word: '«{0}» non è né un numero né una cella. Il testo va tra virgolette, dopo il nome di una funzione segue una parentesi.', note_fn: 'La funzione {0} non esiste.', note_fnmean: 'La funzione {0} non esiste. Intendi {1}?', note_args: 'Alla funzione {0} mancano degli argomenti.', note_pairs: '{0} ha sempre bisogno di coppie di intervallo e criterio.', note_ranges: 'In {0} tutti gli intervalli devono avere la stessa grandezza.', note_text: 'Con il testo «{0}» non si può calcolare.', note_div0: 'Divisione per zero.', note_sqrt: 'Non si può estrarre la radice di un numero negativo.', note_const: 'Il risultato è giusto solo con questi numeri. Usa i riferimenti alle celle invece dei numeri scritti.', note_fill: 'Nella prima cella è giusto. Dopo aver copiato verso il basso non è più giusto in {0}: quale riferimento deve restare fisso ($)?', note_must: 'Il risultato è giusto. È richiesta però la funzione {0}.', note_value: 'La tua formula dà {0}.', note_wrong: 'Non è ancora il risultato cercato.',
             chooseMain: 'Cosa vuoi esercitare?', chooseType: 'Tema', main_arithmetik: 'Aritmetica', main_algebra: 'Algebra', main_geometrie: 'Geometria',
             chooseArea: 'Campo', chooseLevel: 'Difficoltà', easy: 'Facile', medium: 'Medio', hard: 'Impegnativo',
             missionTitle: 'Dove voli oggi?', missionStart: 'Avvia la missione', sub_arithmetik: 'Pianeta dei numeri', sub_algebra: 'Luna delle equazioni', sub_geometrie: 'Galassia delle forme', stars: '{0} stelle', starsOne: '1 stella', starsRound: 'Stelle di questo esercizio', progress: 'Avanzamento', landing: 'Ancora {0} esercizi prima dell’atterraggio', landingOne: 'Ancora 1 esercizio prima dell’atterraggio', landed: 'Tutto compilato: pronti all’atterraggio!', landedDone: 'Atterrati!',
@@ -170,6 +173,7 @@
             vertices: 'Vertici', triHint: 'I primi tre punti si chiamano A, B e C. Per dare uno di questi nomi a un altro punto, clicca prima su A, B o C e poi sul punto. Alla fine traccia i tre lati come segmenti. Puoi cancellare o nascondere le linee di costruzione, i vertici restano.', measuresRight: '{0} misure su {1} sono giuste:', yours: 'da te {0}', sidesOk: 'I tre lati sono tracciati come segmenti.', sidesBad: 'Traccia i tre lati come segmenti.', solutionTri: 'La soluzione è disegnata in verde tratteggiato sul tuo lato AB.',
         },
         en: {
+            main_mint: 'STEM', sub_mint: 'Spreadsheet station', fxTo: 'to', fxLabel: 'Formula for {0}', note_noeq: 'A formula starts with an equals sign =.', note_syntax: 'This formula cannot be read.', note_incomplete: 'The formula is incomplete.', note_paren: 'The brackets do not match: every bracket must be opened and closed.', note_unexpected: 'Something is wrong with “{0}”. Is an operator or a semicolon missing?', note_quote: 'A quotation mark " is not closed.', note_char: 'The character “{0}” does not belong in a formula.', note_range: 'After the colon the end of the range is missing, for example B2:B9.', note_word: '“{0}” is neither a number nor a cell. Text goes in quotation marks, a function name is followed by a bracket.', note_fn: 'The function {0} does not exist.', note_fnmean: 'The function {0} does not exist. Do you mean {1}?', note_args: 'The function {0} is missing arguments.', note_pairs: '{0} always needs pairs of range and criterion.', note_ranges: 'In {0} all ranges must have the same size.', note_text: 'You cannot calculate with the text “{0}”.', note_div0: 'Division by zero.', note_sqrt: 'You cannot take the root of a negative number.', note_const: 'The result is only right with these numbers. Use cell references instead of typed-in numbers.', note_fill: 'It is right in the first cell. After filling down it is no longer right in {0}: which reference must stay fixed ($)?', note_must: 'The result is right. But the function {0} is required.', note_value: 'Your formula gives {0}.', note_wrong: 'That is not the result we are looking for yet.',
             chooseMain: 'What do you want to practise?', chooseType: 'Topic', main_arithmetik: 'Arithmetic', main_algebra: 'Algebra', main_geometrie: 'Geometry',
             chooseArea: 'Area', chooseLevel: 'Difficulty', easy: 'Easy', medium: 'Medium', hard: 'Challenging',
             missionTitle: 'Where are you flying today?', missionStart: 'Start the mission', sub_arithmetik: 'Planet of numbers', sub_algebra: 'Moon of equations', sub_geometrie: 'Shape galaxy', stars: '{0} stars', starsOne: '1 star', starsRound: 'Stars in this practice', progress: 'Progress', landing: '{0} tasks left until landing', landingOne: '1 task left until landing', landed: 'All filled in: ready to land!', landedDone: 'Landed!',
@@ -271,6 +275,7 @@
         arithmetik: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
         algebra: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h7M4 17h7M15 6l5 12M20 6l-5 12"/></svg>',
         geometrie: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l9 17H3z"/></svg>',
+        mint: '<svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v14"/></svg>',
     };
 
     // Stars collected in this browser (one per task solved completely in an evaluated practice)
@@ -324,6 +329,8 @@
             return `<li class="st-task st-wide st-ang" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span><div class="st-angfig">${a.svg}</div><div class="st-angins">${fields}</div></div></li>`;
         } else if ('terms' === a.type) {
             return termsHtml(t, ti);
+        } else if ('formula' === a.type) {
+            return formulaHtml(t, ti);
         } else if ('cloze' === a.type) {
             return clozeHtml(t, ti);
         } else if ('sort' === a.type) {
@@ -549,6 +556,97 @@
             : '';
 
         return `<li class="st-task st-wide st-terms" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span>${a.svg ? `<div class="st-binfig-wrap">${a.svg}</div>` : ''}<div class="st-tfields">${body}</div>${keys}</div></li>`;
+    }
+
+    /* ---------- Spreadsheet formulas (answer type "formula"): a table, a formula per yellow cell, choices ---------- */
+
+    // A note of the server: "reason|argument|argument" (why a formula is not right)
+    const noteText = (note) => {
+        const [code, ...args] = String(note).split('|');
+
+        return tx('note_' + code, ...args.map(esc));
+    };
+
+    const colName = (n) => {
+        let s = '';
+
+        for (; n > 0; n = Math.floor((n - 1) / 26)) {
+            s = String.fromCharCode(65 + ((n - 1) % 26)) + s;
+        }
+
+        return s;
+    };
+
+    // The table comes formatted from the server (a.sheet); cells that are asked for are yellow and carry the letter of their field
+    function formulaHtml(t, ti) {
+        const a = t.a;
+        const letter = (i) => String.fromCharCode(97 + i) + ')';
+        const width = Math.max(...a.sheet.map((row) => row.length));
+        const head = `<tr><th></th>${Array.from({length: width}, (_, c) => `<th>${colName(c + 1)}</th>`).join('')}</tr>`;
+        const body = a.sheet.map((row, ri) => `<tr><th>${ri + 1}</th>${row.map((cell, ci) => {
+            const field = cell.k ?? cell.f;
+            const cls = [undefined !== cell.k ? 'st-xk' : '', undefined !== cell.f ? 'st-xf' : '', cell.n ? 'st-xn' : '', cell.h ? 'st-xh' : ''].filter(Boolean).join(' ');
+
+            return `<td${cls ? ` class="${cls}"` : ''} data-cell="${colName(ci + 1)}${ri + 1}"${undefined !== field ? ` data-f="${field}"` : ''}>${undefined !== cell.k ? letter(cell.k) : esc(cell.t ?? '')}</td>`;
+        }).join('')}</tr>`).join('');
+
+        const fields = a.fields.map((f, i) => {
+            const prompt = `<span class="st-tq"><b>${letter(i)}</b> ${esc(f.prompt)}</span>`;
+
+            if ('choice' === f.kind) {
+                return `<div class="st-trow st-frow st-fchoice" data-row="${i}">${prompt}<span class="st-choice" role="group">${f.options.map((o, n) => `<button type="button" class="st-opt" data-pick="${n}">${esc(o)}</button>`).join('')}</span><input type="hidden" data-k="${t.id}" data-col="${i}"></div>`;
+            }
+
+            const cells = f.cell + (f.fill ? ` ${tx('fxTo')} ${f.fill}` : '');
+
+            return `<div class="st-trow st-frow" data-row="${i}">${prompt}<span class="st-tin st-fx"><span class="st-fxcell">${cells}</span><input class="st-fxin" data-k="${t.id}" data-col="${i}" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="=" aria-label="${esc(tx('fxLabel', cells))}"></span></div>`;
+        }).join('');
+
+        // a.svg is generated by the server (sketch of the figure)
+        return `<li class="st-task st-wide st-terms st-formula" data-task="${t.id}"><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span>${a.svg ? `<div class="st-xfig-wrap">${a.svg}</div>` : ''}<div class="st-xlwrap"><table class="st-xl">${head}${body}</table></div><div class="st-tfields">${fields}</div></div></li>`;
+    }
+
+    // A click on a cell writes its name into the formula used last; the cells of that formula are marked
+    function mountFormulas(root) {
+        root.querySelectorAll('.st-formula:not([data-fx])').forEach((li) => {
+            li.dataset.fx = '1';
+            const inputs = [...li.querySelectorAll('input.st-fxin')];
+            let last = null;
+
+            const mark = (inp) => li.querySelectorAll('td[data-f]').forEach((td) => td.classList.toggle('st-xon', !!inp && td.dataset.f === inp.dataset.col));
+
+            inputs.forEach((inp) => {
+                inp.addEventListener('focus', () => {
+                    last = inp;
+                    mark(inp);
+                });
+                inp.addEventListener('blur', () => mark(null));
+            });
+
+            li.querySelectorAll('td[data-cell]').forEach((td) => {
+                // Keep the focus (and the cursor position) in the formula
+                td.addEventListener('mousedown', (e) => e.preventDefault());
+                td.addEventListener('click', () => {
+                    const inp = undefined !== td.dataset.f && !last ? inputs.find((x) => x.dataset.col === td.dataset.f) : (last || inputs[0]);
+
+                    if (!inp || inp.disabled) {
+                        return;
+                    }
+
+                    if ('' === inp.value) {
+                        inp.value = '=';
+                    }
+
+                    const focused = document.activeElement === inp;
+                    const start = focused ? (inp.selectionStart ?? inp.value.length) : inp.value.length;
+                    const end = focused ? (inp.selectionEnd ?? inp.value.length) : inp.value.length;
+                    inp.value = inp.value.slice(0, start) + td.dataset.cell + inp.value.slice(end);
+                    inp.focus();
+                    inp.setSelectionRange(start + td.dataset.cell.length, start + td.dataset.cell.length);
+                    inp.dispatchEvent(new Event('input', {bubbles: true}));
+                });
+            });
+        });
     }
 
     /* ---------- Powers of ten: boxes in rows ("cloze") and cards to order ("sort") ---------- */
@@ -805,6 +903,7 @@
 
     function mountBoards(root) {
         mountTerms(root);
+        mountFormulas(root);
         mountPower(root);
         root.querySelectorAll('.st-board:not([data-mounted])').forEach((el) => {
             el.dataset.mounted = '1';
@@ -2657,7 +2756,7 @@
             const sections = st.sections.map((sec, si) => {
                 const pts = sec.tasks.reduce((s, t) => s + t.points, 0);
                 total += pts;
-                const one = sec.tasks.some((t) => ['table', 'points', 'angles', 'symmetry'].includes(t.a.type));
+                const one = sec.tasks.some((t) => ['table', 'points', 'angles', 'symmetry', 'formula'].includes(t.a.type));
 
                 return `
                     <section class="st-section">
@@ -2998,7 +3097,7 @@
     function sectionsHtml(sections) {
         return sections.map((sec, si) => {
             const pts = sec.tasks.reduce((s, t) => s + t.points, 0);
-            const one = sec.tasks.some((t) => ['table', 'points', 'angles', 'symmetry'].includes(t.a.type));
+            const one = sec.tasks.some((t) => ['table', 'points', 'angles', 'symmetry', 'formula'].includes(t.a.type));
 
             return `
                 <section class="st-section">
@@ -3153,8 +3252,8 @@
         const L = (labels) => (labels && (labels[lang] || labels.de)) || '';
         const typeOf = (alias) => types.find((x) => x.alias === alias);
 
-        // Main areas (Arithmetik, Algebra, Geometrie) that have at least one type, in this order
-        const MAINS = ['arithmetik', 'algebra', 'geometrie'];
+        // Main areas (Arithmetik, Algebra, Geometrie, MINT) that have at least one type, in this order
+        const MAINS = ['arithmetik', 'algebra', 'geometrie', 'mint'];
         const typesOf = (main) => types.filter((x) => x.area === main);
         const usable = MAINS.filter((m) => typesOf(m).length);
 
@@ -3174,7 +3273,7 @@
 
         const optionButtons = (items, attr, current) => items.map(([value, text]) => `<button type="button" class="st-opt${value === current ? ' on' : ''}" data-${attr}="${esc(value)}" aria-pressed="${value === current}">${esc(text)}</button>`).join('');
 
-        // The three main areas, always visible on the choice screen
+        // The main areas, always visible on the choice screen
         const mainNav = () => `<nav class="st-mainnav" aria-label="${tx('chooseMain')}">${MAINS.map((m) => {
             const on = m === choice.main;
             const off = !typesOf(m).length;
@@ -3484,7 +3583,7 @@
                         box.classList.add('st-trymark', r.correct[col] ? 'st-cell-ok' : 'st-cell-bad');
 
                         if (!r.correct[col] && r.notes && r.notes[col]) {
-                            box.insertAdjacentHTML('beforeend', `<div class="st-trynote st-note">${tx('note_' + r.notes[col])}</div>`);
+                            box.insertAdjacentHTML('beforeend', `<div class="st-trynote st-note">${noteText(r.notes[col])}</div>`);
                         }
                     }
                 });
@@ -3623,7 +3722,7 @@
                         box.classList.add(r.correct[col] ? 'st-cell-ok' : 'st-cell-bad');
 
                         if (!r.correct[col]) {
-                            const note = r.notes && r.notes[col] ? ` <span class="st-note">${tx('note_' + r.notes[col])}</span>` : '';
+                            const note = r.notes && r.notes[col] ? ` <span class="st-note">${noteText(r.notes[col])}</span>` : '';
                             box.insertAdjacentHTML('beforeend', `<div class="st-sol">${r.cells && r.cells[col] ? r.cells[col] : ''}${note}</div>`);
                         }
                     });

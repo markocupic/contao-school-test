@@ -17,6 +17,7 @@ namespace Markocupic\ContaoSchoolTest\Task;
 use Markocupic\ContaoSchoolTest\Task\Angle\AngleTexts;
 use Markocupic\ContaoSchoolTest\Task\Binomial\BinomialTexts;
 use Markocupic\ContaoSchoolTest\Task\Equation\EquationTexts;
+use Markocupic\ContaoSchoolTest\Task\Excel\ExcelTexts;
 use Markocupic\ContaoSchoolTest\Task\FigureArea\FigureAreaTexts;
 use Markocupic\ContaoSchoolTest\Task\Geometry\SymmetryTexts;
 use Markocupic\ContaoSchoolTest\Task\Power\PowerTexts;
@@ -366,7 +367,7 @@ final class TaskTranslator
             return $text;
         }
 
-        return self::TEXTS[$text][$i] ?? AngleTexts::TITLES[$text][$i] ?? EquationTexts::TITLES[$text][$i] ?? TriangleTexts::TITLES[$text][$i] ?? BinomialTexts::TITLES[$text][$i] ?? SymmetryTexts::TEXTS[$text][$i] ?? FigureAreaTexts::TEXTS[$text][$i] ?? PowerTexts::TITLES[$text][$i] ?? $this->phrase($text, $i) ?? $text;
+        return self::TEXTS[$text][$i] ?? AngleTexts::TITLES[$text][$i] ?? EquationTexts::TITLES[$text][$i] ?? TriangleTexts::TITLES[$text][$i] ?? BinomialTexts::TITLES[$text][$i] ?? SymmetryTexts::TEXTS[$text][$i] ?? FigureAreaTexts::TEXTS[$text][$i] ?? PowerTexts::TITLES[$text][$i] ?? $this->phrase($text, $i) ?? ExcelTexts::TITLES[$text][$i] ?? $text;
     }
 
     /**
@@ -446,7 +447,7 @@ final class TaskTranslator
         }
 
         $compiled = [];
-        $templates = AngleTexts::PHRASES + EquationTexts::PHRASES + TriangleTexts::PHRASES + BinomialTexts::PHRASES + SymmetryTexts::PHRASES + FigureAreaTexts::PHRASES + PowerTexts::PHRASES;
+        $templates = AngleTexts::PHRASES + EquationTexts::PHRASES + TriangleTexts::PHRASES + BinomialTexts::PHRASES + SymmetryTexts::PHRASES + FigureAreaTexts::PHRASES + PowerTexts::PHRASES + ExcelTexts::PHRASES;
 
         // Most literal text first: "bei {1} und {2}" before "bei {1}"
         uksort($templates, static fn (string $a, string $b): int => mb_strlen(preg_replace('/\{\d+\}/', '', $b)) <=> mb_strlen(preg_replace('/\{\d+\}/', '', $a)));

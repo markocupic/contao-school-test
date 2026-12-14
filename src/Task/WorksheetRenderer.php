@@ -31,6 +31,7 @@ final class WorksheetRenderer
         'symmetry' => 'Zeichne alle Symmetrieachsen ein und markiere das Symmetriezentrum Z. Hat die Figur keine Symmetrie, kreuze «keine Symmetrie» an.',
         'rat' => 'Löse nach x auf. Schreibe den Lösungsweg auf.',
         'sort' => 'Schreibe die Buchstaben der Karten in der richtigen Reihenfolge in die Felder.',
+        'formula' => 'Schreibe zu jeder gelben Zelle die Formel auf. Steht beim Feld ein Bereich wie F2 bis F7, wird die Formel nach unten ausgefüllt. Bei Auswahlfragen kreuzt du die richtige Antwort an.',
     ];
 
     public function __construct(
@@ -63,7 +64,7 @@ final class WorksheetRenderer
      */
     public static function isWide(array $task): bool
     {
-        return \in_array($task['a']['type'], ['angles', 'terms', 'table', 'points', 'triangle', 'symmetry', 'cloze', 'sort'], true);
+        return \in_array($task['a']['type'], ['angles', 'terms', 'table', 'points', 'triangle', 'symmetry', 'cloze', 'sort', 'formula'], true);
     }
 
     /**
@@ -79,6 +80,7 @@ final class WorksheetRenderer
             'rat' => '<span class="ans"><i>x</i>&nbsp;= <span class="box wide"></span></span>',
             'angles' => '<div class="fig">'.($a['svg'] ?? '').'</div>'.$this->fieldsLine($a['fields']),
             'terms' => $this->terms($a),
+            'formula' => Excel\ExcelHtml::blank($a),
             'table' => $this->table($a, null),
             'points' => '<div class="fig">'.$this->board->render($a, [], [], null, false, self::GRID_MM).'</div>',
             'cloze', 'sort' => '<div class="st-cloze">'.Power\PowerHtml::blank($a).'</div>',
@@ -102,6 +104,7 @@ final class WorksheetRenderer
             'points' => '<div class="fig sol">'.$this->board->render($a, [], [], null, true, 3).'</div><div>'.$this->solutions->solution($a).'</div>',
             'symmetry' => '<div class="fig sym sol">'.SymmetryGenerator::svg($a).'</div><div>'.$this->solutions->solution($a).'</div>',
             'terms' => ($a['svg'] ?? '' ? '<div class="fig sol">'.$a['svg'].'</div>' : '').'<div>'.$this->solutions->solution($a).'</div>',
+            'formula' => Excel\ExcelHtml::solution($a),
             'triangle' => '<div>Gegeben: '.$this->solutions->solution($a).'</div>',
             'cloze', 'sort' => '<div class="st-cloze">'.Power\PowerHtml::blankSolution($a).'</div>',
             default => $this->solutions->solution($a),

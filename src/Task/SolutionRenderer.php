@@ -41,6 +41,7 @@ final class SolutionRenderer
             'rat' => '<i>x</i> = '.(new Equation\Fraction((int) $a['n'], (int) $a['d']))->html(),
             'angles' => implode(', ', array_map(static fn (array $f, int|float $v): string => $f['label'].' = '.Util::fmt($v).$f['unit'], $a['fields'], $a['v'])),
             'terms' => implode(', ', array_map(static fn (array $f, array $v): string => trim(($f['prompt'] ?? '').' '.$v['show']), $a['fields'], $a['v'])),
+            'formula' => implode(', ', array_map(static fn (array $f, array $v): string => ('formula' === $f['kind'] ? Excel\ExcelHtml::cells($f).': ' : '').$v['show'], $a['fields'], $a['v'])),
             'triangle' => implode(', ', array_map(static fn (array $g): string => (new Triangle\TriangleGenerator())->measure($g['k'], (float) $g['v']), $a['given'])),
             'points' => implode(', ', array_map(static fn (array $p, int $i): string => \chr(65 + $i).'′ ('.Util::fmt($p[0]).'|'.Util::fmt($p[1]).')', $a['img'], array_keys($a['img']))),
             'cloze', 'sort' => Power\PowerHtml::solution($a),
@@ -63,8 +64,8 @@ final class SolutionRenderer
     {
         $out = [];
 
-        // Terms: the solution of every field
-        if ('terms' === $a['type']) {
+        // Terms and formulas: the solution of every field
+        if ('terms' === $a['type'] || 'formula' === $a['type']) {
             return array_map(static fn (array $v): string => $v['show'], $a['v']);
         }
 

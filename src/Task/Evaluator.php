@@ -210,6 +210,7 @@ final class Evaluator
                     'cloze' => \is_array($v) ? array_map(static fn (mixed $x): string => mb_substr(\is_scalar($x) ? trim((string) $x) : '', 0, 40), array_intersect_key($v, $task['a']['v'])) : [],
                     'sort' => AnswerChecker::sortOrder($v, \count($task['a']['v'])) ?? [],
                     'terms' => \is_array($v) ? array_map(static fn (mixed $x): string => mb_substr(\is_scalar($x) ? trim((string) $x) : '', 0, 120), array_intersect_key($v, $task['a']['v'])) : [],
+                    'formula' => \is_array($v) ? array_map(static fn (mixed $x): string => mb_substr(\is_scalar($x) ? trim((string) $x) : '', 0, 300), array_intersect_key($v, $task['a']['v'])) : [],
                     default => '',
                 };
             }

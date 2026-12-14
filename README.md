@@ -114,6 +114,36 @@ Achter Testtyp: **Zehnerpotenzen und wissenschaftliche Schreibweise** (Arithmeti
 Leicht entspricht Niveau C (Exponenten bis 6, vor der Zehnerpotenz höchstens eine Dezimale wie 2.5 · 10⁴), Mittel und Anspruchsvoller Niveau B und A (grössere Exponenten, zwei bis drei Dezimalen, nicht normierte Schreibweisen, negative Zahlen beim Ordnen). Jedes Feld gibt einen Punkt, auch die Felder im Exponenten; gewertet wird der Zahlenwert (2.50 = 2.5, 1'000 = 1000, Komma und Minus «−» gehen auch). Beim Ordnen gibt jedes richtig geordnete Nachbarpaar einen Punkt (gleiche Zahlen in beliebiger Reihenfolge); wer die Karten nie bewegt, bekommt keinen Punkt. Auf dem Arbeitsblatt tragen die Kinder die Buchstaben der Karten in der richtigen Reihenfolge ein.
 
 
+Neunter Testtyp: **Excel-Formeln** (MINT). Jede Aufgabe zeigt eine kleine Tabelle mit Spaltenbuchstaben und Zeilennummern. Zu jeder gelben Zelle schreiben die Kinder die Formel in ein Feld (ein Klick auf eine Zelle fügt ihren Namen ein). Die Zahlen sind bei jeder Aufgabe neu.
+
+| Bereich | Aufgaben |
+|---|---|
+| Durchschnitt, Maximum und Minimum | MITTELWERT, MAX, MIN; Auswahlfrage zum Zahlenformat mit Einheit |
+| Rechteck und Dreieck | Umfang und Fläche mit Zellbezügen |
+| Kreis | Umfang und Fläche mit PI(), runden mit RUNDEN |
+| Satz des Pythagoras | Hypotenuse und Katheten mit WURZEL |
+| Bilanz | Summe pro Zeile, Gewinn, Gesamtgewinn, Anteil mit absolutem Bezug |
+| Runden mit Funktionen | auf 2 Stellen, Ganze, Zehner, 5 Rappen (VRUNDEN) |
+| Lieferschein mit Rabatt | Total pro Artikel, Total, Rabatt, Endpreis |
+| Diagramme | Auswahlfragen: Diagrammtyp, Datenbeschriftungen, Markierung |
+| Absoluter Bezug | Mengen und Preise für ein Klassenfest |
+| Lohnabrechnung | Bruttolohn, AHV, ALV, PK mit absolutem Bezug, Nettolohn |
+| WENNS-Funktionen | SUMMEWENNS, MITTELWERTWENNS, ZÄHLENWENNS, MAXWENNS, auch mit zwei Kriterien |
+| Rangliste | Laufzeit, kürzeste Zeit, RANG, Rückstand |
+| Quader, Pyramide | Grundfläche, Höhe, Mantel, Oberfläche, Volumen |
+
+Jedes Feld gibt einen Punkt. Leicht = Grundformeln, Mittel = auch absolute Bezüge und Runden, Anspruchsvoller = alle Felder des Bereichs; Felder, die nicht gefragt sind, zeigen ihren Wert in der Tabelle.
+
+Gewertet wird nicht der Text der Formel, sondern was sie rechnet (`Task/Excel/FormulaChecker`): Der Server berechnet sie auf der Tabelle und vergleicht mit der Musterformel, `=B1*B2/2` gilt also wie `=B2/2*B1`. Dazu zwei Proben:
+
+- Bei «F2 bis F7» wird die Formel nach unten ausgefüllt und in jeder Zelle geprüft. Fehlt ein absoluter Bezug, stimmt sie in F3 nicht mehr.
+- Die Formel wird nochmals mit veränderten Zahlen gerechnet. Ein eingetipptes Resultat oder eine eingetippte Zahl statt eines Zellbezugs (`=E9*0.9` statt `=E9*(1-B1)`) fällt so durch.
+
+Beim Üben sagt «Prüfen», woran es liegt: fehlendes Gleichheitszeichen, Klammern, unbekannte Funktion («Meinst du MITTELWERT?»), fester Bezug, das Resultat der eigenen Formel.
+
+Die Formeln liest ein eigener Rechner (`Task/Excel/FormulaParser`, `FormulaEvaluator`), es wird nichts von aussen geladen. Er kennt rund 30 Funktionen mit ihrem deutschen und englischen Namen (SUMME/SUM, MITTELWERT/AVERAGE, RUNDEN/ROUND, VRUNDEN/MROUND, WURZEL/SQRT, RANG/RANK, die WENNS-Funktionen …). Argumente trennt man mit Strichpunkt (ein Komma geht auch), Dezimalzahlen schreibt man mit Punkt. In Französisch, Italienisch und Englisch sind die Aufgabentexte übersetzt, die Funktionsnamen bleiben deutsch oder englisch. Formatieren, Diagramme erstellen und Sortieren lassen sich so nicht prüfen; dazu gibt es Auswahlfragen.
+
+
 ## Ablauf
 
 1. **Klassen** (Backend › Schultests › Klassen): Klasse anlegen, Schülerinnen und Schüler erfassen. Jede Schülerin und jeder Schüler bekommt automatisch einen **Benutzernamen** aus Vor- und Nachname (`anna.muster`, Umlaute als ae/oe/ue, Akzente weg, in der Klasse eindeutig: `anna.muster2`). Er lässt sich im Formular ändern (nur Kleinbuchstaben, Ziffern, Punkt). Bestehende Schüler erhalten ihn beim `contao:migrate` nach dem Update (`Migration\StudentUsernameMigration`).
@@ -126,7 +156,7 @@ Leicht entspricht Niveau C (Exponenten bis 6, vor der Zehnerpotenz höchstens ei
 5. **Frontend**: Inhaltselement «Online-Test (Schule)» auf einer Seite einfügen. Die Schüler melden sich mit **Benutzername und Code** an und lösen den Test. Ein Code allein genügt nicht: Stimmt eines von beidem nicht, lautet die Antwort immer «Benutzername oder Code stimmt nicht» (ohne Hinweis, ob es den Code gibt, und ohne Namen); falsche Versuche zählen für die Sperre nach zu vielen Versuchen. Gross-/Kleinschreibung, Umlaute und Akzente spielen bei der Eingabe keine Rolle (`Léa.Müller` = `lea.mueller`). Antworten werden laufend gespeichert.
 6. **Üben** (optional): Inhaltselement «Online-Test üben» einfügen, ohne Einstellungen. Die Schülerinnen und Schüler wählen ohne Code zuerst, was sie üben möchten (den Testtyp), dann einen Bereich (Kopfrechnen, Bruchrechnen, Bruch · Prozent · Dezimal, Prozent-Tabellen, Schätzaufgaben) oder «Alle Bereiche» und die Schwierigkeit Leicht (Level 1–2), Mittel (3–4) oder Anspruchsvoller (5–6). Immer neue Zufallsaufgaben. Mit «Prüfen» bei einer Aufgabe sieht das Kind, welche Felder stimmen (grün/rot), aber nicht die Lösung, und kann beliebig oft korrigieren und nochmals prüfen. Erst «Übung auswerten» ganz unten zeigt bei jeder Aufgabe Lösung und Lösungsweg; danach sind alle Eingaben und Zeichnungen gesperrt. «Andere Auswahl» steht oberhalb und unterhalb der Aufgaben. Beim Neuladen bleibt die Übung erhalten (Aufgaben, Eingaben, Prüfergebnisse, GeoGebra-Konstruktionen, Uhr, auch eine ausgewertete Übung) – gespeichert nur im Tab (`sessionStorage`). Mehrere Tabs können gleichzeitig verschiedene Übungen offen haben (bis 8 Runden pro Inhaltselement und Session). Auf dem Server wird nichts dauerhaft gespeichert.
 
-   Das Übungselement hat ein eigenes, kindgerechtes Aussehen «Mathe-Mission» (Weltraum, farbige Kacheln für Arithmetik, Algebra und Geometrie, Raketen-Fortschrittsbalken). Für jede ganz richtige Aufgabe gibt es nach «Übung auswerten» einen Stern; die Sterne zählt nur der Browser (`localStorage`, Schlüssel `st-stars`), nichts geht an den Server. Es werden keine Web-Fonts geladen. Die Testseite hat dasselbe Aussehen (Code-Eingabe, Ergebnis und Abgabeleiste im Weltraum-Look), aber keine Sterne und keinen Fortschrittsbalken.
+   Das Übungselement hat ein eigenes, kindgerechtes Aussehen «Mathe-Mission» (Weltraum, farbige Kacheln für Arithmetik, Algebra, Geometrie und MINT, Raketen-Fortschrittsbalken). Für jede ganz richtige Aufgabe gibt es nach «Übung auswerten» einen Stern; die Sterne zählt nur der Browser (`localStorage`, Schlüssel `st-stars`), nichts geht an den Server. Es werden keine Web-Fonts geladen. Die Testseite hat dasselbe Aussehen (Code-Eingabe, Ergebnis und Abgabeleiste im Weltraum-Look), aber keine Sterne und keinen Fortschrittsbalken.
 
    Läuft das Übungselement allein auf einer Seite, gibt es dafür ein Seiten-Stylesheet (Weltraum-Hintergrund über die ganze Seite, Planet und Mond, App zentriert und auf grossen Bildschirmen grösser). Einschalten im Inhaltselement (Übung und Test) mit «Ganze Seite gestalten (eigene Seite)» (Feld `tl_content.schoolTestPageStyle`, nach dem Update `contao:migrate`). Oder von Hand im Seitenlayout unter «Zusätzliche <head>-Tags»: `<link rel="stylesheet" href="/bundles/markocupiccontaoschooltest/page/mathe-mission.css">`
 7. **Arbeitsblatt drucken** (Symbol in der Testliste): der Test auf Papier zum Hineinschreiben, A4. Kopf mit Name, Datum, Punkte und Note; pro Abschnitt die Aufgaben mit Kästchen für die Ergebnisse, Brüche mit Zähler und Nenner, Prozent-Tabellen mit leeren Feldern, Winkel- und Flächenskizzen, Malkreuz, Ankreuzfelder Summen-/Produktterm. Spiegeln und Drehen auf Häuschenpapier (1 Häuschen = 5 mm), Konstruktionen ohne Häuschen im Originalmassstab, Dreieckskonstruktionen in einem leeren Feld 16 × 11 cm (zum Messen in echter Grösse beim Drucken «Tatsächliche Grösse» bzw. 100 % wählen). Die Anweisungen sind fürs Papier umgeschrieben (Geodreieck und Zirkel statt GeoGebra, keine Hinweise auf Tasten). «Lösungsblatt mitdrucken» in der Leiste hängt ein Lösungsblatt an. Mit «Gleiche Aufgaben für alle» sind es dieselben Aufgaben wie online (hat noch niemand gestartet, werden sie jetzt erzeugt und gespeichert), sonst bei jedem Öffnen neue Zufallsaufgaben. Als PDF: im Druckdialog «Als PDF speichern» (`Task\WorksheetRenderer`, `PrintController::worksheet()`).
@@ -174,7 +204,7 @@ Note = 1 + 5 · Punkte / Punkte für Note 6, gerundet auf 0.1, 0.25 oder 0.5. «
 
 Einen neuen Testtyp als Service registrieren, der `Markocupic\ContaoSchoolTest\TestType\TestTypeInterface` implementiert. Er erscheint automatisch in der Auswahl, mit eigener Palette aus `getPaletteFields()`. `generate()` liefert Abschnitte mit Aufgaben im Format von `Task\Util::num()`, `Task\Util::frac()`, Tabellen (siehe `Task\Area\PercentTableArea`) oder Zeichnungen mit Gitterpunkten (Antworttyp `points`, siehe `Task\Geometry\TransformGenerator`). Korrektur, Speicherung, Frontend und Auswertung funktionieren ohne weitere Anpassung.
 
-Soll der Typ auch im Übungsmodus erscheinen, implementiert er zusätzlich `PracticeTestTypeInterface`: Beschriftung in den vier Sprachen (`getPracticeLabels()`), wählbare Bereiche (`getPracticeTopics()`) und die Aufgaben einer Übungsrunde (`generatePractice()`). Im Frontend wählen die Kinder dann zuerst den Typ, danach Bereich und Schwierigkeit.
+Soll der Typ auch im Übungsmodus erscheinen, implementiert er zusätzlich `PracticeTestTypeInterface`: Beschriftung in den vier Sprachen (`getPracticeLabels()`), wählbare Bereiche (`getPracticeTopics()`) und die Aufgaben einer Übungsrunde (`generatePractice()`). Im Frontend wählen die Kinder dann zuerst den Typ, danach Bereich und Schwierigkeit. `getPracticeArea()` nennt den Hauptbereich der Übungsauswahl: `arithmetik`, `algebra`, `geometrie` oder `mint`.
 
 ## Installation
 

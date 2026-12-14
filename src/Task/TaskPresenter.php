@@ -19,7 +19,7 @@ namespace Markocupic\ContaoSchoolTest\Task;
  */
 final class TaskPresenter
 {
-    private const PUBLIC_ANSWER_KEYS = ['type', 'suffix', 'est', 'noWhole', 'mode', 'name', 'draw', 'fields', 'svg', 'kreuz', 'items', 'cards', 'dir'];
+    private const PUBLIC_ANSWER_KEYS = ['type', 'suffix', 'est', 'noWhole', 'mode', 'name', 'draw', 'fields', 'svg', 'kreuz', 'items', 'cards', 'dir', 'sheet'];
 
     private readonly TaskTranslator $translator;
 
@@ -53,6 +53,20 @@ final class TaskPresenter
                 // Terms: decimal comma in the prompts (French, Italian)
                 if ('terms' === $task['a']['type']) {
                     $a['fields'] = array_map(static fn (array $f): array => isset($f['prompt']) ? ['prompt' => $t->decimals((string) $f['prompt'], $lang)] + $f : $f, $a['fields']);
+                }
+
+                // Spreadsheet formulas: prompts, options and the labels of the table translated; the values of the cells that are asked for stay on the server
+                if ('formula' === $task['a']['type']) {
+                    $a['fields'] = array_map(static fn (array $f): array => ['prompt' => $t->question((string) $f['prompt'], $lang)] + (isset($f['options']) ? ['options' => array_map(static fn (string $o): string => $t->text($o, $lang), $f['options'])] : []) + $f, $a['fields']);
+                    $a['sheet'] = array_map(static fn (array $row): array => array_map(static function (array $cell) use ($t, $lang): array {
+                        unset($cell['s']);
+
+                        if (isset($cell['t']) && !isset($cell['n'])) {
+                            $cell['t'] = $t->text((string) $cell['t'], $lang);
+                        }
+
+                        return $cell;
+                    }, $row), $a['sheet']);
                 }
 
                 // Angles and areas: field names and units translated, decimal comma in the sketch
