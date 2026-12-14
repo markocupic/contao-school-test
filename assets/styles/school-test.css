@@ -275,6 +275,31 @@
 .school-test .st-kreuz td { min-width: 3.4em; height: 2.2em; padding: 2px 6px; text-align: center; border: 1px solid var(--st-line); }
 .school-test .st-kreuz tr:first-child td, .school-test .st-kreuz td:first-child { font-weight: 700; background: #f4f6fa; }
 .school-test .st-kreuz .st-tnum { width: 5ch; text-align: center; }
+/* Spreadsheet formulas (answer type "formula") */
+.school-test .st-formula, .school-test .st-formula .st-body { min-width: 0; }
+.school-test .st-xlwrap { max-width: 100%; overflow-x: auto; margin: 8px 0; }
+.school-test .st-xl { border-collapse: collapse; background: #fff; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.school-test .st-xl th { padding: 2px 8px; min-width: 2.2em; border: 1px solid var(--st-line); background: var(--st-soft); color: #667085; font-size: .75rem; font-weight: 600; text-align: center; }
+.school-test .st-xl td { padding: 3px 8px; min-width: 3.6em; height: 1.9em; border: 1px solid var(--st-line); white-space: nowrap; cursor: cell; }
+.school-test .st-xl td.st-xn { text-align: right; }
+.school-test .st-xl td.st-xh { max-width: 9em; background: var(--st-soft); font-weight: 700; line-height: 1.2; white-space: normal; vertical-align: bottom; }
+.school-test .st-xl td.st-xk, .school-test .st-xl td.st-xf { background: #fff2a8; color: #3d3400; }
+.school-test .st-xl td.st-xk { box-shadow: inset 0 0 0 2px var(--st-accent); font-weight: 700; text-align: center; }
+.school-test .st-xl td.st-xon { background: #ffdf5e; }
+.school-test .st-xfig-wrap svg { display: block; width: 210px; max-width: 100%; height: auto; margin: 6px 0; }
+.school-test .st-xfig-wrap text { font: italic 14px inherit; font-family: inherit; fill: currentColor; }
+.school-test .st-frow .st-tq { flex: 1 1 22em; white-space: normal; }
+.school-test .st-xsteps { padding-left: 0; list-style: none; }
+.school-test .st-fx { display: inline-flex; flex: 1 1 16em; max-width: 36em; overflow: hidden; border: 2px solid var(--st-line); border-radius: 10px; background: #fff; }
+.school-test .st-fx:focus-within { border-color: var(--st-accent); }
+.school-test .st-fxcell { display: flex; align-items: center; padding: 6px 10px; border-right: 1px solid var(--st-line); background: var(--st-soft); font: .85rem ui-monospace, Consolas, "Courier New", monospace; white-space: nowrap; }
+.school-test .st-fx .st-fxin { flex: 1; min-width: 8em; padding: 6px 10px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 600 1rem ui-monospace, Consolas, "Courier New", monospace; }
+.school-test .st-fx .st-fxin:focus { outline: none; box-shadow: none; }
+.school-test .st-fchoice .st-choice { flex-wrap: wrap; }
+.school-test .st-formula .st-sol code, .school-test .st-steps code { font-family: ui-monospace, Consolas, "Courier New", monospace; }
+.school-test.st-space .st-xl th, .school-test.st-space .st-xl td { border-color: #c3c9f0; }
+.school-test.st-space .st-fx { border-color: #c3c9f0; border-radius: 12px; }
+.school-test.st-space .st-fx:focus-within { border-color: var(--st-accent); box-shadow: 0 0 0 3px rgba(75, 91, 214, .2); }
 .school-test .st-note { display: block; font-size: .85rem; color: var(--st-muted, #667085); }
 
 /* Practice: check single tasks without solution */
@@ -358,7 +383,7 @@
 .school-test.st-space .st-card .st-kicker { color: #8fa0e8; }
 .school-test.st-space .st-hero h2 { color: #fff; font-size: clamp(1.8rem, 4.2vw, 2.6rem); }
 .school-test.st-space .st-intro { margin-top: 6px; color: #c9d1f5; font-size: .95rem; max-width: 62ch; }
-.school-test.st-space .st-mainnav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 0; padding: 0; border: 0; }
+.school-test.st-space .st-mainnav { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 4px 0 0; padding: 0; border: 0; }
 .school-test.st-space .st-main { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px; border: 3px solid transparent; border-radius: 20px; text-align: left; transition: transform .15s ease, box-shadow .15s ease; }
 .school-test.st-space .st-main svg { margin-bottom: 4px; }
 .school-test.st-space .st-main-name { font-family: var(--st-round); font-size: 1.15rem; font-weight: 800; }
@@ -369,6 +394,8 @@
 .school-test.st-space .st-main-algebra.on { background: #4ecdc4; color: #06302d; }
 .school-test.st-space .st-main-geometrie,
 .school-test.st-space .st-main-geometrie.on { background: #a78bfa; color: #1f0f4d; }
+.school-test.st-space .st-main-mint,
+.school-test.st-space .st-main-mint.on { background: #7bd88f; color: #0b3318; }
 .school-test.st-space .st-main:not(:disabled):hover { transform: translateY(-2px); }
 .school-test.st-space .st-main.on { border-color: var(--st-sun); transform: translateY(-3px); box-shadow: 0 8px 0 rgba(0, 0, 0, .3); }
 .school-test.st-space .st-card .st-chooselabel { color: #c9d1f5; font-weight: 800; }

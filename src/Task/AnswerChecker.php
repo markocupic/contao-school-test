@@ -38,6 +38,7 @@ final class AnswerChecker
             'rat' => $this->checkRational($a, $answer, (int) ($task['points'] ?? 1)),
             'cloze' => $this->checkCloze($a, \is_array($answer) ? $answer : []),
             'sort' => $this->checkSort($a, $answer),
+            'formula' => $this->checkFormula($a, \is_array($answer) ? $answer : []),
             default => throw new \InvalidArgumentException(\sprintf('Unknown answer type "%s".', $a['type'])),
         };
     }
@@ -230,6 +231,36 @@ final class AnswerChecker
 
             if ($r['equivalent'] && !$r['ok']) {
                 $notes[$i] = 'sum' === $v['form'] ? 'sum' : 'product';
+            }
+        }
+
+        return [...$this->result($correct), 'notes' => $notes];
+    }
+
+    /**
+     * Spreadsheet formulas and choices: a formula is right if it calculates the same as the
+     * solution (see Excel\FormulaChecker). Notes: field => why a formula is not right
+     * ("fill|I3", "fnmean|SUME|SUMME" …), translated in the browser.
+     */
+    private function checkFormula(array $a, array $raw): array
+    {
+        $checker = new Excel\FormulaChecker();
+        $correct = [];
+        $notes = [];
+
+        foreach ($a['v'] as $i => $v) {
+            $given = $raw[$i] ?? null;
+
+            if (isset($v['choice'])) {
+                $correct[$i] = \is_scalar($given) && '' !== (string) $given && (int) $given === $v['choice'];
+                continue;
+            }
+
+            $r = $checker->check($a, $i, \is_scalar($given) ? (string) $given : null);
+            $correct[$i] = $r['ok'];
+
+            if (null !== $r['note']) {
+                $notes[$i] = $r['note'];
             }
         }
 
