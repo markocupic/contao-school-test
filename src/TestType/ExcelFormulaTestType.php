@@ -43,7 +43,7 @@ final class ExcelFormulaTestType implements PracticeTestTypeInterface, TaskKinds
         'gemischt' => 'Alle Themen gemischt',
     ];
 
-    public const INSTRUCTION = 'Schreibe zu jeder gelben Zelle die Formel in das Feld. Eine Formel beginnt mit =. Argumente trennst du mit Strichpunkt, Dezimalzahlen schreibst du mit Punkt. Ein Klick auf eine Zelle fügt ihren Namen ein. Steht beim Feld ein Bereich wie F2 bis F7, wird deine Formel nach unten ausgefüllt.';
+    public const INSTRUCTION = 'Schreibe zu jeder gelben Zelle die Formel in das Feld. Eine Formel beginnt mit =. Argumente trennst du mit Strichpunkt, Dezimalzahlen schreibst du mit Punkt. Ein Klick auf eine Zelle fügt ihren Namen ein, Ziehen mit der Maus über mehrere Zellen einen Bereich wie B2:B10. Steht beim Feld ein Bereich wie F2 bis F7, wird deine Formel nach unten ausgefüllt.';
 
     public const INSTRUCTION_CHOICE = 'Wähle die richtige Antwort.';
 

@@ -776,7 +776,8 @@
         return `<li class="st-task st-wide st-terms st-formula" data-task="${t.id}"${false === a.assist ? ' data-assist="0"' : ''}><span class="st-nr">${ti + 1}</span><div class="st-body"><span class="st-q">${t.q}</span>${a.svg ? `<div class="st-xfig-wrap">${a.svg}</div>` : ''}<div class="st-xlwrap"><table class="st-xl">${head}${body}</table></div><div class="st-tfields">${fields}</div>${false === a.assist ? '' : `<div class="st-fxpop" id="st-fxpop-${t.id}" hidden></div>`}</div></li>`;
     }
 
-    // A click on a cell writes its name into the formula used last; the cells of that formula are marked.
+    // A click on a cell writes its name into the formula used last, dragging over cells (or Shift + click) a range
+    // such as B2:B10; the cells of that formula are marked.
     // While a formula is typed: functions that fit, the arguments of the function and the cells it refers to.
     function mountFormulas(root) {
         root.querySelectorAll('.st-formula:not([data-fx])').forEach((li) => {
@@ -933,27 +934,131 @@
                 inp.addEventListener('click', () => update(inp));
             });
 
+            // The field a cell goes into: the formula used last, for a yellow cell its own field if none was used yet
+            const target = (td) => {
+                const inp = undefined !== td.dataset.f && !last ? inputs.find((x) => x.dataset.col === td.dataset.f) : (last || inputs[0]);
+
+                return inp && !inp.disabled && !inp.readOnly ? inp : null;
+            };
+
+            // Text from `at` on, `len` characters long, is replaced; the cursor stands behind it
+            const write = (inp, at, len, text) => {
+                inp.value = inp.value.slice(0, at) + text + inp.value.slice(at + len);
+                inp.focus();
+                inp.setSelectionRange(at + text.length, at + text.length);
+                inp.dispatchEvent(new Event('input', {bubbles: true}));
+
+                return {inp, at, text};
+            };
+
+            // A new reference at the cursor (a selection is replaced); an empty field gets its =
+            const insert = (inp, text) => {
+                if ('' === inp.value) {
+                    inp.value = '=';
+                }
+
+                const focused = document.activeElement === inp;
+                const start = focused ? (inp.selectionStart ?? inp.value.length) : inp.value.length;
+                const end = focused ? (inp.selectionEnd ?? inp.value.length) : inp.value.length;
+
+                return write(inp, start, end - start, text);
+            };
+
+            // B10 and B2 give B2:B10, a cell with itself stays a cell
+            const span = (from, to) => {
+                const split = (cell) => {
+                    const m = /^([A-Z]+)(\d+)$/.exec(cell);
+
+                    return [[...m[1]].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0), +m[2]];
+                };
+                const [c1, r1] = split(from);
+                const [c2, r2] = split(to);
+                const first = colName(Math.min(c1, c2)) + Math.min(r1, r2);
+                const second = colName(Math.max(c1, c2)) + Math.max(r1, r2);
+
+                return first === second ? first : `${first}:${second}`;
+            };
+
+            // What was inserted last: dragging and Shift + click turn it into a range, as long as it still stands there
+            let put = null;
+            let anchor = null;
+            let dragging = false;
+            let byPointer = false;
+            const stands = (inp) => put && put.inp === inp && inp.value.substr(put.at, put.text.length) === put.text;
+
+            const extend = (td) => {
+                if (stands(put.inp)) {
+                    const text = span(anchor, td.dataset.cell);
+
+                    if (text !== put.text) {
+                        put = write(put.inp, put.at, put.text.length, text);
+                    }
+                }
+            };
+
+            const table = li.querySelector('.st-xl');
+
+            const move = (e) => {
+                const td = document.elementFromPoint(e.clientX, e.clientY)?.closest('td[data-cell]');
+
+                if (dragging && td && table.contains(td)) {
+                    extend(td);
+                }
+            };
+
+            const drop = () => {
+                dragging = false;
+                document.removeEventListener('pointermove', move);
+                document.removeEventListener('pointerup', drop);
+                document.removeEventListener('pointercancel', drop);
+            };
+
             li.querySelectorAll('td[data-cell]').forEach((td) => {
                 // Keep the focus (and the cursor position) in the formula
                 td.addEventListener('mousedown', (e) => e.preventDefault());
-                td.addEventListener('click', () => {
-                    const inp = undefined !== td.dataset.f && !last ? inputs.find((x) => x.dataset.col === td.dataset.f) : (last || inputs[0]);
 
-                    if (!inp || inp.disabled) {
+                // Mouse and pen: the cell is inserted when the button goes down, dragging makes a range of it.
+                // A finger scrolls the table, there a tap inserts the cell (click).
+                td.addEventListener('pointerdown', (e) => {
+                    byPointer = false;
+
+                    if ('touch' === e.pointerType || 0 !== e.button) {
                         return;
                     }
 
-                    if ('' === inp.value) {
-                        inp.value = '=';
+                    const inp = target(td);
+                    byPointer = true;
+
+                    if (!inp) {
+                        return;
                     }
 
-                    const focused = document.activeElement === inp;
-                    const start = focused ? (inp.selectionStart ?? inp.value.length) : inp.value.length;
-                    const end = focused ? (inp.selectionEnd ?? inp.value.length) : inp.value.length;
-                    inp.value = inp.value.slice(0, start) + td.dataset.cell + inp.value.slice(end);
-                    inp.focus();
-                    inp.setSelectionRange(start + td.dataset.cell.length, start + td.dataset.cell.length);
-                    inp.dispatchEvent(new Event('input', {bubbles: true}));
+                    // Shift + click: only right after the cell was inserted, not after typing on
+                    if (e.shiftKey && anchor && stands(inp) && (document.activeElement !== inp || inp.selectionStart === put.at + put.text.length)) {
+                        extend(td);
+
+                        return;
+                    }
+
+                    anchor = td.dataset.cell;
+                    put = insert(inp, anchor);
+                    dragging = true;
+                    document.addEventListener('pointermove', move);
+                    document.addEventListener('pointerup', drop);
+                    document.addEventListener('pointercancel', drop);
+                });
+
+                td.addEventListener('click', () => {
+                    const inp = target(td);
+
+                    if (byPointer || !inp) {
+                        byPointer = false;
+
+                        return;
+                    }
+
+                    anchor = td.dataset.cell;
+                    put = insert(inp, anchor);
                 });
             });
         });

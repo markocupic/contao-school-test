@@ -114,7 +114,7 @@ Achter Testtyp: **Zehnerpotenzen und wissenschaftliche Schreibweise** (Arithmeti
 Leicht entspricht Niveau C (Exponenten bis 6, vor der Zehnerpotenz höchstens eine Dezimale wie 2.5 · 10⁴), Mittel und Anspruchsvoller Niveau B und A (grössere Exponenten, zwei bis drei Dezimalen, nicht normierte Schreibweisen, negative Zahlen beim Ordnen). Jedes Feld gibt einen Punkt, auch die Felder im Exponenten; gewertet wird der Zahlenwert (2.50 = 2.5, 1'000 = 1000, Komma und Minus «−» gehen auch). Beim Ordnen gibt jedes richtig geordnete Nachbarpaar einen Punkt (gleiche Zahlen in beliebiger Reihenfolge); wer die Karten nie bewegt, bekommt keinen Punkt. Auf dem Arbeitsblatt tragen die Kinder die Buchstaben der Karten in der richtigen Reihenfolge ein.
 
 
-Neunter Testtyp: **Excel-Formeln** (MINT). Jede Aufgabe zeigt eine kleine Tabelle mit Spaltenbuchstaben und Zeilennummern. Zu jeder gelben Zelle schreiben die Kinder die Formel in ein Feld (ein Klick auf eine Zelle fügt ihren Namen ein). Die Zahlen sind bei jeder Aufgabe neu.
+Neunter Testtyp: **Excel-Formeln** (MINT). Jede Aufgabe zeigt eine kleine Tabelle mit Spaltenbuchstaben und Zeilennummern. Zu jeder gelben Zelle schreiben die Kinder die Formel in ein Feld (ein Klick auf eine Zelle fügt ihren Namen ein, Ziehen mit der Maus über mehrere Zellen oder Umschalt + Klick einen Bereich wie `B2:B10`; auf dem Tablet fügt ein Tipp eine Zelle ein). Die Zahlen sind bei jeder Aufgabe neu.
 
 | Bereich | Aufgaben |
 |---|---|
