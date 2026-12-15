@@ -19,7 +19,7 @@ namespace Markocupic\ContaoSchoolTest\Task;
  */
 final class TaskPresenter
 {
-    private const PUBLIC_ANSWER_KEYS = ['type', 'suffix', 'est', 'noWhole', 'mode', 'name', 'draw', 'fields', 'svg', 'kreuz', 'items', 'cards', 'dir', 'sheet'];
+    private const PUBLIC_ANSWER_KEYS = ['type', 'suffix', 'est', 'noWhole', 'mode', 'name', 'draw', 'fields', 'svg', 'kreuz', 'items', 'cards', 'dir', 'sheet', 'assist'];
 
     private readonly TaskTranslator $translator;
 

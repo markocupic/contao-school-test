@@ -191,6 +191,14 @@ $GLOBALS['TL_DCA']['tl_st_test'] = [
             'eval' => ['tl_class' => 'clr'],
             'sql' => "varchar(8) NOT NULL default 'all'",
         ],
+        'excelAssist' => [
+            // Excel-Formeln: list of functions, arguments and coloured references while typing (whole test)
+            'inputType' => 'checkbox',
+            'exclude' => true,
+            'default' => true,
+            'eval' => ['tl_class' => 'clr w50 m12'],
+            'sql' => ['type' => 'boolean', 'default' => true],
+        ],
         'sameTasks' => [
             'inputType' => 'checkbox',
             'exclude' => true,

@@ -66,7 +66,7 @@ final class ExcelFormulaTestType implements PracticeTestTypeInterface, TaskKinds
 
     public function getPaletteFields(): string
     {
-        return '{config_legend},taskCounts';
+        return '{config_legend},excelAssist,taskCounts';
     }
 
     public function generate(array $test): array
@@ -75,6 +75,19 @@ final class ExcelFormulaTestType implements PracticeTestTypeInterface, TaskKinds
 
         foreach (TaskCounts::rows($test, $this) as ['kind' => $kind, 'count' => $count, 'difficulty' => $difficulty]) {
             $sections[] = $this->section((string) $kind, $this->many((string) $kind, $this->difficulty($difficulty), $count));
+        }
+
+        // tl_st_test.excelAssist switched off: no help while typing (a test without the field keeps it, as Excel has it too)
+        if (\array_key_exists('excelAssist', $test) && !$test['excelAssist']) {
+            foreach ($sections as &$section) {
+                foreach ($section['tasks'] as &$task) {
+                    if ('formula' === $task['a']['type']) {
+                        $task['a']['assist'] = false;
+                    }
+                }
+                unset($task);
+            }
+            unset($section);
         }
 
         return $sections;

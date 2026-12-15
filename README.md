@@ -141,6 +141,14 @@ Gewertet wird nicht der Text der Formel, sondern was sie rechnet (`Task/Excel/Fo
 
 Beim Üben sagt «Prüfen», woran es liegt: fehlendes Gleichheitszeichen, Klammern, unbekannte Funktion («Meinst du MITTELWERT?»), fester Bezug, das Resultat der eigenen Formel.
 
+Beim Tippen hilft das Formelfeld wie Excel (`assets/js/school-test.js`, `FX`):
+
+- Nach `=MIT` erscheint eine Liste der passenden Funktionen mit einer Zeile Beschreibung. Pfeiltasten wählen, Tab (oder Enter nach den Pfeiltasten, ein Klick, ein Tipp) setzt `MITTELWERT(` ein, Esc schliesst die Liste.
+- In der Klammer steht darunter, was die Funktion erwartet, zum Beispiel `MITTELWERTWENNS(Mittelwert_Bereich; Kriterien_Bereich1; Kriterien1; …)`. Das Argument, in dem der Cursor steht, ist hervorgehoben.
+- Die Zellen und Bereiche der Formel sind in der Tabelle farbig umrandet.
+
+Die Liste enthält genau die Funktionen, die der Rechner kennt (ein Unit-Test vergleicht beide Listen). Beim Üben ist die Hilfe immer an. Im Test schaltet «Eingabehilfe wie in Excel» (`tl_st_test.excelAssist`, Standard: an) sie für den ganzen Test aus; das gilt für Aufgaben, die danach erzeugt werden.
+
 Die Formeln liest ein eigener Rechner (`Task/Excel/FormulaParser`, `FormulaEvaluator`), es wird nichts von aussen geladen. Er kennt rund 30 Funktionen mit ihrem deutschen und englischen Namen (SUMME/SUM, MITTELWERT/AVERAGE, RUNDEN/ROUND, VRUNDEN/MROUND, WURZEL/SQRT, RANG/RANK, die WENNS-Funktionen …). Argumente trennt man mit Strichpunkt (ein Komma geht auch), Dezimalzahlen schreibt man mit Punkt. In Französisch, Italienisch und Englisch sind die Aufgabentexte übersetzt, die Funktionsnamen bleiben deutsch oder englisch. Formatieren, Diagramme erstellen und Sortieren lassen sich so nicht prüfen; dazu gibt es Auswahlfragen.
 
 
