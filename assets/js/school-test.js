@@ -47,7 +47,7 @@
     };
     const I18N = {
         de: {
-            main_mint: 'MINT', sub_mint: 'Raumstation der Tabellen', fxTo: 'bis', note_fmtquote: '«{0}» ist Text und gehört in Anführungszeichen: "{0}".', note_fmtnone: 'Im Format fehlt der Platzhalter für die Zahl, zum Beispiel 0.00.', note_fmtformula: 'Ein Zahlenformat ist keine Formel: Es beginnt nicht mit =.', note_fmtsyntax: 'Dieses Zahlenformat lässt sich nicht lesen.', note_fmtchar: 'Das Zeichen «{0}» kenne ich in einem Zahlenformat nicht.', note_fmtsep: 'Das Tausendertrennzeichen steht zwischen den Ziffern, zum Beispiel #\'##0.', note_fmtvalue: 'Mit deinem Format zeigt die Zelle «{0}».', note_fmtother: 'Bei der Zahl {0} zeigt dein Format «{1}».', fmtInsert: '{0} einfügen (hochgestellt)', fmtLabel: 'Zahlenformat für {0}', fmtBad: 'Dieses Format lässt sich nicht lesen', fxFunctions: 'Funktionen', fxLabel: 'Formel für {0}', note_noeq: 'Eine Formel beginnt mit einem Gleichheitszeichen =.', note_syntax: 'Diese Formel lässt sich nicht lesen.', note_incomplete: 'Die Formel ist unvollständig.', note_paren: 'Die Klammern stimmen nicht: Jede Klammer muss geöffnet und wieder geschlossen werden.', note_unexpected: 'Mit «{0}» stimmt etwas nicht. Fehlt ein Rechenzeichen oder ein Strichpunkt?', note_quote: 'Ein Anführungszeichen " wird nicht geschlossen.', note_char: 'Das Zeichen «{0}» gehört nicht in eine Formel.', note_range: 'Nach dem Doppelpunkt fehlt das Ende des Bereichs, zum Beispiel B2:B9.', note_word: '«{0}» ist weder eine Zahl noch eine Zelle. Text gehört in Anführungszeichen, nach einem Funktionsnamen folgt eine Klammer.', note_fn: 'Die Funktion {0} gibt es nicht.', note_fnmean: 'Die Funktion {0} gibt es nicht. Meinst du {1}?', note_args: 'Der Funktion {0} fehlen Angaben in der Klammer.', note_pairs: '{0} braucht immer Paare aus Bereich und Kriterium.', note_ranges: 'In {0} müssen alle Bereiche gleich gross sein.', note_text: 'Mit dem Text «{0}» kann man nicht rechnen.', note_div0: 'Division durch null.', note_sqrt: 'Aus einer negativen Zahl lässt sich keine Wurzel ziehen.', note_const: 'Das Resultat stimmt nur bei diesen Zahlen. Verwende Zellbezüge statt eingetippter Zahlen.', note_fill: 'In der ersten Zelle stimmt es. Nach dem Ausfüllen nach unten stimmt es in {0} nicht mehr: Welcher Bezug muss fest bleiben ($)?', note_must: 'Das Resultat stimmt. Verlangt ist aber die Funktion {0}.', note_value: 'Deine Formel ergibt {0}.', note_wrong: 'Das ist noch nicht das gesuchte Resultat.',
+            main_mint: 'MINT', sub_mint: 'Raumstation der Tabellen', fxTo: 'bis', note_fmtquote: '«{0}» ist Text und gehört in Anführungszeichen: "{0}".', note_fmtnone: 'Im Format fehlt der Platzhalter für die Zahl, zum Beispiel 0.00.', note_fmtformula: 'Ein Zahlenformat ist keine Formel: Es beginnt nicht mit =.', note_fmtsyntax: 'Dieses Zahlenformat lässt sich nicht lesen.', note_fmtchar: 'Das Zeichen «{0}» kenne ich in einem Zahlenformat nicht.', note_fmtsep: 'Das Tausendertrennzeichen steht zwischen den Ziffern, zum Beispiel #\'##0.', note_fmtvalue: 'Mit deinem Format zeigt die Zelle «{0}».', note_fmtother: 'Bei der Zahl {0} zeigt dein Format «{1}».', fmtInsert: '{0} einfügen (hochgestellt)', fmtLabel: 'Zahlenformat für {0}', fmtBad: 'Dieses Format lässt sich nicht lesen', fxSyntax: 'Syntaxfehler!', fxFunctions: 'Funktionen', fxLabel: 'Formel für {0}', note_noeq: 'Eine Formel beginnt mit einem Gleichheitszeichen =.', note_syntax: 'Diese Formel lässt sich nicht lesen.', note_incomplete: 'Die Formel ist unvollständig.', note_paren: 'Die Klammern stimmen nicht: Jede Klammer muss geöffnet und wieder geschlossen werden.', note_unexpected: 'Mit «{0}» stimmt etwas nicht. Fehlt ein Rechenzeichen oder ein Strichpunkt?', note_quote: 'Ein Anführungszeichen " wird nicht geschlossen.', note_char: 'Das Zeichen «{0}» gehört nicht in eine Formel.', note_range: 'Nach dem Doppelpunkt fehlt das Ende des Bereichs, zum Beispiel B2:B9.', note_word: '«{0}» ist weder eine Zahl noch eine Zelle. Text gehört in Anführungszeichen, nach einem Funktionsnamen folgt eine Klammer.', note_fn: 'Die Funktion {0} gibt es nicht.', note_fnmean: 'Die Funktion {0} gibt es nicht. Meinst du {1}?', note_args: 'Der Funktion {0} fehlen Angaben in der Klammer.', note_pairs: '{0} braucht immer Paare aus Bereich und Kriterium.', note_ranges: 'In {0} müssen alle Bereiche gleich gross sein.', note_text: 'Mit dem Text «{0}» kann man nicht rechnen.', note_div0: 'Division durch null.', note_sqrt: 'Aus einer negativen Zahl lässt sich keine Wurzel ziehen.', note_const: 'Das Resultat stimmt nur bei diesen Zahlen. Verwende Zellbezüge statt eingetippter Zahlen.', note_fill: 'In der ersten Zelle stimmt es. Nach dem Ausfüllen nach unten stimmt es in {0} nicht mehr: Welcher Bezug muss fest bleiben ($)?', note_must: 'Das Resultat stimmt. Verlangt ist aber die Funktion {0}.', note_value: 'Deine Formel ergibt {0}.', note_wrong: 'Das ist noch nicht das gesuchte Resultat.',
             chooseMain: 'Was möchtest du üben?', chooseType: 'Thema', main_arithmetik: 'Arithmetik', main_algebra: 'Algebra', main_geometrie: 'Geometrie',
             chooseArea: 'Bereich', chooseLevel: 'Schwierigkeit', easy: 'Leicht', medium: 'Mittel', hard: 'Anspruchsvoller',
             missionTitle: 'Wohin fliegst du heute?', missionStart: 'Mission starten', sub_arithmetik: 'Planet der Zahlen', sub_algebra: 'Mond der Gleichungen', sub_geometrie: 'Formen-Galaxie', stars: '{0} Sterne', starsOne: '1 Stern', starsRound: 'Sterne in dieser Übung', progress: 'Fortschritt', landing: 'Noch {0} Aufgaben bis zur Landung', landingOne: 'Noch 1 Aufgabe bis zur Landung', landed: 'Alles ausgefüllt: bereit zur Landung!', landedDone: 'Gelandet!',
@@ -89,7 +89,7 @@
             vertices: 'Ecken', triHint: 'Die ersten drei Punkte heissen A, B und C. Willst du einem anderen Punkt einen dieser Namen geben, klicke zuerst auf A, B oder C und dann auf den Punkt. Zeichne zum Schluss die drei Seiten als Strecken. Hilfslinien darfst du löschen oder ausblenden, die Ecken bleiben.', measuresRight: '{0} von {1} Massen stimmen:', yours: 'bei dir {0}', sidesOk: 'Die drei Seiten sind als Strecken gezeichnet.', sidesBad: 'Zeichne die drei Seiten als Strecken.', solutionTri: 'Die Lösung ist grün gestrichelt auf deine Seite AB gelegt.',
         },
         fr: {
-            main_mint: 'MINT', sub_mint: 'Station des tableaux', fxTo: 'à', note_fmtquote: '«&nbsp;{0}&nbsp;» est du texte et se met entre guillemets&nbsp;: "{0}".', note_fmtnone: 'Il manque dans le format l’emplacement du nombre, par exemple 0.00.', note_fmtformula: 'Un format de nombre n’est pas une formule&nbsp;: il ne commence pas par =.', note_fmtsyntax: 'Ce format de nombre est illisible.', note_fmtchar: 'Le caractère «&nbsp;{0}&nbsp;» n’est pas connu dans un format de nombre.', note_fmtsep: 'Le séparateur de milliers se place entre les chiffres, par exemple #\'##0.', note_fmtvalue: 'Avec ton format, la cellule affiche «&nbsp;{0}&nbsp;».', note_fmtother: 'Pour le nombre {0}, ton format affiche «&nbsp;{1}&nbsp;».', fmtInsert: 'Insérer {0} (exposant)', fmtLabel: 'Format de nombre pour {0}', fmtBad: 'Ce format est illisible', fxFunctions: 'Fonctions', fxLabel: 'Formule pour {0}', note_noeq: 'Une formule commence par le signe égal =.', note_syntax: 'Cette formule est illisible.', note_incomplete: 'La formule est incomplète.', note_paren: 'Les parenthèses ne sont pas correctes : chaque parenthèse doit être ouverte et refermée.', note_unexpected: 'Quelque chose ne va pas avec «{0}». Manque-t-il un signe d’opération ou un point-virgule ?', note_quote: 'Un guillemet " n’est pas refermé.', note_char: 'Le caractère «{0}» n’a pas sa place dans une formule.', note_range: 'Après les deux-points, il manque la fin de la plage, par exemple B2:B9.', note_word: '«{0}» n’est ni un nombre ni une cellule. Le texte s’écrit entre guillemets, un nom de fonction est suivi d’une parenthèse.', note_fn: 'La fonction {0} n’existe pas.', note_fnmean: 'La fonction {0} n’existe pas. Veux-tu dire {1} ?', note_args: 'Il manque des arguments à la fonction {0}.', note_pairs: '{0} a toujours besoin de paires plage et critère.', note_ranges: 'Dans {0}, toutes les plages doivent avoir la même taille.', note_text: 'On ne peut pas calculer avec le texte «{0}».', note_div0: 'Division par zéro.', note_sqrt: 'On ne peut pas extraire la racine d’un nombre négatif.', note_const: 'Le résultat n’est juste qu’avec ces nombres. Utilise des références de cellules au lieu de nombres tapés.', note_fill: 'C’est juste dans la première cellule. Après la recopie vers le bas, ce n’est plus juste en {0} : quelle référence doit rester fixe ($) ?', note_must: 'Le résultat est juste. Mais il faut utiliser la fonction {0}.', note_value: 'Ta formule donne {0}.', note_wrong: 'Ce n’est pas encore le résultat cherché.',
+            main_mint: 'MINT', sub_mint: 'Station des tableaux', fxTo: 'à', note_fmtquote: '«&nbsp;{0}&nbsp;» est du texte et se met entre guillemets&nbsp;: "{0}".', note_fmtnone: 'Il manque dans le format l’emplacement du nombre, par exemple 0.00.', note_fmtformula: 'Un format de nombre n’est pas une formule&nbsp;: il ne commence pas par =.', note_fmtsyntax: 'Ce format de nombre est illisible.', note_fmtchar: 'Le caractère «&nbsp;{0}&nbsp;» n’est pas connu dans un format de nombre.', note_fmtsep: 'Le séparateur de milliers se place entre les chiffres, par exemple #\'##0.', note_fmtvalue: 'Avec ton format, la cellule affiche «&nbsp;{0}&nbsp;».', note_fmtother: 'Pour le nombre {0}, ton format affiche «&nbsp;{1}&nbsp;».', fmtInsert: 'Insérer {0} (exposant)', fmtLabel: 'Format de nombre pour {0}', fmtBad: 'Ce format est illisible', fxSyntax: 'Erreur de syntaxe!', fxFunctions: 'Fonctions', fxLabel: 'Formule pour {0}', note_noeq: 'Une formule commence par le signe égal =.', note_syntax: 'Cette formule est illisible.', note_incomplete: 'La formule est incomplète.', note_paren: 'Les parenthèses ne sont pas correctes : chaque parenthèse doit être ouverte et refermée.', note_unexpected: 'Quelque chose ne va pas avec «{0}». Manque-t-il un signe d’opération ou un point-virgule ?', note_quote: 'Un guillemet " n’est pas refermé.', note_char: 'Le caractère «{0}» n’a pas sa place dans une formule.', note_range: 'Après les deux-points, il manque la fin de la plage, par exemple B2:B9.', note_word: '«{0}» n’est ni un nombre ni une cellule. Le texte s’écrit entre guillemets, un nom de fonction est suivi d’une parenthèse.', note_fn: 'La fonction {0} n’existe pas.', note_fnmean: 'La fonction {0} n’existe pas. Veux-tu dire {1} ?', note_args: 'Il manque des arguments à la fonction {0}.', note_pairs: '{0} a toujours besoin de paires plage et critère.', note_ranges: 'Dans {0}, toutes les plages doivent avoir la même taille.', note_text: 'On ne peut pas calculer avec le texte «{0}».', note_div0: 'Division par zéro.', note_sqrt: 'On ne peut pas extraire la racine d’un nombre négatif.', note_const: 'Le résultat n’est juste qu’avec ces nombres. Utilise des références de cellules au lieu de nombres tapés.', note_fill: 'C’est juste dans la première cellule. Après la recopie vers le bas, ce n’est plus juste en {0} : quelle référence doit rester fixe ($) ?', note_must: 'Le résultat est juste. Mais il faut utiliser la fonction {0}.', note_value: 'Ta formule donne {0}.', note_wrong: 'Ce n’est pas encore le résultat cherché.',
             chooseMain: 'Que veux-tu travailler ?', chooseType: 'Thème', main_arithmetik: 'Arithmétique', main_algebra: 'Algèbre', main_geometrie: 'Géométrie',
             chooseArea: 'Domaine', chooseLevel: 'Difficulté', easy: 'Facile', medium: 'Moyen', hard: 'Exigeant',
             missionTitle: 'Où voles-tu aujourd’hui&nbsp;?', missionStart: 'Lancer la mission', sub_arithmetik: 'Planète des nombres', sub_algebra: 'Lune des équations', sub_geometrie: 'Galaxie des formes', stars: '{0} étoiles', starsOne: '1 étoile', starsRound: 'Étoiles de cet entraînement', progress: 'Progression', landing: 'Encore {0} tâches avant l’atterrissage', landingOne: 'Encore 1 tâche avant l’atterrissage', landed: 'Tout est rempli&nbsp;: prêt pour l’atterrissage&nbsp;!', landedDone: 'Atterri&nbsp;!',
@@ -131,7 +131,7 @@
             vertices: 'Sommets', triHint: 'Les trois premiers points s’appellent A, B et C. Pour donner un de ces noms à un autre point, clique d’abord sur A, B ou C, puis sur le point. Pour finir, trace les trois côtés comme segments. Tu peux effacer ou masquer les lignes de construction, les sommets restent.', measuresRight: '{0} mesures sur {1} sont justes&nbsp;:', yours: 'chez toi {0}', sidesOk: 'Les trois côtés sont tracés comme segments.', sidesBad: 'Trace les trois côtés comme segments.', solutionTri: 'La solution est tracée en vert pointillé sur ton côté AB.',
         },
         it: {
-            main_mint: 'MINT', sub_mint: 'Stazione delle tabelle', fxTo: 'fino a', note_fmtquote: '«{0}» è testo e va tra virgolette: "{0}".', note_fmtnone: 'Nel formato manca il segnaposto del numero, ad esempio 0.00.', note_fmtformula: 'Un formato numerico non è una formula: non inizia con =.', note_fmtsyntax: 'Questo formato numerico non si riesce a leggere.', note_fmtchar: 'Il carattere «{0}» non è noto in un formato numerico.', note_fmtsep: 'Il separatore delle migliaia sta tra le cifre, ad esempio #\'##0.', note_fmtvalue: 'Con il tuo formato la cella mostra «{0}».', note_fmtother: 'Con il numero {0} il tuo formato mostra «{1}».', fmtInsert: 'Inserisci {0} (apice)', fmtLabel: 'Formato numerico per {0}', fmtBad: 'Questo formato non si riesce a leggere', fxFunctions: 'Funzioni', fxLabel: 'Formula per {0}', note_noeq: 'Una formula inizia con il segno di uguale =.', note_syntax: 'Questa formula non si riesce a leggere.', note_incomplete: 'La formula è incompleta.', note_paren: 'Le parentesi non tornano: ogni parentesi va aperta e richiusa.', note_unexpected: 'Con «{0}» c’è qualcosa che non va. Manca un segno di operazione o un punto e virgola?', note_quote: 'Una virgoletta " non viene chiusa.', note_char: 'Il carattere «{0}» non fa parte di una formula.', note_range: 'Dopo i due punti manca la fine dell’intervallo, per esempio B2:B9.', note_word: '«{0}» non è né un numero né una cella. Il testo va tra virgolette, dopo il nome di una funzione segue una parentesi.', note_fn: 'La funzione {0} non esiste.', note_fnmean: 'La funzione {0} non esiste. Intendi {1}?', note_args: 'Alla funzione {0} mancano degli argomenti.', note_pairs: '{0} ha sempre bisogno di coppie di intervallo e criterio.', note_ranges: 'In {0} tutti gli intervalli devono avere la stessa grandezza.', note_text: 'Con il testo «{0}» non si può calcolare.', note_div0: 'Divisione per zero.', note_sqrt: 'Non si può estrarre la radice di un numero negativo.', note_const: 'Il risultato è giusto solo con questi numeri. Usa i riferimenti alle celle invece dei numeri scritti.', note_fill: 'Nella prima cella è giusto. Dopo aver copiato verso il basso non è più giusto in {0}: quale riferimento deve restare fisso ($)?', note_must: 'Il risultato è giusto. È richiesta però la funzione {0}.', note_value: 'La tua formula dà {0}.', note_wrong: 'Non è ancora il risultato cercato.',
+            main_mint: 'MINT', sub_mint: 'Stazione delle tabelle', fxTo: 'fino a', note_fmtquote: '«{0}» è testo e va tra virgolette: "{0}".', note_fmtnone: 'Nel formato manca il segnaposto del numero, ad esempio 0.00.', note_fmtformula: 'Un formato numerico non è una formula: non inizia con =.', note_fmtsyntax: 'Questo formato numerico non si riesce a leggere.', note_fmtchar: 'Il carattere «{0}» non è noto in un formato numerico.', note_fmtsep: 'Il separatore delle migliaia sta tra le cifre, ad esempio #\'##0.', note_fmtvalue: 'Con il tuo formato la cella mostra «{0}».', note_fmtother: 'Con il numero {0} il tuo formato mostra «{1}».', fmtInsert: 'Inserisci {0} (apice)', fmtLabel: 'Formato numerico per {0}', fmtBad: 'Questo formato non si riesce a leggere', fxSyntax: 'Errore di sintassi!', fxFunctions: 'Funzioni', fxLabel: 'Formula per {0}', note_noeq: 'Una formula inizia con il segno di uguale =.', note_syntax: 'Questa formula non si riesce a leggere.', note_incomplete: 'La formula è incompleta.', note_paren: 'Le parentesi non tornano: ogni parentesi va aperta e richiusa.', note_unexpected: 'Con «{0}» c’è qualcosa che non va. Manca un segno di operazione o un punto e virgola?', note_quote: 'Una virgoletta " non viene chiusa.', note_char: 'Il carattere «{0}» non fa parte di una formula.', note_range: 'Dopo i due punti manca la fine dell’intervallo, per esempio B2:B9.', note_word: '«{0}» non è né un numero né una cella. Il testo va tra virgolette, dopo il nome di una funzione segue una parentesi.', note_fn: 'La funzione {0} non esiste.', note_fnmean: 'La funzione {0} non esiste. Intendi {1}?', note_args: 'Alla funzione {0} mancano degli argomenti.', note_pairs: '{0} ha sempre bisogno di coppie di intervallo e criterio.', note_ranges: 'In {0} tutti gli intervalli devono avere la stessa grandezza.', note_text: 'Con il testo «{0}» non si può calcolare.', note_div0: 'Divisione per zero.', note_sqrt: 'Non si può estrarre la radice di un numero negativo.', note_const: 'Il risultato è giusto solo con questi numeri. Usa i riferimenti alle celle invece dei numeri scritti.', note_fill: 'Nella prima cella è giusto. Dopo aver copiato verso il basso non è più giusto in {0}: quale riferimento deve restare fisso ($)?', note_must: 'Il risultato è giusto. È richiesta però la funzione {0}.', note_value: 'La tua formula dà {0}.', note_wrong: 'Non è ancora il risultato cercato.',
             chooseMain: 'Cosa vuoi esercitare?', chooseType: 'Tema', main_arithmetik: 'Aritmetica', main_algebra: 'Algebra', main_geometrie: 'Geometria',
             chooseArea: 'Campo', chooseLevel: 'Difficoltà', easy: 'Facile', medium: 'Medio', hard: 'Impegnativo',
             missionTitle: 'Dove voli oggi?', missionStart: 'Avvia la missione', sub_arithmetik: 'Pianeta dei numeri', sub_algebra: 'Luna delle equazioni', sub_geometrie: 'Galassia delle forme', stars: '{0} stelle', starsOne: '1 stella', starsRound: 'Stelle di questo esercizio', progress: 'Avanzamento', landing: 'Ancora {0} esercizi prima dell’atterraggio', landingOne: 'Ancora 1 esercizio prima dell’atterraggio', landed: 'Tutto compilato: pronti all’atterraggio!', landedDone: 'Atterrati!',
@@ -173,7 +173,7 @@
             vertices: 'Vertici', triHint: 'I primi tre punti si chiamano A, B e C. Per dare uno di questi nomi a un altro punto, clicca prima su A, B o C e poi sul punto. Alla fine traccia i tre lati come segmenti. Puoi cancellare o nascondere le linee di costruzione, i vertici restano.', measuresRight: '{0} misure su {1} sono giuste:', yours: 'da te {0}', sidesOk: 'I tre lati sono tracciati come segmenti.', sidesBad: 'Traccia i tre lati come segmenti.', solutionTri: 'La soluzione è disegnata in verde tratteggiato sul tuo lato AB.',
         },
         en: {
-            main_mint: 'STEM', sub_mint: 'Spreadsheet station', fxTo: 'to', note_fmtquote: '“{0}” is text and goes in quotation marks: "{0}".', note_fmtnone: 'The format has no placeholder for the number, for example 0.00.', note_fmtformula: 'A number format is not a formula: it does not start with =.', note_fmtsyntax: 'This number format cannot be read.', note_fmtchar: 'The character “{0}” is not known in a number format.', note_fmtsep: 'The thousands separator goes between the digits, for example #\'##0.', note_fmtvalue: 'With your format the cell shows “{0}”.', note_fmtother: 'For the number {0} your format shows “{1}”.', fmtInsert: 'Insert {0} (superscript)', fmtLabel: 'Number format for {0}', fmtBad: 'This format cannot be read', fxFunctions: 'Functions', fxLabel: 'Formula for {0}', note_noeq: 'A formula starts with an equals sign =.', note_syntax: 'This formula cannot be read.', note_incomplete: 'The formula is incomplete.', note_paren: 'The brackets do not match: every bracket must be opened and closed.', note_unexpected: 'Something is wrong with “{0}”. Is an operator or a semicolon missing?', note_quote: 'A quotation mark " is not closed.', note_char: 'The character “{0}” does not belong in a formula.', note_range: 'After the colon the end of the range is missing, for example B2:B9.', note_word: '“{0}” is neither a number nor a cell. Text goes in quotation marks, a function name is followed by a bracket.', note_fn: 'The function {0} does not exist.', note_fnmean: 'The function {0} does not exist. Do you mean {1}?', note_args: 'The function {0} is missing arguments.', note_pairs: '{0} always needs pairs of range and criterion.', note_ranges: 'In {0} all ranges must have the same size.', note_text: 'You cannot calculate with the text “{0}”.', note_div0: 'Division by zero.', note_sqrt: 'You cannot take the root of a negative number.', note_const: 'The result is only right with these numbers. Use cell references instead of typed-in numbers.', note_fill: 'It is right in the first cell. After filling down it is no longer right in {0}: which reference must stay fixed ($)?', note_must: 'The result is right. But the function {0} is required.', note_value: 'Your formula gives {0}.', note_wrong: 'That is not the result we are looking for yet.',
+            main_mint: 'STEM', sub_mint: 'Spreadsheet station', fxTo: 'to', note_fmtquote: '“{0}” is text and goes in quotation marks: "{0}".', note_fmtnone: 'The format has no placeholder for the number, for example 0.00.', note_fmtformula: 'A number format is not a formula: it does not start with =.', note_fmtsyntax: 'This number format cannot be read.', note_fmtchar: 'The character “{0}” is not known in a number format.', note_fmtsep: 'The thousands separator goes between the digits, for example #\'##0.', note_fmtvalue: 'With your format the cell shows “{0}”.', note_fmtother: 'For the number {0} your format shows “{1}”.', fmtInsert: 'Insert {0} (superscript)', fmtLabel: 'Number format for {0}', fmtBad: 'This format cannot be read', fxSyntax: 'Syntax error!', fxFunctions: 'Functions', fxLabel: 'Formula for {0}', note_noeq: 'A formula starts with an equals sign =.', note_syntax: 'This formula cannot be read.', note_incomplete: 'The formula is incomplete.', note_paren: 'The brackets do not match: every bracket must be opened and closed.', note_unexpected: 'Something is wrong with “{0}”. Is an operator or a semicolon missing?', note_quote: 'A quotation mark " is not closed.', note_char: 'The character “{0}” does not belong in a formula.', note_range: 'After the colon the end of the range is missing, for example B2:B9.', note_word: '“{0}” is neither a number nor a cell. Text goes in quotation marks, a function name is followed by a bracket.', note_fn: 'The function {0} does not exist.', note_fnmean: 'The function {0} does not exist. Do you mean {1}?', note_args: 'The function {0} is missing arguments.', note_pairs: '{0} always needs pairs of range and criterion.', note_ranges: 'In {0} all ranges must have the same size.', note_text: 'You cannot calculate with the text “{0}”.', note_div0: 'Division by zero.', note_sqrt: 'You cannot take the root of a negative number.', note_const: 'The result is only right with these numbers. Use cell references instead of typed-in numbers.', note_fill: 'It is right in the first cell. After filling down it is no longer right in {0}: which reference must stay fixed ($)?', note_must: 'The result is right. But the function {0} is required.', note_value: 'Your formula gives {0}.', note_wrong: 'That is not the result we are looking for yet.',
             chooseMain: 'What do you want to practise?', chooseType: 'Topic', main_arithmetik: 'Arithmetic', main_algebra: 'Algebra', main_geometrie: 'Geometry',
             chooseArea: 'Area', chooseLevel: 'Difficulty', easy: 'Easy', medium: 'Medium', hard: 'Challenging',
             missionTitle: 'Where are you flying today?', missionStart: 'Start the mission', sub_arithmetik: 'Planet of numbers', sub_algebra: 'Moon of equations', sub_geometrie: 'Shape galaxy', stars: '{0} stars', starsOne: '1 star', starsRound: 'Stars in this practice', progress: 'Progress', landing: '{0} tasks left until landing', landingOne: '1 task left until landing', landed: 'All filled in: ready to land!', landedDone: 'Landed!',
@@ -747,6 +747,595 @@
         return refs;
     };
 
+    /* fx-engine:start */
+
+    // Formulas calculated in the browser, only to show their result in the table while they are typed. The rules are those of
+    // Task\Excel\FormulaParser and FormulaEvaluator (tests/fixtures/excel-formulas.json keeps both in step). Whether a formula
+    // is right is decided on the server alone; nothing here knows a solution.
+    class FxError extends Error {
+        constructor(reason, args = []) {
+            super(reason);
+            this.reason = reason;
+            this.args = args;
+        }
+    }
+
+    // Function => least number of arguments
+    const FX_MIN = {
+        SUMME: 1, MITTELWERT: 1, MIN: 1, MAX: 1, ANZAHL: 1, ANZAHL2: 1, PRODUKT: 1,
+        RUNDEN: 2, AUFRUNDEN: 2, ABRUNDEN: 2, VRUNDEN: 2, GANZZAHL: 1, ABS: 1, WURZEL: 1, POTENZ: 2, PI: 0,
+        WENN: 2, UND: 1, ODER: 1,
+        SUMMEWENN: 2, SUMMEWENNS: 3, MITTELWERTWENN: 2, MITTELWERTWENNS: 3, 'ZÄHLENWENN': 2, 'ZÄHLENWENNS': 2,
+        MAXWENNS: 3, MINWENNS: 3, RANG: 2, 'KGRÖSSTE': 2, KKLEINSTE: 2,
+    };
+
+    const FX_ALIASES = {
+        SUM: 'SUMME', AVERAGE: 'MITTELWERT', COUNT: 'ANZAHL', COUNTA: 'ANZAHL2', PRODUCT: 'PRODUKT',
+        ROUND: 'RUNDEN', ROUNDUP: 'AUFRUNDEN', ROUNDDOWN: 'ABRUNDEN', MROUND: 'VRUNDEN', INT: 'GANZZAHL',
+        SQRT: 'WURZEL', POWER: 'POTENZ', IF: 'WENN', AND: 'UND', OR: 'ODER',
+        SUMIF: 'SUMMEWENN', SUMIFS: 'SUMMEWENNS', AVERAGEIF: 'MITTELWERTWENN', AVERAGEIFS: 'MITTELWERTWENNS',
+        COUNTIF: 'ZÄHLENWENN', COUNTIFS: 'ZÄHLENWENNS', MAXIFS: 'MAXWENNS', MINIFS: 'MINWENNS',
+        RANK: 'RANG', 'RANK.EQ': 'RANG', 'RANG.GLEICH': 'RANG', LARGE: 'KGRÖSSTE', SMALL: 'KKLEINSTE',
+        ZAEHLENWENN: 'ZÄHLENWENN', ZAEHLENWENNS: 'ZÄHLENWENNS', ZAHLENWENN: 'ZÄHLENWENN', ZAHLENWENNS: 'ZÄHLENWENNS',
+        KGROESSTE: 'KGRÖSSTE',
+    };
+
+    const fxColNum = (letters) => [...letters].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0);
+
+    // "$B$2" => [column, row, column fixed, row fixed]
+    const fxRef = (text) => {
+        const m = /^(\$?)([A-Z]{1,2})(\$?)(\d{1,4})$/.exec(text.toUpperCase());
+
+        return m ? [fxColNum(m[2]), +m[4], '' !== m[1], '' !== m[3]] : null;
+    };
+
+    const fxTokenize = (s) => {
+        const out = [];
+        let i = 0;
+
+        while (i < s.length) {
+            const rest = s.slice(i);
+            let m;
+
+            if ((m = /^\s+/.exec(rest))) {
+                i += m[0].length;
+            } else if ('"' === rest[0]) {
+                const end = rest.indexOf('"', 1);
+
+                if (end < 0) {
+                    throw new FxError('quote');
+                }
+
+                out.push(['str', rest.slice(1, end), rest.slice(0, end + 1)]);
+                i += end + 1;
+            } else if ((m = /^\d+(\.\d+)?/.exec(rest))) {
+                out.push(['num', parseFloat(m[0]), m[0]]);
+                i += m[0].length;
+            } else if ((m = /^\$?[A-Za-z]{1,2}\$?\d{1,4}(?![A-Za-z0-9_.])/.exec(rest))) {
+                out.push(['ref', fxRef(m[0]), m[0].toUpperCase()]);
+                i += m[0].length;
+            } else if ((m = /^[\p{L}_][\p{L}\d_.]*/u.exec(rest))) {
+                out.push(['id', m[0].toUpperCase(), m[0]]);
+                i += m[0].length;
+            } else if ((m = /^(<=|>=|<>|[-+*/^&=<>%():;,])/.exec(rest))) {
+                out.push(['op', m[0], m[0]]);
+                i += m[0].length;
+            } else {
+                throw new FxError('char', [[...rest][0]]);
+            }
+        }
+
+        return out;
+    };
+
+    // "=B2*C2" => tree of ['num', v], ['str', v], ['ref', ref], ['range', ref, ref], ['neg', node], ['bin', op, left, right], ['fn', NAME, args]
+    const fxParse = (formula) => {
+        const src = formula.trim();
+
+        if ('=' !== src[0]) {
+            throw new FxError('noeq');
+        }
+
+        if ([...src].length > 300) {
+            throw new FxError('syntax');
+        }
+
+        const tokens = fxTokenize(src.slice(1));
+        let pos = 0;
+
+        if (!tokens.length) {
+            throw new FxError('incomplete');
+        }
+
+        const is = (op) => pos < tokens.length && 'op' === tokens[pos][0] && op === tokens[pos][1];
+        const isAny = (ops) => pos < tokens.length && 'op' === tokens[pos][0] && ops.includes(tokens[pos][1]);
+
+        const close = () => {
+            if (!is(')')) {
+                throw new FxError('paren');
+            }
+
+            pos++;
+        };
+
+        const level = (ops, next) => () => {
+            let left = next();
+
+            while (isAny(ops)) {
+                const op = tokens[pos++][1];
+                left = ['bin', op, left, next()];
+            }
+
+            return left;
+        };
+
+        const primary = () => {
+            const t = tokens[pos];
+
+            if (undefined === t) {
+                throw new FxError('incomplete');
+            }
+
+            pos++;
+
+            if ('num' === t[0] || 'str' === t[0]) {
+                return [t[0], t[1]];
+            }
+
+            if ('ref' === t[0]) {
+                if (!is(':')) {
+                    return ['ref', t[1]];
+                }
+
+                pos++;
+                const end = tokens[pos];
+
+                if (undefined === end || 'ref' !== end[0]) {
+                    throw new FxError('range');
+                }
+
+                pos++;
+
+                return ['range', t[1], end[1]];
+            }
+
+            if ('id' === t[0]) {
+                if (!is('(')) {
+                    if ('WAHR' === t[1] || 'TRUE' === t[1]) {
+                        return ['num', 1];
+                    }
+
+                    if ('FALSCH' === t[1] || 'FALSE' === t[1]) {
+                        return ['num', 0];
+                    }
+
+                    throw new FxError('word', [t[2]]);
+                }
+
+                pos++;
+                const args = [];
+
+                if (!is(')')) {
+                    for (;;) {
+                        args.push(comparison());
+
+                        if (!isAny([';', ','])) {
+                            break;
+                        }
+
+                        pos++;
+                    }
+                }
+
+                close();
+
+                return ['fn', t[1], args];
+            }
+
+            if ('op' === t[0] && '(' === t[1]) {
+                const node = comparison();
+                close();
+
+                return node;
+            }
+
+            throw new FxError('unexpected', [String(t[2])]);
+        };
+
+        const unary = () => {
+            if (is('-')) {
+                pos++;
+
+                return ['neg', unary()];
+            }
+
+            if (is('+')) {
+                pos++;
+
+                return unary();
+            }
+
+            let node = primary();
+
+            while (is('%')) {
+                pos++;
+                node = ['bin', '/', node, ['num', 100]];
+            }
+
+            return node;
+        };
+
+        const power = level(['^'], unary);
+        const product = level(['*', '/'], power);
+        const sum = level(['+', '-'], product);
+        const concat = level(['&'], sum);
+        const comparison = level(['=', '<', '>', '<=', '>=', '<>'], concat);
+        const node = comparison();
+
+        if (pos < tokens.length) {
+            throw ')' === tokens[pos][1] ? new FxError('paren') : new FxError('unexpected', [String(tokens[pos][2])]);
+        }
+
+        return node;
+    };
+
+    const fxFlat = (v) => (Array.isArray(v) ? v.flat(Infinity) : [v]);
+    const fxScalar = (v) => (Array.isArray(v) ? (fxFlat(v)[0] ?? null) : v);
+    const fxNumeric = (s) => /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(s.trim());
+
+    const fxNum = (v) => {
+        if (null === v || undefined === v || '' === v) {
+            return 0;
+        }
+
+        if ('number' === typeof v) {
+            return v;
+        }
+
+        if ('string' === typeof v && fxNumeric(v)) {
+            return parseFloat(v.trim());
+        }
+
+        throw new FxError('text', [[...String(v)].slice(0, 30).join('')]);
+    };
+
+    // Rounds half away from zero, as Excel does
+    const fxRound = (x, digits, mode = '') => {
+        const f = 10 ** digits;
+        const y = Math.abs(x) * f;
+        const r = 'up' === mode ? Math.ceil(y - 1e-9) : ('down' === mode ? Math.floor(y + 1e-9) : Math.floor(y + 0.5 + 1e-9));
+
+        return (x < 0 ? -1 : 1) * r / f;
+    };
+
+    const fxInt = (v, min, max) => {
+        const x = fxNum(fxScalar(v));
+
+        return Number.isFinite(x) ? Math.trunc(Math.max(min, Math.min(max, x))) : 0;
+    };
+
+    const fxNums = (args) => fxFlat(args).filter((v) => 'number' === typeof v);
+    const fxSum = (list) => list.reduce((a, b) => a + b, 0);
+
+    // ">=5", "<>w", "Sursee", 12 => test for a cell
+    const fxCriterion = (c) => {
+        if ('number' === typeof c) {
+            return (v) => 'number' === typeof v && Math.abs(v - c) < 1e-9;
+        }
+
+        const m = /^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(String(c ?? ''));
+        const op = m[1] || '=';
+
+        if (fxNumeric(m[2])) {
+            const x = parseFloat(m[2].trim());
+
+            return (v) => {
+                if ('number' !== typeof v) {
+                    return '<>' === op;
+                }
+
+                return {'=': Math.abs(v - x) < 1e-9, '<>': Math.abs(v - x) >= 1e-9, '<': v < x, '>': v > x, '<=': v <= x, '>=': v >= x}[op];
+            };
+        }
+
+        const needle = m[2].toLowerCase();
+
+        return (v) => ('=' === op ? String(v ?? '').toLowerCase() === needle : ('<>' === op ? String(v ?? '').toLowerCase() !== needle : false));
+    };
+
+    // Pairs of range and criterion => which rows fit all of them
+    const fxMatching = (pairs, name) => {
+        if (pairs.length < 2 || 0 !== pairs.length % 2) {
+            throw new FxError('pairs', [name]);
+        }
+
+        const n = fxFlat(pairs[0]).length;
+        const keep = new Array(n).fill(true);
+
+        for (let i = 0; i < pairs.length; i += 2) {
+            const range = fxFlat(pairs[i]);
+
+            if (range.length !== n) {
+                throw new FxError('ranges', [name]);
+            }
+
+            const test = fxCriterion(fxScalar(pairs[i + 1]));
+            range.forEach((v, k) => {
+                keep[k] = keep[k] && test(v);
+            });
+        }
+
+        return keep;
+    };
+
+    const fxSelected = (range, keep, name) => {
+        const values = fxFlat(range);
+
+        if (values.length !== keep.length) {
+            throw new FxError('ranges', [name]);
+        }
+
+        return values.filter((v, k) => keep[k] && 'number' === typeof v);
+    };
+
+    const fxCall = (name, a) => {
+        const first = () => fxNum(fxScalar(a[0]));
+        const ifs = () => fxSelected(a[0], fxMatching(a.slice(1), name), name);
+        const one = () => fxSelected(a[2] ?? a[0], fxMatching(a.slice(0, 2), name), name);
+        let n;
+
+        switch (name) {
+            case 'SUMME': return fxSum(fxNums(a));
+            case 'PRODUKT': return fxNums(a).reduce((x, y) => x * y, 1);
+            case 'ANZAHL': return fxNums(a).length;
+            case 'ANZAHL2': return fxFlat(a).filter((v) => null !== v && undefined !== v && '' !== v).length;
+            case 'MIN': n = fxNums(a);
+
+                return n.length ? Math.min(...n) : 0;
+            case 'MAX': n = fxNums(a);
+
+                return n.length ? Math.max(...n) : 0;
+            case 'MITTELWERT': n = fxNums(a);
+
+                if (!n.length) {
+                    throw new FxError('div0');
+                }
+
+                return fxSum(n) / n.length;
+            case 'RUNDEN': return fxRound(first(), fxInt(a[1], -12, 12));
+            case 'AUFRUNDEN': return fxRound(first(), fxInt(a[1], -12, 12), 'up');
+            case 'ABRUNDEN': return fxRound(first(), fxInt(a[1], -12, 12), 'down');
+            case 'VRUNDEN': n = fxNum(fxScalar(a[1]));
+
+                return 0 === n ? 0 : Math.floor(first() / n + 0.5 + 1e-9) * n;
+            case 'GANZZAHL': return Math.floor(first());
+            case 'ABS': return Math.abs(first());
+            case 'WURZEL': n = first();
+
+                if (n < 0) {
+                    throw new FxError('sqrt');
+                }
+
+                return Math.sqrt(n);
+            case 'POTENZ': return first() ** fxNum(fxScalar(a[1]));
+            case 'PI': return Math.PI;
+            case 'WENN': return first() ? fxScalar(a[1]) : fxScalar(a[2] ?? 0);
+            case 'UND': return fxFlat(a).map((v) => !!fxNum(v)).includes(false) ? 0 : 1;
+            case 'ODER': return fxFlat(a).map((v) => !!fxNum(v)).includes(true) ? 1 : 0;
+            case 'ZÄHLENWENNS': return fxMatching(a, name).filter(Boolean).length;
+            case 'ZÄHLENWENN': return fxMatching(a.slice(0, 2), name).filter(Boolean).length;
+            case 'SUMMEWENNS': return fxSum(ifs());
+            case 'SUMMEWENN': return fxSum(one());
+            case 'MITTELWERTWENNS':
+            case 'MITTELWERTWENN': n = 'MITTELWERTWENNS' === name ? ifs() : one();
+
+                if (!n.length) {
+                    throw new FxError('div0');
+                }
+
+                return fxSum(n) / n.length;
+            case 'MAXWENNS': n = ifs();
+
+                return n.length ? Math.max(...n) : 0;
+            case 'MINWENNS': n = ifs();
+
+                return n.length ? Math.min(...n) : 0;
+            case 'RANG': {
+                const x = first();
+                const asc = undefined !== a[2] && 0 !== fxNum(fxScalar(a[2]));
+
+                return 1 + fxNums([a[1]]).filter((v) => (asc ? v < x - 1e-12 : v > x + 1e-12)).length;
+            }
+            case 'KGRÖSSTE':
+            case 'KKLEINSTE': n = fxNums([a[0]]).sort((x, y) => ('KGRÖSSTE' === name ? y - x : x - y));
+
+                return n[fxInt(a[1], 0, 1000) - 1] ?? 0;
+        }
+
+        throw new FxError('fn', [name]);
+    };
+
+    const fxBinary = (op, l, r) => {
+        switch (op) {
+            case '+': return fxNum(l) + fxNum(r);
+            case '-': return fxNum(l) - fxNum(r);
+            case '*': return fxNum(l) * fxNum(r);
+            case '/':
+                if (0 === fxNum(r)) {
+                    throw new FxError('div0');
+                }
+
+                return fxNum(l) / fxNum(r);
+            case '^': return fxNum(l) ** fxNum(r);
+            case '&': return String(l ?? '') + String(r ?? '');
+        }
+
+        const a = 'string' === typeof l && !fxNumeric(l) ? l.toLowerCase() : fxNum(l);
+        const b = 'string' === typeof r && !fxNumeric(r) ? r.toLowerCase() : fxNum(r);
+        const same = a === b;
+        // A text and a number are compared as texts
+        const [x, y] = typeof a === typeof b ? [a, b] : [String(a), String(b)];
+
+        return {'=': same, '<>': !same, '<': x < y, '>': x > y, '<=': x <= y, '>=': x >= y}[op] ? 1 : 0;
+    };
+
+    // A table: cells is {B2: value or {ast, dr}}; a formula is calculated when its cell is read (dr: rows it was filled down)
+    const fxSheet = (cells) => {
+        const memo = new Map();
+        let depth = 0;
+
+        const shift = (ref, dr) => [ref[0], ref[3] ? ref[1] : ref[1] + dr];
+
+        const get = (col, row) => {
+            const key = colName(col) + row;
+
+            if (memo.has(key)) {
+                const known = memo.get(key);
+
+                if (known instanceof FxError) {
+                    throw known;
+                }
+
+                return known;
+            }
+
+            let v = cells[key] ?? null;
+
+            if (null !== v && 'object' === typeof v) {
+                // A cell that needs itself reads as empty
+                memo.set(key, null);
+
+                try {
+                    v = fxScalar(evaluate(v.ast, v.dr));
+                } catch (e) {
+                    memo.set(key, e);
+
+                    throw e;
+                }
+            }
+
+            memo.set(key, v);
+
+            return v;
+        };
+
+        const node = (n, dr) => {
+            switch (n[0]) {
+                case 'num':
+                case 'str':
+                    return n[1];
+                case 'ref': {
+                    const [c, r] = shift(n[1], dr);
+
+                    return r < 1 ? null : get(c, r);
+                }
+                case 'range': {
+                    const [c1, r1] = shift(n[1], dr);
+                    const [c2, r2] = shift(n[2], dr);
+
+                    if (Math.abs(r2 - r1) > 200 || Math.abs(c2 - c1) > 40) {
+                        throw new FxError('syntax');
+                    }
+
+                    const rows = [];
+
+                    for (let r = Math.min(r1, r2); r <= Math.max(r1, r2); r++) {
+                        const row = [];
+
+                        for (let c = Math.min(c1, c2); c <= Math.max(c1, c2); c++) {
+                            row.push(r < 1 ? null : get(c, r));
+                        }
+
+                        rows.push(row);
+                    }
+
+                    return rows;
+                }
+                case 'neg':
+                    return -fxNum(fxScalar(evaluate(n[1], dr)));
+                case 'bin':
+                    return fxBinary(n[1], fxScalar(evaluate(n[2], dr)), fxScalar(evaluate(n[3], dr)));
+                case 'fn': {
+                    const name = FX_ALIASES[n[1]] ?? n[1];
+
+                    if (!Object.prototype.hasOwnProperty.call(FX_MIN, name)) {
+                        throw new FxError('fn', [n[1]]);
+                    }
+
+                    if (n[2].length < FX_MIN[name]) {
+                        throw new FxError('args', [name]);
+                    }
+
+                    return fxCall(name, n[2].map((arg) => evaluate(arg, dr)));
+                }
+            }
+
+            throw new FxError('syntax');
+        };
+
+        const evaluate = (n, dr = 0) => {
+            if (++depth > 40) {
+                depth = 0;
+
+                throw new FxError('syntax');
+            }
+
+            try {
+                return node(n, dr);
+            } finally {
+                depth = Math.max(0, depth - 1);
+            }
+        };
+
+        return {get, evaluate: (ast, dr = 0) => fxScalar(evaluate(ast, dr))};
+    };
+
+    // A number as its cell shows it (Task\Excel\ExcelFormat)
+    const fxShow = (v, code) => {
+        if (null === v || undefined === v) {
+            return '';
+        }
+
+        if ('number' !== typeof v) {
+            return String(v);
+        }
+
+        const number = (x, digits) => {
+            const [whole, decimals] = Math.abs(fxRound(x, digits)).toFixed(digits).split('.');
+            const sign = fxRound(x, digits) < 0 ? '-' : '';
+
+            return sign + whole.replace(/\B(?=(\d{3})+$)/g, '’') + (decimals ? '.' + decimals : '');
+        };
+
+        if (code.startsWith('u:')) {
+            const [, unit, digits = '0'] = code.split(':');
+
+            return number(v, +digits) + ' ' + unit;
+        }
+
+        switch (code) {
+            case 'int': return number(v, 0);
+            case 'd1': return number(v, 1);
+            case 'd2': return number(v, 2);
+            case 'd3': return number(v, 3);
+            case 'd5': return number(v, 5);
+            case 'chf': return 'CHF ' + number(v, 2);
+            case 'pct0': return number(v * 100, 0) + ' %';
+            case 'pct1': return number(v * 100, 1) + ' %';
+            case 'pct2': return number(v * 100, 2) + ' %';
+            case 'time': {
+                const s = Math.round(v * 86400);
+                const a = Math.abs(s);
+
+                return (s < 0 ? '-' : '') + Math.floor(a / 3600) + ':' + String(Math.floor(a % 3600 / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0');
+            }
+        }
+
+        return String(parseFloat(fxRound(v, 4).toFixed(4)));
+    };
+
+    /* fx-engine:end */
+
     // A number with a custom number format, as Task\Excel\NumberFormat shows it (the server decides what is right); null: not readable
     const fmtApply = (code, number) => {
         const chars = [...code.trim()];
@@ -849,7 +1438,18 @@
             const field = cell.k ?? cell.f;
             const cls = [undefined !== cell.k ? 'st-xk' : '', undefined !== cell.f ? 'st-xf' : '', cell.n ? 'st-xn' : '', cell.h ? 'st-xh' : ''].filter(Boolean).join(' ');
 
-            return `<td${cls ? ` class="${cls}"` : ''} data-cell="${colName(ci + 1)}${ri + 1}"${undefined !== field ? ` data-f="${field}"` : ''}>${undefined !== cell.k ? (undefined !== cell.t ? `<span class="st-xlet">${letter(cell.k)}</span><span class="st-xval" data-plain="${esc(cell.t)}">${esc(cell.t)}</span>` : letter(cell.k)) : esc(cell.t ?? '')}</td>`;
+            // The value behind a given cell (v) is what formulas calculate with; a cell that is asked for shows the letter of its
+            // field and, once something is typed, the result (st-xval)
+            const value = undefined === cell.v ? '' : ('number' === typeof cell.v ? ` data-v="${cell.v}"` : ` data-sv="${esc(cell.v)}"`);
+            let inner = esc(cell.t ?? '');
+
+            if (undefined !== cell.k) {
+                inner = `<span class="st-xlet">${letter(cell.k)}</span>` + (undefined !== cell.t ? `<span class="st-xval" data-plain="${esc(cell.t)}">${esc(cell.t)}</span>` : '<span class="st-xval"></span>');
+            } else if (undefined !== cell.f) {
+                inner = '<span class="st-xval"></span>';
+            }
+
+            return `<td${cls || undefined !== cell.t && undefined !== cell.k ? ` class="${cls}${undefined !== cell.t && undefined !== cell.k ? ' st-xhas' : ''}"` : ''} data-cell="${colName(ci + 1)}${ri + 1}"${undefined !== field ? ` data-f="${field}"` : ''}${value}>${inner}</td>`;
         }).join('')}</tr>`).join('');
 
         const fields = a.fields.map((f, i) => {
@@ -866,7 +1466,7 @@
                 return `<div class="st-trow st-frow" data-row="${i}">${prompt}<span class="st-tin st-fx"><span class="st-fxcell">${cells}</span><input class="st-fxin st-fmtin" data-k="${t.id}" data-col="${i}" data-raw="${esc(String(f.raw))}" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="0.00" aria-label="${esc(tx('fmtLabel', cells))}">${['²', '³'].map((c) => `<button type="button" class="st-fxsup" data-ins="${c}" aria-label="${esc(tx('fmtInsert', c))}" title="${esc(tx('fmtInsert', c))}">x${c}</button>`).join('')}</span></div>`;
             }
 
-            return `<div class="st-trow st-frow" data-row="${i}">${prompt}<span class="st-tin st-fx"><span class="st-fxcell">${cells}</span><input class="st-fxin" data-k="${t.id}" data-col="${i}" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="=" aria-label="${esc(tx('fxLabel', cells))}"${false === a.assist ? '' : ` role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="st-fxpop-${t.id}"`}></span></div>`;
+            return `<div class="st-trow st-frow" data-row="${i}">${prompt}<span class="st-tin st-fx"><span class="st-fxcell">${cells}</span><input class="st-fxin" data-k="${t.id}" data-col="${i}" data-cell="${esc(f.cell)}"${f.fill ? ` data-fill="${esc(f.fill)}"` : ''} data-fmt="${esc(f.fmt ?? '')}" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="=" aria-label="${esc(tx('fxLabel', cells))}"${false === a.assist ? '' : ` role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="st-fxpop-${t.id}"`}></span></div>`;
         }).join('');
 
         // a.svg is generated by the server (sketch of the figure)
@@ -1004,6 +1604,140 @@
                     }
                 });
             }
+
+            // Results as in Excel: every yellow cell shows what its formula gives, a formula that cannot be read shows an error.
+            // Calculated in the browser from the given cells and the formulas typed so far. No solution is known here, so nothing
+            // tells whether a result is right.
+            const formulaInputs = inputs.filter((inp) => !inp.classList.contains('st-fmtin'));
+            const given = {};
+            let canShow = !!pop && formulaInputs.length > 0;
+
+            li.querySelectorAll('td[data-cell]:not([data-f])').forEach((td) => {
+                const v = undefined !== td.dataset.v ? +td.dataset.v : (td.dataset.sv ?? td.textContent);
+
+                // A number without its value (tasks sent by an older server): no results rather than wrong ones
+                if (undefined === td.dataset.v && td.classList.contains('st-xn')) {
+                    canShow = false;
+                }
+
+                if ('' !== v) {
+                    given[td.dataset.cell] = v;
+                }
+            });
+
+            const FX_CELL_ERRORS = {div0: '#DIV/0!', fn: '#NAME?', word: '#NAME?', sqrt: '#ZAHL!', text: '#WERT!'};
+
+            // The cells of a field: its cell and those it is filled down to, with the distance in rows
+            const fieldCells = (inp) => {
+                const from = fxRef(inp.dataset.cell);
+                const to = inp.dataset.fill ? fxRef(inp.dataset.fill) : from;
+                const out = [];
+
+                for (let r = from[1]; r <= to[1]; r++) {
+                    out.push([colName(from[0]) + r, r - from[1]]);
+                }
+
+                return out;
+            };
+
+            const showResults = () => {
+                if (!canShow) {
+                    return;
+                }
+
+                const cells = {...given};
+                const fields = formulaInputs.map((inp) => {
+                    const field = {inp, ast: null, error: null, cells: fieldCells(inp)};
+
+                    if ('' !== inp.value.trim()) {
+                        try {
+                            field.ast = fxParse(inp.value);
+                        } catch (e) {
+                            if (!(e instanceof FxError)) {
+                                throw e;
+                            }
+
+                            field.error = e;
+                        }
+                    }
+
+                    if (field.ast) {
+                        field.cells.forEach(([cell, dr]) => {
+                            cells[cell] = {ast: field.ast, dr};
+                        });
+                    }
+
+                    return field;
+                });
+                const sheet = fxSheet(cells);
+
+                fields.forEach((field) => {
+                    let problem = field.error;
+
+                    field.cells.forEach(([cell, dr], i) => {
+                        const td = li.querySelector(`td[data-cell="${cell}"]`);
+                        let text = '';
+                        let error = false;
+                        let number = false;
+
+                        if (field.error) {
+                            text = 0 === i ? tx('fxSyntax') : '';
+                            error = 0 === i;
+                        } else if (field.ast) {
+                            try {
+                                const ref = fxRef(cell);
+                                const v = sheet.get(ref[0], ref[1]);
+                                text = fxShow(v, field.inp.dataset.fmt || '');
+                                number = 'number' === typeof v;
+                            } catch (e) {
+                                if (!(e instanceof FxError)) {
+                                    throw e;
+                                }
+
+                                text = FX_CELL_ERRORS[e.reason] || tx('fxSyntax');
+                                error = true;
+                                problem = problem || e;
+                            }
+                        }
+
+                        if (td) {
+                            td.querySelector('.st-xval').textContent = text;
+                            td.classList.toggle('st-xhas', '' !== text);
+                            td.classList.toggle('st-xerr', error);
+                            td.classList.toggle('st-xn', number);
+                        }
+                    });
+
+                    // Why the formula cannot be calculated (never whether its result is right)
+                    const row = field.inp.closest('.st-frow');
+                    let note = row.querySelector('.st-fxlive');
+
+                    if (problem && !note) {
+                        row.insertAdjacentHTML('beforeend', '<div class="st-fxlive st-note" role="status"></div>');
+                        note = row.querySelector('.st-fxlive');
+                    }
+
+                    if (note) {
+                        note.hidden = !problem;
+                        note.innerHTML = problem ? noteText([problem.reason, ...problem.args.map((a) => String(a).replace(/\|/g, '/'))].join('|')) : '';
+                    }
+                });
+            };
+
+            // While typing only after a pause (an unfinished formula is not an error yet), at once when the field is left
+            let resultTimer = 0;
+            const showResultsSoon = (delay) => {
+                clearTimeout(resultTimer);
+                resultTimer = setTimeout(showResults, delay);
+            };
+
+            formulaInputs.forEach((inp) => {
+                inp.addEventListener('input', () => showResultsSoon(900));
+                inp.addEventListener('change', () => showResultsSoon(0));
+                inp.addEventListener('blur', () => showResultsSoon(0));
+            });
+            // Saved answers are filled in before or right after the fields are mounted
+            showResultsSoon(0);
 
             // Number formats: the yellow cell shows its number with the format typed so far
             const preview = (inp) => {
