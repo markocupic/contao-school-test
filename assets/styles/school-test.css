@@ -299,7 +299,10 @@
 .school-test .st-fx .st-fxsup:hover, .school-test .st-fx .st-fxsup:focus-visible { background: #e4e7f5; }
 .school-test .st-fchoice .st-choice { flex-wrap: wrap; }
 .school-test .st-formula .st-body { position: relative; }
-.school-test .st-xl td.st-xk .st-xlet { margin-right: .6em; font-size: .78em; opacity: .7; }
+.school-test .st-xl td.st-xhas .st-xlet { margin-right: .6em; font-size: .78em; opacity: .7; }
+.school-test .st-xl td.st-xk.st-xn, .school-test .st-xl td.st-xf.st-xn { text-align: right; }
+.school-test .st-xl td.st-xerr .st-xval { color: #b42318; font-weight: 700; }
+.school-test .st-frow .st-fxlive { flex-basis: 100%; }
 .school-test .st-xl td.st-xk .st-xval { font-weight: 600; }
 .school-test .st-xl td.st-xbad .st-xval { color: #b42318; text-decoration: underline wavy #b42318; text-underline-offset: 3px; }
 .school-test .st-xl td.st-xr0 { box-shadow: inset 0 0 0 2px #2f6fb5; background-color: #e3eefa; }

@@ -384,6 +384,99 @@ class ExcelFormulaTest extends TestCase
     }
 
     /**
+     * The browser calculates formulas to show their result (assets/js/school-test.js). Its engine is
+     * checked against the same fixture by tests/js/excel-engine.test.mjs (npm test).
+     */
+    public function testFixtureOfTheBrowserEngine(): void
+    {
+        $fixture = json_decode((string) file_get_contents(\dirname(__DIR__).'/fixtures/excel-formulas.json'), true, 64, JSON_THROW_ON_ERROR);
+        $parser = new FormulaParser();
+        $this->assertGreaterThan(300, \count($fixture['cases']));
+
+        foreach ($fixture['cases'] as $case) {
+            $cells = [];
+
+            foreach ($fixture['sheets'][$case['cells']] as $key => $value) {
+                if ($key !== ($case['without'] ?? null)) {
+                    $cells[$key] = \is_array($value) ? ['ast' => $parser->parse($value['formula']), 'dr' => $value['dr']] : $value;
+                }
+            }
+
+            try {
+                $evaluator = new FormulaEvaluator();
+                $got = ['value' => FormulaEvaluator::scalar($evaluator->evaluate($parser->parse($case['formula']), new Sheet($cells, $evaluator), $case['dr']))];
+            } catch (FormulaError $e) {
+                $got = ['error' => $e->reason];
+            }
+
+            if (isset($case['error'])) {
+                $this->assertSame($case['error'], $got['error'] ?? null, $case['formula']);
+            } elseif (\is_int($case['value']) || \is_float($case['value'])) {
+                $this->assertEqualsWithDelta($case['value'], $got['value'] ?? null, 1e-9 * max(1, abs($case['value'])), $case['formula']);
+            } else {
+                $this->assertSame($case['value'], $got['value'] ?? null, $case['formula']);
+            }
+        }
+
+        foreach ($fixture['shown'] as $s) {
+            $this->assertSame($s['shown'], ExcelFormat::format($s['v'], $s['code']), json_encode($s));
+        }
+
+        foreach ($fixture['numberFormats'] as $n) {
+            try {
+                $shown = NumberFormat::apply($n['code'], $n['v']);
+            } catch (FormulaError) {
+                $shown = null;
+            }
+
+            $this->assertSame($n['shown'], $shown, $n['code']);
+        }
+    }
+
+    /**
+     * What the browser needs for showing results: the values behind the given cells and the format
+     * of the cells that are asked for. Nothing of it tells a solution.
+     */
+    public function testPublicValuesForTheResultInTheBrowser(): void
+    {
+        mt_srand(21);
+        $generator = new ExcelGenerator();
+
+        foreach (['bilanz', 'wenns', 'lohn', 'kreis'] as $topic) {
+            foreach (['easy', 'hard'] as $level) {
+                $task = $generator->build($topic, $level);
+                $public = (new TaskPresenter())->toPublic([['title' => 'x', 'instruction' => 'y', 'tasks' => [$task]]], 'fr')[0]['tasks'][0]['a'];
+
+                foreach ($public['sheet'] as $ri => $row) {
+                    foreach ($row as $ci => $cell) {
+                        $raw = $task['a']['grid'][$ri][$ci] ?? null;
+
+                        if (isset($cell['k']) || isset($cell['f'])) {
+                            // Asked for: no value, no solution
+                            $this->assertArrayNotHasKey('v', $cell);
+                            $this->assertArrayNotHasKey('s', $cell);
+                            $this->assertArrayNotHasKey('t', $cell);
+                        } elseif (\is_int($raw) || \is_float($raw)) {
+                            $this->assertSame($raw, $cell['v']);
+                        } elseif (\is_string($raw)) {
+                            // A translated label keeps its German text for criteria such as "w"
+                            $this->assertSame($raw, $cell['v'] ?? $cell['t']);
+                        }
+                    }
+                }
+
+                foreach ($public['fields'] as $i => $f) {
+                    $this->assertSame((string) ($task['a']['v'][$i]['fmt'] ?? ''), $f['fmt']);
+                    $this->assertArrayNotHasKey('sol', $f);
+                }
+
+                $this->assertArrayNotHasKey('grid', $public);
+                $this->assertArrayNotHasKey('pre', $public);
+            }
+        }
+    }
+
+    /**
      * The list of functions the formula field suggests is the list the evaluator knows.
      */
     public function testSuggestedFunctionsAreTheKnownOnes(): void

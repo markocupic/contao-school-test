@@ -57,16 +57,35 @@ final class TaskPresenter
 
                 // Spreadsheet formulas: prompts, options and the labels of the table translated; the values of the cells that are asked for stay on the server
                 if ('formula' === $task['a']['type']) {
-                    $a['fields'] = array_map(static fn (array $f): array => ['prompt' => $t->question((string) $f['prompt'], $lang)] + (isset($f['options']) ? ['options' => array_map(static fn (string $o): string => $t->text($o, $lang), $f['options'])] : []) + $f, $a['fields']);
-                    $a['sheet'] = array_map(static fn (array $row): array => array_map(static function (array $cell) use ($t, $lang): array {
-                        unset($cell['s']);
+                    $private = $task['a']['v'];
+                    // fmt: how the cell of a formula shows its number (the browser shows the result of what is typed)
+                    $a['fields'] = array_map(static fn (array $f, int $i): array => ['prompt' => $t->question((string) $f['prompt'], $lang)] + (isset($f['options']) ? ['options' => array_map(static fn (string $o): string => $t->text($o, $lang), $f['options'])] : []) + $f + ('formula' === $f['kind'] ? ['fmt' => (string) ($private[$i]['fmt'] ?? '')] : []), $a['fields'], array_keys($a['fields']));
+                    $given = self::givenValues($task['a']);
 
-                        if (isset($cell['t']) && !isset($cell['n'])) {
-                            $cell['t'] = $t->text((string) $cell['t'], $lang);
+                    foreach ($a['sheet'] as $ri => $row) {
+                        foreach ($row as $ci => $cell) {
+                            unset($cell['s']);
+                            $value = $given[Excel\FormulaParser::colName($ci + 1).($ri + 1)] ?? null;
+
+                            // v: the value behind a given cell (the number with all its decimals, a text untranslated).
+                            // Cells that are asked for never get one.
+                            if (!isset($cell['k']) && !isset($cell['f']) && (\is_int($value) || \is_float($value))) {
+                                $cell['v'] = $value;
+                            }
+
+                            if (isset($cell['t']) && !isset($cell['n'])) {
+                                $text = $t->text((string) $cell['t'], $lang);
+
+                                if ($text !== $cell['t'] && !isset($cell['k']) && !isset($cell['f'])) {
+                                    $cell['v'] = (string) $cell['t'];
+                                }
+
+                                $cell['t'] = $text;
+                            }
+
+                            $a['sheet'][$ri][$ci] = $cell;
                         }
-
-                        return $cell;
-                    }, $row), $a['sheet']);
+                    }
                 }
 
                 // Angles and areas: field names and units translated, decimal comma in the sketch
@@ -122,6 +141,20 @@ final class TaskPresenter
         }
 
         return $out;
+    }
+
+    /**
+     * The values of the cells a table shows: what is given and what the given formulas make of it.
+     *
+     * @return array<string, float|int|string|null> "B2" => value
+     */
+    private static function givenValues(array $a): array
+    {
+        return (new Excel\FormulaChecker())->solved([
+            'v' => [],
+            'grid' => $a['grid'] ?? [],
+            'pre' => [...($a['pre'] ?? []), ...array_filter($a['v'] ?? [], static fn (array $v): bool => isset($v['sol'], $v['cell']))],
+        ]);
     }
 
     /**
