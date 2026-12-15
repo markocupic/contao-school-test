@@ -301,6 +301,26 @@ class ExcelFormulaTest extends TestCase
         $this->assertStringContainsString('<s>Gitternetzlinien</s> <b>Datenbeschriftungen</b>', ExcelHtml::evaluation($a, [0 => '1', 1 => '0'], [true, false]));
     }
 
+    /**
+     * The list of functions the formula field suggests is the list the evaluator knows.
+     */
+    public function testSuggestedFunctionsAreTheKnownOnes(): void
+    {
+        $js = (string) file_get_contents(\dirname(__DIR__, 2).'/assets/js/school-test.js');
+        $this->assertSame(1, preg_match('/const FX = \{(.*?)\n    \};/s', $js, $block));
+        preg_match_all("/^\s+'?([A-ZÄÖÜ0-9]+)'?: \['([A-Z.]+)',/mu", $block[1], $m);
+
+        $names = array_keys(FormulaEvaluator::FUNCTIONS);
+        $suggested = $m[1];
+        sort($names);
+        sort($suggested);
+        $this->assertSame($names, $suggested);
+
+        foreach (array_combine($m[1], $m[2]) as $german => $english) {
+            $this->assertSame($german, FormulaEvaluator::ALIASES[$english] ?? $english, $english);
+        }
+    }
+
     public function testTestType(): void
     {
         $type = new ExcelFormulaTestType();
@@ -322,6 +342,14 @@ class ExcelFormulaTest extends TestCase
         $this->assertNotSame($sections[0]['tasks'][0]['key'], $sections[0]['tasks'][1]['key']);
         $this->assertSame(ExcelFormulaTestType::INSTRUCTION_CHOICE, $sections[1]['instruction']);
         $this->assertCount(4, $sections[2]['tasks']);
+
+        // The help while typing: on by default, switched off for the whole test and visible to the browser
+        $this->assertStringContainsString('excelAssist', $type->getPaletteFields());
+        $this->assertArrayNotHasKey('assist', $type->generate(['excelAssist' => '1'])[0]['tasks'][0]['a']);
+        $this->assertArrayNotHasKey('assist', $type->generate([])[0]['tasks'][0]['a']);
+        $off = $type->generate(['excelAssist' => '']);
+        $this->assertFalse($off[0]['tasks'][0]['a']['assist']);
+        $this->assertFalse((new TaskPresenter())->toPublic($off)[0]['tasks'][0]['a']['assist']);
 
         $this->assertCount(2, $type->generatePractice('lohn', 'easy')[0]['tasks']);
         $this->assertCount(1, $type->generatePractice('diagramme', 'hard')[0]['tasks']);
