@@ -44,7 +44,8 @@ final class ExcelHtml
 
                 if (null !== $field) {
                     $class[] = isset($cell['k']) ? 'xk' : 'xf';
-                    $text = $solved ? StringUtil::specialchars((string) ($cell['s'] ?? '')) : (isset($cell['k']) ? \chr(97 + $field).')' : '');
+                    // A number to format keeps its number next to the letter
+                    $text = $solved ? StringUtil::specialchars((string) ($cell['s'] ?? '')) : (isset($cell['k']) ? \chr(97 + $field).')'.('' !== $text ? ' '.$text : '') : '');
                 }
 
                 if (isset($cell['n']) || (null !== $field && $solved)) {
@@ -92,7 +93,7 @@ final class ExcelHtml
         $out = '';
 
         foreach ($a['fields'] as $i => $f) {
-            $out .= '<div><b>'.\chr(97 + $i).')</b> '.('formula' === $f['kind'] ? self::cells($f).': ' : '').$a['v'][$i]['show'].'</div>';
+            $out .= '<div><b>'.\chr(97 + $i).')</b> '.('choice' !== $f['kind'] ? self::cells($f).': ' : '').$a['v'][$i]['show'].'</div>';
         }
 
         return self::table($a, true).$out;
@@ -116,7 +117,7 @@ final class ExcelHtml
             }
 
             $answer = !empty($correct[$i]) ? '<span class="okv">'.$shown.'</span>' : '<s>'.$shown.'</s> <b>'.$v['show'].'</b>';
-            $out .= '<div><b>'.\chr(97 + $i).')</b> '.StringUtil::specialchars((string) $f['prompt']).' '.('formula' === $f['kind'] ? '<span class="tag">'.self::cells($f).'</span> ' : '').$answer.'</div>';
+            $out .= '<div><b>'.\chr(97 + $i).')</b> '.StringUtil::specialchars((string) $f['prompt']).' '.('choice' !== $f['kind'] ? '<span class="tag">'.self::cells($f).'</span> ' : '').$answer.'</div>';
         }
 
         return self::table($a).'<div class="angans">'.$out.'</div>';

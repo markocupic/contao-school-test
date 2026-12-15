@@ -295,8 +295,13 @@
 .school-test .st-fxcell { display: flex; align-items: center; padding: 6px 10px; border-right: 1px solid var(--st-line); background: var(--st-soft); font: .85rem ui-monospace, Consolas, "Courier New", monospace; white-space: nowrap; }
 .school-test .st-fx .st-fxin { flex: 1; min-width: 8em; padding: 6px 10px; border: 0; border-radius: 0; background: transparent; box-shadow: none; font: 600 1rem ui-monospace, Consolas, "Courier New", monospace; }
 .school-test .st-fx .st-fxin:focus { outline: none; box-shadow: none; }
+.school-test .st-fx .st-fxsup { flex: none; min-width: 2.4em; padding: 0 8px; border: 0; border-left: 1px solid var(--st-line); border-radius: 0; background: var(--st-soft); color: inherit; font: 600 .85rem ui-monospace, Consolas, "Courier New", monospace; cursor: pointer; }
+.school-test .st-fx .st-fxsup:hover, .school-test .st-fx .st-fxsup:focus-visible { background: #e4e7f5; }
 .school-test .st-fchoice .st-choice { flex-wrap: wrap; }
 .school-test .st-formula .st-body { position: relative; }
+.school-test .st-xl td.st-xk .st-xlet { margin-right: .6em; font-size: .78em; opacity: .7; }
+.school-test .st-xl td.st-xk .st-xval { font-weight: 600; }
+.school-test .st-xl td.st-xbad .st-xval { color: #b42318; text-decoration: underline wavy #b42318; text-underline-offset: 3px; }
 .school-test .st-xl td.st-xr0 { box-shadow: inset 0 0 0 2px #2f6fb5; background-color: #e3eefa; }
 .school-test .st-xl td.st-xr1 { box-shadow: inset 0 0 0 2px #c0392b; background-color: #fbe6e3; }
 .school-test .st-xl td.st-xr2 { box-shadow: inset 0 0 0 2px #8e44ad; background-color: #f2e6f8; }
