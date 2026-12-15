@@ -21,6 +21,7 @@ use Markocupic\ContaoSchoolTest\Task\Excel\FormulaChecker;
 use Markocupic\ContaoSchoolTest\Task\Excel\FormulaError;
 use Markocupic\ContaoSchoolTest\Task\Excel\FormulaEvaluator;
 use Markocupic\ContaoSchoolTest\Task\Excel\FormulaParser;
+use Markocupic\ContaoSchoolTest\Task\Excel\NumberFormat;
 use Markocupic\ContaoSchoolTest\Task\Excel\Sheet;
 use Markocupic\ContaoSchoolTest\Task\SolutionRenderer;
 use Markocupic\ContaoSchoolTest\Task\TaskPresenter;
@@ -146,7 +147,7 @@ class ExcelFormulaTest extends TestCase
                     $empty = [];
 
                     foreach ($a['v'] as $k => $v) {
-                        $right[$k] = isset($v['choice']) ? (string) $v['choice'] : $v['sol'];
+                        $right[$k] = isset($v['choice']) ? (string) $v['choice'] : ($v['format'] ?? $v['sol']);
                         $empty[$k] = '';
 
                         // The public part never contains the solution
@@ -302,6 +303,87 @@ class ExcelFormulaTest extends TestCase
     }
 
     /**
+     * Custom number formats: what the cell shows counts, not how the format is written.
+     */
+    public function testNumberFormats(): void
+    {
+        $this->assertSame('3.850 kg', NumberFormat::apply('0.000 "kg"', 3.85));
+        $this->assertSame('CHF 45.50', NumberFormat::apply('"CHF" 0.00', 45.5));
+        $this->assertSame('1’234.50 EUR', NumberFormat::apply("#'##0.00 \"EUR\"", 1234.5));
+        $this->assertSame('1’234’568', NumberFormat::apply("#'##0", 1234567.5));
+        $this->assertSame('13 cm³', NumberFormat::apply('0 "cm³"', 12.5));
+        $this->assertSame('.5', NumberFormat::apply('#.0', 0.5));
+        $this->assertSame('2.346', NumberFormat::apply('0.0##', 2.3456));
+        $this->assertSame('2.5', NumberFormat::apply('0.0##', 2.5));
+        $this->assertSame('007', NumberFormat::apply('000', 7));
+        $this->assertSame('5 m', NumberFormat::apply('0 \\m', 5));
+
+        $format = new NumberFormat();
+        $kg = ['format' => '0.000 "kg"', 'group' => false, 'value' => 3.85];
+        $eur = ['format' => "#'##0.00 \"EUR\"", 'group' => true, 'value' => 1234.5];
+        $cm2 = ['format' => '0.0 "cm²"', 'group' => false, 'value' => 12.34];
+
+        foreach (['0.000 "kg"', '0.000" kg"', ' 0.000 "kg" ', '#0.000 "kg"', "#'##0.000 \"kg\"", '0.000 "k""g"'] as $code) {
+            $this->assertTrue($format->check($kg, $code)['ok'], $code);
+        }
+
+        $this->assertTrue($format->check($cm2, '0.0 "cm2"')['ok']);
+        $this->assertTrue($format->check($cm2, '0.0 "cm²"')['ok']);
+        $this->assertTrue($format->check($eur, '#’##0.00 "EUR"')['ok']);
+        $this->assertTrue($format->check($eur, '#,##0.00 "EUR"')['ok']);
+
+        $notes = [
+            '0.000 kg' => 'fmtquote|kg',
+            '0.00 cm2' => 'fmtquote|cm2',
+            '"3.850 kg"' => 'fmtnone',
+            '=B3&" kg"' => 'fmtformula',
+            '0.000 "kg' => 'quote',
+            '0.00 "kg"' => 'fmtvalue|3.85 kg',
+            '0.000"kg"' => 'fmtvalue|3.850kg',
+            '0.000 "Kg"' => 'fmtvalue|3.850 Kg',
+            '#.000 "kg"' => 'fmtother|0.5|.500 kg',
+            '0.0## "kg"' => 'fmtvalue|3.85 kg',
+            '0.000 %' => 'fmtchar|%',
+            '0.0.0 "kg"' => 'fmtsyntax',
+            '0 "kg" 0' => 'fmtsyntax',
+            "'0.000 \"kg\"" => "fmtsep|'",
+        ];
+
+        foreach ($notes as $code => $note) {
+            $r = $format->check($kg, (string) $code);
+            $this->assertFalse($r['ok'], (string) $code);
+            $this->assertSame($note, $r['note'], (string) $code);
+        }
+
+        // The thousands separator is asked for
+        $this->assertSame('fmtvalue|1234.50 EUR', $format->check($eur, '0.00 "EUR"')['note']);
+
+        // In a task: graded as a field, the number stays in the cell, the solution only on the solution sheet
+        mt_srand(4);
+        $task = (new ExcelGenerator())->build('zahlenformat', 'hard');
+        $a = $task['a'];
+        $this->assertSame(6, $task['points']);
+        $this->assertSame(['format'], array_values(array_unique(array_column($a['fields'], 'kind'))));
+        $this->assertSame($a['grid'][2][1], $a['fields'][1]['raw']);
+        $this->assertSame(1, $a['sheet'][2][1]['k']);
+        $this->assertSame(ExcelFormat::format($a['grid'][2][1], ''), $a['sheet'][2][1]['t']);
+        $this->assertStringEndsWith(' kg', $a['sheet'][2][1]['s']);
+
+        $r = (new AnswerChecker())->check($task, ['0.00 "cm"', '0.000 kg', '', '0 "cm3"', '"CHF "0.00', '0.00 "EUR"']);
+        $this->assertSame([true, false, false, true, true, false], $r['correct']);
+        $this->assertSame('fmtquote|kg', $r['notes'][1]);
+
+        $public = (new TaskPresenter())->toPublic([['title' => 'Zahlenformate', 'instruction' => ExcelFormulaTestType::INSTRUCTION_FORMAT, 'tasks' => [$task]]], 'fr')[0]['tasks'][0]['a'];
+        $this->assertArrayNotHasKey('s', $public['sheet'][2][1]);
+        $this->assertArrayNotHasKey('v', $public);
+        $this->assertSame('Mets le nombre au format kg avec 3 décimales.', $public['fields'][1]['prompt']);
+        $this->assertStringContainsString('<code>0.000 &quot;kg&quot;</code>', ExcelHtml::solution($a));
+        $this->assertStringContainsString('b) '.ExcelFormat::format($a['grid'][2][1], ''), ExcelHtml::blank($a));
+
+        $this->assertCount(1, array_filter((new ExcelFormulaTestType())->generatePractice('zahlenformat', 'easy')[0]['tasks'], static fn (array $t): bool => 2 === $t['points']));
+    }
+
+    /**
      * The list of functions the formula field suggests is the list the evaluator knows.
      */
     public function testSuggestedFunctionsAreTheKnownOnes(): void
@@ -370,7 +452,7 @@ class ExcelFormulaTest extends TestCase
         mt_srand(12);
 
         foreach (['fr', 'it', 'en'] as $li => $lang) {
-            foreach ([...ExcelFormulaTestType::TITLES, ExcelFormulaTestType::INSTRUCTION, ExcelFormulaTestType::INSTRUCTION_CHOICE] as $text) {
+            foreach ([...ExcelFormulaTestType::TITLES, ExcelFormulaTestType::INSTRUCTION, ExcelFormulaTestType::INSTRUCTION_CHOICE, ExcelFormulaTestType::INSTRUCTION_FORMAT] as $text) {
                 $this->assertTrue(isset(ExcelTexts::TITLES[$text]) || isset(ExcelTexts::PHRASES[$text]), "title or instruction: $text");
                 $this->assertSame(ExcelTexts::TITLES[$text][$li] ?? ExcelTexts::PHRASES[$text][$li], $translator->text($text, $lang), "$lang: $text");
             }

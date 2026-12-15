@@ -18,7 +18,8 @@ use Markocupic\ContaoSchoolTest\Task\Util as U;
  * Tasks of the test type «Excel-Formeln» (MINT).
  *
  * A task is a small table with new numbers every time and several fields. A field is the formula
- * of a yellow cell (answer type "formula", graded by FormulaChecker) or a choice. Every field is
+ * of a yellow cell (answer type "formula", graded by FormulaChecker), the custom number format of
+ * a yellow cell (NumberFormat) or a choice. Every field is
  * worth one point. Easy: basic formulas; medium: also absolute references and rounding; hard: all
  * fields of the topic. Fields that are left out show their value in the table.
  *
@@ -28,7 +29,7 @@ use Markocupic\ContaoSchoolTest\Task\Util as U;
  */
 final class ExcelGenerator
 {
-    public const TOPICS = ['durchschnitt', 'figuren', 'kreis', 'pythagoras', 'bilanz', 'runden', 'lieferschein', 'diagramme', 'absolut', 'lohn', 'wenns', 'rangliste', 'quader', 'pyramide'];
+    public const TOPICS = ['durchschnitt', 'figuren', 'kreis', 'pythagoras', 'bilanz', 'runden', 'lieferschein', 'diagramme', 'absolut', 'lohn', 'wenns', 'rangliste', 'quader', 'pyramide', 'zahlenformat'];
 
     public const LEVELS = ['easy', 'medium', 'hard'];
 
@@ -91,6 +92,12 @@ final class ExcelGenerator
             if (isset($f['options'])) {
                 $pub[] = ['kind' => 'choice', 'prompt' => $f['prompt'], 'options' => $f['options']];
                 $priv[] = ['choice' => $f['correct'], 'show' => $f['options'][$f['correct']]];
+            } elseif (isset($f['format'])) {
+                // The number stands in the cell; asked for is the format that shows it with its unit
+                $ref = FormulaParser::ref($f['cell']);
+                $value = $grid[$ref[1] - 1][$ref[0] - 1];
+                $pub[] = ['kind' => 'format', 'prompt' => $f['prompt'], 'cell' => $f['cell'], 'raw' => $value];
+                $priv[] = ['cell' => $f['cell'], 'format' => $f['format'], 'group' => $f['group'], 'value' => $value, 'show' => '<code>'.StringUtil::specialchars($f['format']).'</code>'];
             } else {
                 $pub[] = ['kind' => 'formula', 'prompt' => $f['prompt'], 'cell' => $f['cell']] + (isset($f['fill']) ? ['fill' => $f['fill']] : []);
                 $priv[] = array_intersect_key($f, array_flip(['cell', 'fill', 'sol', 'must'])) + ['fmt' => ExcelFormat::of($fmt, $f['cell']), 'show' => '<code>'.StringUtil::specialchars($f['sol']).'</code>'];
@@ -146,6 +153,14 @@ final class ExcelGenerator
                     $cell[$role[$key][0]] = $role[$key][1];
                     // The value with the solution, shown on the solution sheet only (TaskPresenter drops it)
                     $cell['s'] = ExcelFormat::format($solved[$key] ?? null, ExcelFormat::of($fmt, $key));
+                    $v = $a['v'][$role[$key][1]];
+
+                    // A number to format: the plain number, on the solution sheet with its format
+                    if (isset($v['format'])) {
+                        $cell['t'] = ExcelFormat::format($v['value'], '');
+                        $cell['n'] = 1;
+                        $cell['s'] = NumberFormat::apply($v['format'], $v['value']);
+                    }
                 } else {
                     $value = $solved[$key] ?? $raw;
 
@@ -174,6 +189,11 @@ final class ExcelGenerator
     private static function f(string $cell, string|null $fill, string $prompt, string $sol, string $hint, int $lvl, array $must = []): array
     {
         return ['cell' => $cell, 'prompt' => $prompt, 'sol' => $sol, 'hint' => $hint, 'lvl' => $lvl] + (null !== $fill ? ['fill' => $fill] : []) + ($must ? ['must' => $must] : []);
+    }
+
+    private static function n(string $cell, string $prompt, string $format, string $hint, int $lvl, bool $group = false): array
+    {
+        return ['cell' => $cell, 'prompt' => $prompt, 'format' => $format, 'group' => $group, 'hint' => $hint, 'lvl' => $lvl];
     }
 
     private static function c(string $prompt, array $options, int $correct, string $hint, int $lvl): array
@@ -524,6 +544,37 @@ final class ExcelGenerator
                 self::f('C2', 'C5', 'Berechne die Höhe ha einer Seitenfläche.', '=WURZEL(B2^2+(A2/2)^2)', 'Pythagoras: ha² = h² + (a/2)².', 2),
                 self::f('E2', 'E5', 'Berechne die Mantelfläche M.', '=2*A2*C2', 'Vier Dreiecke mit Grundseite a und Höhe ha.', 3),
                 self::f('F2', 'F5', 'Berechne die Oberfläche O.', '=D2+E2', 'Grundfläche plus Mantel.', 3),
+            ],
+        ];
+    }
+
+    /**
+     * Custom number formats: the unit belongs to the format, not into the cell.
+     */
+    private function zahlenformat(): array
+    {
+        $unit = 'Jede 0 steht für eine Ziffer, die immer angezeigt wird: Die Nullen nach dem Punkt bestimmen die Kommastellen. Die Einheit steht in Anführungszeichen.';
+        $before = 'Der Text in Anführungszeichen steht vor den Ziffern, dazwischen ein Leerzeichen.';
+        $thousands = 'Das Hochkomma zwischen # und ##0 setzt das Tausendertrennzeichen. Der Text steht in Anführungszeichen.';
+
+        return [
+            'q' => 'Die Zahlen sollen mit ihrer Einheit angezeigt werden. Excel soll damit weiterrechnen können.',
+            'rows' => [
+                ['Grösse', 'Zahl'],
+                ['Länge', U::ri(105, 995) / 10],
+                ['Gewicht', U::ri(105, 995) / 100],
+                ['Fläche', U::ri(1050, 9950) / 100],
+                ['Volumen', U::ri(1205, 9995) / 10],
+                ['Preis', U::ri(125, 995) / 10],
+                ['Umsatz', U::ri(12000, 98000) / 10],
+            ],
+            'fields' => [
+                self::n('B2', 'Formatiere die Zahl als cm mit 2 Kommastellen.', '0.00 "cm"', $unit, 1),
+                self::n('B3', 'Formatiere die Zahl als kg mit 3 Kommastellen.', '0.000 "kg"', $unit, 1),
+                self::n('B4', 'Formatiere die Zahl als cm² mit 1 Kommastelle.', '0.0 "cm²"', $unit, 2),
+                self::n('B5', 'Formatiere die Zahl als cm³ ohne Kommastellen.', '0 "cm³"', $unit, 2),
+                self::n('B6', 'Formatiere die Zahl als Betrag mit 2 Kommastellen. CHF steht vor der Zahl.', '"CHF" 0.00', $before, 2),
+                self::n('B7', 'Formatiere die Zahl als Betrag mit Tausendertrennzeichen und 2 Kommastellen. EUR steht nach der Zahl.', '#\'##0.00 "EUR"', $thousands, 3, true),
             ],
         ];
     }

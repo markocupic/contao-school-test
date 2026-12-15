@@ -37,6 +37,12 @@ final class ExcelTexts
         'Rangliste' => ['Classement', 'Classifica', 'Ranking'],
         'Quader' => ['Parallélépipède rectangle', 'Parallelepipedo', 'Cuboid'],
         'Pyramide' => ['Pyramide', 'Piramide', 'Pyramid'],
+        'Zahlenformate' => ['Formats de nombre', 'Formati numerici', 'Number formats'],
+        'Grösse' => ['Grandeur', 'Grandezza', 'Quantity'],
+        'Länge' => ['Longueur', 'Lunghezza', 'Length'],
+        'Gewicht' => ['Poids', 'Peso', 'Weight'],
+        'Volumen' => ['Volume', 'Volume', 'Volume'],
+        'Umsatz' => ['Chiffre d’affaires', 'Fatturato', 'Turnover'],
         'Alle Themen gemischt' => ['Tous les thèmes mélangés', 'Tutti i temi mescolati', 'All topics mixed'],
 
         // Labels in the tables
@@ -173,6 +179,21 @@ final class ExcelTexts
             'Write the formula of every yellow cell into the field. A formula starts with =. Separate arguments with a semicolon and write decimals with a point. A click on a cell inserts its name. If the field shows a range such as F2 to F7, your formula is filled down. Functions have their German or English name (SUMME or SUM).',
         ],
         'Wähle die richtige Antwort.' => ['Choisis la bonne réponse.', 'Scegli la risposta giusta.', 'Choose the right answer.'],
+        'Schreibe zu jeder gelben Zelle das benutzerdefinierte Zahlenformat in das Feld, so wie du es in Excel unter «Zellen formatieren» eintippst. Eine 0 steht für eine Ziffer, Text wie eine Einheit gehört in Anführungszeichen. Die Zelle zeigt sofort, wie die Zahl mit deinem Format aussieht.' => [
+            'Écris dans le champ le format de nombre personnalisé de chaque cellule jaune, comme tu le saisis dans Excel sous «Format de cellule». Un 0 représente un chiffre, un texte comme une unité se met entre guillemets. La cellule montre tout de suite l’aspect du nombre avec ton format.',
+            'Scrivi nel campo il formato numerico personalizzato di ogni cella gialla, come lo digiti in Excel sotto «Formato celle». Uno 0 rappresenta una cifra, un testo come un’unità va tra virgolette. La cella mostra subito come appare il numero con il tuo formato.',
+            'Write the custom number format of every yellow cell into the field, just as you type it in Excel under “Format Cells”. A 0 stands for a digit, text such as a unit goes in quotation marks. The cell shows at once what the number looks like with your format.',
+        ],
+        // Number formats
+        'Die Zahlen sollen mit ihrer Einheit angezeigt werden. Excel soll damit weiterrechnen können.' => ['Les nombres doivent s’afficher avec leur unité. Excel doit pouvoir continuer à calculer avec eux.', 'I numeri devono essere visualizzati con la loro unità. Excel deve poter continuare a calcolare con essi.', 'The numbers are to be shown with their unit. Excel must still be able to calculate with them.'],
+        'Formatiere die Zahl als {0} mit {1} Kommastellen.' => ['Mets le nombre au format {0} avec {1} décimales.', 'Formatta il numero come {0} con {1} cifre decimali.', 'Format the number as {0} with {1} decimal places.'],
+        'Formatiere die Zahl als {0} mit 1 Kommastelle.' => ['Mets le nombre au format {0} avec 1 décimale.', 'Formatta il numero come {0} con 1 cifra decimale.', 'Format the number as {0} with 1 decimal place.'],
+        'Formatiere die Zahl als {0} ohne Kommastellen.' => ['Mets le nombre au format {0} sans décimales.', 'Formatta il numero come {0} senza cifre decimali.', 'Format the number as {0} without decimal places.'],
+        'Formatiere die Zahl als Betrag mit {0} Kommastellen. {1} steht vor der Zahl.' => ['Mets le nombre au format d’un montant avec {0} décimales. {1} précède le nombre.', 'Formatta il numero come importo con {0} cifre decimali. {1} sta prima del numero.', 'Format the number as an amount with {0} decimal places. {1} comes before the number.'],
+        'Formatiere die Zahl als Betrag mit Tausendertrennzeichen und {0} Kommastellen. {1} steht nach der Zahl.' => ['Mets le nombre au format d’un montant avec séparateur de milliers et {0} décimales. {1} suit le nombre.', 'Formatta il numero come importo con separatore delle migliaia e {0} cifre decimali. {1} sta dopo il numero.', 'Format the number as an amount with a thousands separator and {0} decimal places. {1} comes after the number.'],
+        'Jede 0 steht für eine Ziffer, die immer angezeigt wird: Die Nullen nach dem Punkt bestimmen die Kommastellen. Die Einheit steht in Anführungszeichen.' => ['Chaque 0 représente un chiffre toujours affiché: les zéros après le point fixent le nombre de décimales. L’unité est entre guillemets.', 'Ogni 0 rappresenta una cifra sempre visualizzata: gli zeri dopo il punto fissano le cifre decimali. L’unità sta tra virgolette.', 'Every 0 stands for a digit that is always shown: the zeros after the point set the decimal places. The unit goes in quotation marks.'],
+        'Der Text in Anführungszeichen steht vor den Ziffern, dazwischen ein Leerzeichen.' => ['Le texte entre guillemets précède les chiffres, avec une espace entre les deux.', 'Il testo tra virgolette sta prima delle cifre, con uno spazio in mezzo.', 'The text in quotation marks comes before the digits, with a space in between.'],
+        'Das Hochkomma zwischen # und ##0 setzt das Tausendertrennzeichen. Der Text steht in Anführungszeichen.' => ['L’apostrophe entre # et ##0 place le séparateur de milliers. Le texte est entre guillemets.', 'L’apostrofo tra # e ##0 inserisce il separatore delle migliaia. Il testo sta tra virgolette.', 'The apostrophe between # and ##0 sets the thousands separator. The text goes in quotation marks.'],
 
         // Questions
         'Die Tabelle zeigt die Weitsprung-Resultate einer Klasse.' => ['Le tableau montre les résultats du saut en longueur d’une classe.', 'La tabella mostra i risultati del salto in lungo di una classe.', 'The table shows the long jump results of a class.'],

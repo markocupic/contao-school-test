@@ -44,6 +44,10 @@ final class FormulaChecker
 
         $v = $a['v'][$field];
 
+        if (isset($v['format'])) {
+            return (new NumberFormat())->check($v, $input);
+        }
+
         try {
             $ast = $this->parser->parse($input);
         } catch (FormulaError $e) {

@@ -40,12 +40,15 @@ final class ExcelFormulaTestType implements PracticeTestTypeInterface, TaskKinds
         'rangliste' => 'Rangliste',
         'quader' => 'Quader',
         'pyramide' => 'Pyramide',
+        'zahlenformat' => 'Zahlenformate',
         'gemischt' => 'Alle Themen gemischt',
     ];
 
     public const INSTRUCTION = 'Schreibe zu jeder gelben Zelle die Formel in das Feld. Eine Formel beginnt mit =. Argumente trennst du mit Strichpunkt, Dezimalzahlen schreibst du mit Punkt. Ein Klick auf eine Zelle fügt ihren Namen ein, Ziehen mit der Maus über mehrere Zellen einen Bereich wie B2:B10. Steht beim Feld ein Bereich wie F2 bis F7, wird deine Formel nach unten ausgefüllt.';
 
     public const INSTRUCTION_CHOICE = 'Wähle die richtige Antwort.';
+
+    public const INSTRUCTION_FORMAT = 'Schreibe zu jeder gelben Zelle das benutzerdefinierte Zahlenformat in das Feld, so wie du es in Excel unter «Zellen formatieren» eintippst. Eine 0 steht für eine Ziffer, Text wie eine Einheit gehört in Anführungszeichen. Die Zelle zeigt sofort, wie die Zahl mit deinem Format aussieht.';
 
     private readonly ExcelGenerator $generator;
 
@@ -61,7 +64,7 @@ final class ExcelFormulaTestType implements PracticeTestTypeInterface, TaskKinds
 
     public function getLabel(): string
     {
-        return 'Excel-Formeln (Durchschnitt, Runden, absoluter Bezug, WENNS-Funktionen, Rangliste, Geometrie, Diagramme)';
+        return 'Excel-Formeln (Durchschnitt, Runden, absoluter Bezug, WENNS-Funktionen, Rangliste, Geometrie, Diagramme, Zahlenformate)';
     }
 
     public function getPaletteFields(): string
@@ -141,21 +144,21 @@ final class ExcelFormulaTestType implements PracticeTestTypeInterface, TaskKinds
     }
 
     /**
-     * Two tables per round; "gemischt": three of different topics.
+     * Two tables per round (one with choices or number formats); "gemischt": three of different topics.
      */
     public function generatePractice(string $topic, string $difficulty): array
     {
         $difficulty = $this->difficulty($difficulty);
 
         if ('gemischt' === $topic) {
-            $kinds = \array_slice(Util::shuffle(array_values(array_diff(ExcelGenerator::TOPICS, ['diagramme']))), 0, 3);
+            $kinds = \array_slice(Util::shuffle(array_values(array_diff(ExcelGenerator::TOPICS, ['diagramme', 'zahlenformat']))), 0, 3);
 
             return [$this->section('gemischt', array_map(fn (string $kind): array => $this->generator->build($kind, $difficulty), $kinds))];
         }
 
         $kind = \in_array($topic, ExcelGenerator::TOPICS, true) ? $topic : ExcelGenerator::TOPICS[0];
 
-        return [$this->section($kind, $this->many($kind, $difficulty, 'diagramme' === $kind ? 1 : 2))];
+        return [$this->section($kind, $this->many($kind, $difficulty, \in_array($kind, ['diagramme', 'zahlenformat'], true) ? 1 : 2))];
     }
 
     public function getPracticeArea(): string
@@ -187,7 +190,11 @@ final class ExcelFormulaTestType implements PracticeTestTypeInterface, TaskKinds
 
     private function section(string $kind, array $tasks): array
     {
-        return ['area' => $kind, 'title' => self::TITLES[$kind], 'instruction' => 'diagramme' === $kind ? self::INSTRUCTION_CHOICE : self::INSTRUCTION, 'tasks' => $tasks];
+        return ['area' => $kind, 'title' => self::TITLES[$kind], 'instruction' => match ($kind) {
+            'diagramme' => self::INSTRUCTION_CHOICE,
+            'zahlenformat' => self::INSTRUCTION_FORMAT,
+            default => self::INSTRUCTION,
+        }, 'tasks' => $tasks];
     }
 
     private function difficulty(string $difficulty): string
