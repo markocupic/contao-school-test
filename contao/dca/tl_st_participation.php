@@ -22,6 +22,10 @@ use Markocupic\ContaoSchoolTest\Participation\ParticipationStatus;
  */
 $GLOBALS['TL_DCA']['tl_st_participation'] = [
     'config' => [
+        // Not copied with a test (Contao checks this flag on the child table): the codes are unique, and
+        // answers, points and grades belong to the original. The copy gets new participations with new
+        // codes (TestDcaListener::onCopy()).
+        'doNotCopyRecords' => true,
         'dataContainer' => DC_Table::class,
         'ptable' => 'tl_st_test',
         'closed' => true,
