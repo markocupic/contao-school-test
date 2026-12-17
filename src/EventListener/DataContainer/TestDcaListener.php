@@ -255,6 +255,10 @@ class TestDcaListener
 
         // The copy belongs to the user who copied it
         $this->setAuthor((int) $insertId);
+
+        // Participations are not copied (config.doNotCopyRecords): every student of the class gets a
+        // new participation with a new code
+        $this->synchronizer->sync((int) $insertId);
     }
 
     #[AsCallback(table: 'tl_st_test', target: 'list.label.label')]

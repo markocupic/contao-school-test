@@ -26,6 +26,9 @@ $GLOBALS['TL_DCA']['tl_st_test'] = [
     'config' => [
         'dataContainer' => DC_Table::class,
         'ctable' => ['tl_st_participation'],
+        // A copy gets its own participations with new codes (TestDcaListener::onCopy()): the codes are
+        // unique, and answers, points and grades of the original belong to the original
+        'doNotCopyRecords' => true,
         'switchToEdit' => true,
         'enableVersioning' => true,
         'sql' => [
